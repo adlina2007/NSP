@@ -43,5 +43,5 @@ Thumbs.db
 
 # From source
 **/test.txt
-**/settings.json
+# **/settings.json
 # **/environment/environment.ts

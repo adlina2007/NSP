@@ -1,0 +1,27 @@
+{
+    "orgTitle": "نگین سیستم پیشرو",
+    "appTitle": "نسخه دمو2 ",
+    "appSubTitle":"",
+    "appVersion": "3.1.2",
+    "copyright": "طراحی و پیاده سازی <u>شرکت نگین سیستم پیشرو</u> &copy;",
+    "lng": 56.2903,
+    "lat": 27.1834,
+    "hasSignup": false,
+    "hasInbox": false,
+    "hasOutbox": false,
+    "minYear": 1300,
+    "maxYear": 1450,
+    "defaultLang": "fa",
+    "useChat": true,
+    "useOffline": false,
+    "openDownLevel":100,
+    "breadcrumb":true,
+    "hasCleanForm": true,
+    "hasCopyRecord": true,
+    "company":"4",
+    "fiscalYear":"1404",
+    "formWidget": true
+}
+
+
+
