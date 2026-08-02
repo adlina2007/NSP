@@ -1,0 +1,10 @@
+<div>
+    <input [disabled]="disabled" *ngIf="timeEnable" data-jdp [(ngModel)]="value" (ngModelChange)="valueChange($event)"
+        (blur)="onBlur()"
+        [attr.data-jdp-max-date]="dateMax"
+        [attr.data-jdp-min-date]="dateMin" [placeholder]="placeholder" [class]="inputClass">
+    <input [disabled]="disabled" *ngIf="!timeEnable" data-jdp-only-date data-jdp [(ngModel)]="value" (ngModelChange)="valueChange($event)"
+        (blur)="onBlur()"
+        [attr.data-jdp-max-date]="dateMax"
+        [attr.data-jdp-min-date]="dateMin" [placeholder]="placeholder" [class]="inputClass">
+</div>

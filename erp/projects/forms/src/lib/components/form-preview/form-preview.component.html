@@ -1,0 +1,56 @@
+<section>
+    <div id="template-content" [innerHTML]="htmlTemplate"></div>
+</section>
+
+<div class="w-100 d-flex justify-content-center align-items-center">
+    <button (click)="print()" nz-button [nzLoading]="loading" nzType="primary"
+        class="bg-base-btn submit_btn border-0 no-shadow radius-100-px m-2 pl-5 pr-5 btn-1">
+        <icon-set iconKey="print"></icon-set>
+        <span>{{g[_language.lang].print}}</span>
+    </button>
+    <!--  -->
+    <div *ngIf="!isFromDataEntry">
+        <button [nzPopconfirmTitle]="commentTemp" [nzLoading]="loading" nz-button nzType="primary" nzDanger type="button" nz-popconfirm
+         (nzOnConfirm)="rejectFlow()"
+        class="bg-base-btn submit_btn border-0 no-shadow radius-100-px m-2 pl-5 pr-5 btn-1" *ngxPermissionsOnly="[
+      'Root',
+      'part.Forms.' + modalData.flowItem.formName + '.Write',
+      'part.Forms.' + modalData.flowItem.formName + '.Full'
+    ]">
+    <icon-set iconKey="requestRejection"></icon-set>&nbsp;
+        <span>{{g[_language.lang].requestRejection}}</span>
+        <ng-template #commentTemp>
+            <div class="w-100 comment-container">
+                <span>{{g[_language.lang].sureRejectRequest}}</span>
+                <input type="text" [(ngModel)]="flowComment" nz-input
+                    class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                    maxlength="512" />
+            </div>
+        </ng-template>
+        <!-- <ng-container  *ngTemplateOutletContext="commentTemp; context: {}" >
+        </ng-container> -->
+    </button>
+    </div>
+    <div *ngIf="!isFromDataEntry">
+    <button [nzLoading]="loading" nz-button nzType="primary" type="button" nz-popconfirm
+        [nzPopconfirmTitle]="commentTemp" (nzOnConfirm)="approveFlow()"
+        class="btn btn-1Main   btn-primary mx-2 radius-10-px color1" *ngxPermissionsOnly="[
+          'Root',
+          'part.Forms.' + modalData.flowItem.formName  + '.Write',
+          'part.Forms.' + modalData.flowItem.formName  + '.Full'
+        ]">
+         <icon-set iconKey="SaveMain" iconClass="svg-custom2BTNMain"></icon-set>&nbsp;
+        {{g[_language.lang].confirmation}}
+        <ng-container [ngTemplateOutlet]="commentTemp" [ngTemplateOutletContext]="{}">
+            <ng-template #commentTemp>
+                <div class="w-100 comment-container">
+                    <span>{{g[_language.lang].sureRequestApproved}}</span>
+                    <input type="text" [(ngModel)]="flowComment" nz-input
+                        class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                        maxlength="512" />
+                </div>
+            </ng-template>
+        </ng-container>
+    </button>
+</div>
+</div>

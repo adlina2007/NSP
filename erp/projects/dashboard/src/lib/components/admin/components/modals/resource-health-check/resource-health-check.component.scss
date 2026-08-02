@@ -1,0 +1,72 @@
+$color-light-10-1: #dc3545; // requeir field
+$color-light-2: #fcfcfe; //EFEFEF
+$color-light-1-3: #fff; //
+$color-light-2-3: #0067FF; //#592E92;
+$yellow :yellow;
+$green: green;
+$orange: #faad14;
+.status-line {
+  display: flex;
+  align-items: center;
+  gap: 0.86rem;
+  margin-bottom: 0.86rem;
+
+  .status-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    position: relative;
+  }
+
+  .loading-spinner {
+    border: 3px solid $color-light-2-3;
+    border-top: 3px solid transparent;
+    animation: spin 1s linear infinite;
+  }
+
+  .success-check {
+    background-color: $green;
+    &::after {
+      content: '✔';
+      color: $color-light-1-3;
+       font-size: 0.8rem;
+      position: absolute;
+      top: 2px;
+      left: 5px;
+    }
+  }
+
+  .failed-x {
+    background-color: $color-light-10-1;
+    &::after {
+      content: '✖';
+      color: $color-light-1-3;
+       font-size: 0.8rem;
+      position: absolute;
+      top: 2px;
+      left: 5px;
+    }
+  }
+
+  .warning-icon {
+    background-color: $orange;
+    &::after {
+      content: '!';
+      color: $color-light-1-3;
+       font-size: 0.8rem;
+      position: absolute;
+      top: 2px;
+      left: 8px;
+    }
+  }
+
+  .status-text {
+    font-weight: 500;
+     font-size: 0.8rem;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

@@ -1,0 +1,294 @@
+<div class="w-100 px-3 pb-3  overflow-auto div-content">
+  <div class="mat-elevation-z8 ">
+    <div
+      class="w-100 d-flex flex-wrap align-items-center justify-content-between mb-2"
+    >
+      <div class="d-flex align-items-center">
+        <button
+          nz-button
+          nzType="default"
+          type="button"
+          (click)="showModal('add', '')"
+          class="radius-100-px px-3 m-1     btn-1"
+        >
+          <!-- <i class="fa-regular fa-plus ml-2"></i> -->
+          <icon-set iconKey="add" iconClass="svg-custom2h"></icon-set>
+          {{g[_language.lang].createNewCompany}} 
+        </button>
+      </div>
+    </div>
+
+    <nz-table
+      #nzTable
+      [nzScroll]="{ x: '1100px' }"
+      [nzSize]="'small'"
+      [nzShowPagination]="false"
+      [nzData]="dataSource"
+      nzTableLayout="fixed"
+      [nzTotal]="dataSource.length"
+      [nzPageSize]="dataSource.length"
+      class="w-100 mt-2 ant-table-custom"
+    >
+      <thead>
+        <tr>
+          <th [nzWidth]="'80px'">{{g[_language.lang].row}}</th>
+          <ng-container *ngFor="let item of tableTitles">
+            <th [nzLeft]="item.type == 'action'">
+              {{ g[_language.lang][item.displayName] }}
+              
+            </th>
+          </ng-container>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let data of nzTable.data; let i = index">
+          <td>
+            <div>
+              {{ i + 1 }}
+            </div>
+          </td>
+          <td *ngFor="let item of tableTitles" [nzLeft]="item.type == 'action'">
+            <div *ngIf="item.type != 'action'">
+              {{ data[item.name] }}
+            </div>
+            <div *ngIf="item.type == 'action'">
+              <button
+                nz-tooltip="{{g[_language.lang].edit}}"
+                nzTooltipOverlayClassName="numeric-input"
+                type="button"
+                nz-button
+                nzType="primary"
+                class="addButton px-2 m-1 operation-svg"
+                (click)="showModal('edit', data)"
+              >
+                <icon-set iconKey="Pen"></icon-set>&nbsp;
+              </button>
+              <button
+                nz-tooltip="{{g[_language.lang].delete}}"
+                nzTooltipOverlayClassName="numeric-input"
+                type="button"
+                nz-button
+                class="cancel-btn m-1 px-2 operation-svg"
+                nz-popconfirm
+                nzPopconfirmTitle="{{g[_language.lang].sureDeleteRecord}}"
+                (nzOnConfirm)="deleteRow(data.id, i)"
+              >
+                <icon-set iconKey="RedDeleteFile"></icon-set>&nbsp;
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+</div>
+<nz-modal
+  [(nzVisible)]="isVisible"
+  nzTitle="{{title}}"
+  [nzFooter]="'    '"
+  (nzOnCancel)="handleCancel()"
+  (nzOnOk)="save()"
+  nzWidth="70vw"
+>
+  <ng-container *nzModalContent>
+    <div class="w-100">
+      <form class="d-flex flex-wrap  direction" [formGroup]="myForm" >
+        <nz-form-item
+          class="mb-0 mt-3 col-xxl-3 col-lg-4 col-md-6 col-12 pl-2 pr-2"
+        >
+          <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+            <span>{{g[_language.lang].companyName}} </span>
+          </nz-form-label>
+
+          <nz-form-control [nzSpan]="24" class="text-center px-1">
+            <input
+              nz-input
+              type="text"
+              placeholder="{{g[_language.lang].companyName}}"
+              #name
+              formControlName="name"
+              class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            />
+            <div class="text-danger" *ngIf="myForm.get('name').invalid && myForm.get('name').touched">{{g[_language.lang].enterCompanyName}} </div>
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item
+          class="mb-0 mt-3 col-xxl-3 col-lg-4 col-md-6 col-12 pl-2 pr-2"
+        >
+          <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+            <span>{{g[_language.lang].CEOContactNumber}} </span>
+          </nz-form-label>
+
+          <nz-form-control [nzSpan]="24" class="text-center px-1">
+            <input
+              nz-input
+              type="text"
+              placeholder="{{g[_language.lang].CEOContactNumber}} "
+              #localizedName
+              formControlName="ceoCell"
+              class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            />
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item
+          class="mb-0 mt-3 col-xxl-3 col-lg-4 col-md-6 col-12 pl-2 pr-2"
+        >
+          <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+            <span>{{g[_language.lang].CEOName}}</span>
+          </nz-form-label>
+
+          <nz-form-control [nzSpan]="24" class="text-center px-1">
+            <input
+              nz-input
+              type="text"
+              placeholder="{{g[_language.lang].CEOName}}"
+              formControlName="ceoFirstName"
+              class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item
+          class="mb-0 mt-3 col-xxl-3 col-lg-4 col-md-6 col-12 pl-2 pr-2"
+        >
+          <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+            <span>{{g[_language.lang].CEOFamily}}</span>
+          </nz-form-label>
+
+          <nz-form-control [nzSpan]="24" class="text-center px-1">
+            <input
+              nz-input
+              type="text"
+              placeholder="{{g[_language.lang].CEOFamily}}"
+              formControlName="ceoLastName"
+              class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item
+          class="mb-0 mt-3 col-xxl-3 col-lg-4 col-md-6 col-12 pl-2 pr-2"
+        >
+          <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+            <span>{{g[_language.lang].companyID}} </span>
+          </nz-form-label>
+
+          <nz-form-control [nzSpan]="24" class="text-center px-1">
+            <input
+              nz-input
+              type="text"
+              placeholder="{{g[_language.lang].companyID}} "
+              formControlName="registerNo"
+              class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item
+          class="mb-0 mt-3 col-xxl-3 col-lg-4 col-md-6 col-12 pl-2 pr-2"
+        >
+          <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+            <span>{{g[_language.lang].companyNumber}}</span>
+          </nz-form-label>
+
+          <nz-form-control [nzSpan]="24" class="text-center px-1">
+            <input
+              nz-input
+              type="text"
+              placeholder="{{g[_language.lang].companyNumber}}"
+              formControlName="tellPhone"
+              class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item
+          class="mb-0 mt-3 col-xxl-3 col-lg-4 col-md-6 col-12 pl-2 pr-2"
+        >
+          <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+            <span>{{g[_language.lang].exclusiveCode}}  </span>
+          </nz-form-label>
+
+          <nz-form-control [nzSpan]="24" class="text-center px-1">
+            <input
+              nz-input
+              type="text"
+              placeholder="{{g[_language.lang].exclusiveCode}}"
+              formControlName="economicCode"
+              class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item
+          class="mb-0 mt-3 col-xxl-3 col-lg-4 col-md-6 col-12 pl-2 pr-2"
+        >
+          <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+            <span>{{g[_language.lang].nationalCode}}</span>
+          </nz-form-label>
+
+          <nz-form-control [nzSpan]="24" class="text-center px-1">
+            <input
+              nz-input
+              type="text"
+              placeholder="{{g[_language.lang].nationalCode}}"
+              formControlName="nationalCode"
+              class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item
+          class="mb-0 mt-3 col-xxl-3 col-lg-4 col-md-6 col-12 pl-2 pr-2"
+        >
+          <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+            <span>{{g[_language.lang].companyEstablishmentDate}}  </span>
+          </nz-form-label>
+
+          <nz-form-control [nzSpan]="24" class="text-center px-1">
+            <jalali-date-picker
+              [inputClass]="'ant-input custom_input radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder   fk-h-39'"
+              placeholder="{{g[_language.lang].companyEstablishmentDate}}"
+              formControlName="ceoBirthday"
+              [timeEnable]="false"
+            >
+            </jalali-date-picker>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item
+          class="mb-0 mt-3 col-xxl-3 col-lg-4 col-md-6 col-12 pl-2 pr-2"
+        >
+          <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+            <span> {{g[_language.lang].address}} </span>
+          </nz-form-label>
+
+          <nz-form-control [nzSpan]="24" class="text-center px-1">
+            <input
+              nz-input
+              type="text"
+              placeholder="{{g[_language.lang].address}}"
+              formControlName="address"
+              class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            />
+          </nz-form-control>
+        </nz-form-item>
+
+        <div class="w-100 d-flex align-items-center justify-content-end" >
+          <button nz-button nzType="link" type="button" (click)="destroyModal(true)" 
+              class="no-shadow radius-100-px d-flex align-items-center m-2 btn-1">
+              <icon-set  iconKey="cancel"></icon-set>&nbsp;
+              <span class="  text-007B77"> {{g[_language.lang].cancellation}} </span>
+          </button>
+  
+          <button nz-button nzType="primary" type="submit" (click)="save()"
+          class="btn btn-1Main   btn-primary mx-2 radius-10-px color1">
+           <icon-set iconKey="SaveMain" iconClass="svg-custom2BTNMain"></icon-set>&nbsp;
+          <span > {{g[_language.lang].confirmation}} </span>
+          </button>
+      </div>        
+      </form>
+    </div>
+  </ng-container>
+</nz-modal>

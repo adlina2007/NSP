@@ -1,0 +1,196 @@
+$color-light-7-1: #acd2fb; //box shadow and calander header BG
+$color-light-2: #fcfcfe; //calander body BG
+$color-light-2-1: #ffffff; //bg desktopIcon
+$color-light-2-5: #efefef; //collaps header
+$color-light-5-1: #242529; //
+
+:root {
+  --fc-font-size: 1rem;
+  --fc-header-font-size: 1rem;
+  --fc-weekday-font-size: 0.86rem;
+  --fc-event-font-size: 0.86rem;
+}
+
+@media (max-width: 1200px) {
+  :root {
+    --fc-font-size: 13px;
+    --fc-header-font-size: 13px;
+    --fc-weekday-font-size: 11px;
+    --fc-event-font-size: 11px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --fc-font-size: 0.86rem;
+    --fc-header-font-size: 0.86rem;
+    --fc-weekday-font-size: 11px;
+    --fc-event-font-size: 11px;
+  }
+}
+
+.fc {
+  font-size: var(--fc-font-size);
+}
+
+.fc-toolbar,
+.fc-toolbar h2 {
+  font-size: var(--fc-header-font-size);
+}
+
+.fc-day-header,
+.fc-col-header-cell {
+  font-size: var(--fc-weekday-font-size);
+}
+
+.fc-event {
+  font-size: var(--fc-event-font-size);
+}
+
+.fc-time,
+.fc-slats td,
+.fc-time-grid-event .fc-time {
+  font-size: var(--fc-event-font-size);
+}
+
+.calendar-container {
+  width: 100%;
+  max-width: 100%;
+  /* ensures it doesn’t overflow on small screens */
+}
+
+.calendar-scroll {
+  overflow-x: auto;
+}
+
+/* Common font baseline for FullCalendar elements */
+.fc {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  font-size: var(--fc-font-size);
+}
+
+.fc-toolbar,
+.fc-toolbar-title {
+  font-size: var(--fc-header-font-size);
+}
+
+.fc-day-header,
+.fc-col-header-cell {
+  font-size: var(--fc-weekday-font-size);
+  font-weight: 600;
+}
+
+.fc-event,
+.fc-event-dot {
+  font-size: var(--fc-event-font-size);
+}
+
+.fc-time-grid-event .fc-time,
+.fc-time {
+  font-size: var(--fc-event-font-size);
+}
+
+.fc .fc-button-primary:disabled {
+  background-color: $color-light-2-5;
+  border-color: transparent;
+  color: $color-light-5-1;
+}
+
+.fc .fc-button-primary:not(:disabled).fc-button-active,
+.fc .fc-button-primary:not(:disabled):active {
+  background-color: #a6cbff;
+  border-color: transparent;
+  color: $color-light-5-1;
+}
+
+.fc .fc-button-primary:hover {
+  background-color: $color-light-2-5;
+  border-color: $color-light-2-5;
+  color: $color-light-5-1;
+}
+
+.fc .fc-button-primary {
+  background-color: $color-light-2-5;
+  border-color: $color-light-2-5;
+  color: $color-light-5-1;
+}
+
+.fc .fc-button:focus {
+  outline: 0px;
+  border: transparent;
+  border-width: 0px;
+  border: 1px $color-light-2-1;
+  margin: 1px;
+}
+
+.fc .fc-daygrid-event {
+  margin-top: 1px;
+  z-index: 0;
+  white-space: normal;
+}
+
+.fc .fc-daygrid-day-number {
+  font-size: 0.8rem;
+}
+
+td div div a div {
+  padding: 0px 4px 0px 0px;
+}
+
+full-calendar div div table tbody tr td div div {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+full-calendar div div table tbody tr td div div div a div {
+    background: transparent !important;
+}
+.fc .fc-button-group {
+    display: inline-flex;
+    position: relative;
+    vertical-align: middle;
+    border: 1px solid #e5e7eb;
+    background: transparent;
+    border-radius: 5px;
+}
+.fc .fc-button-primary:hover, .fc .fc-button-primary {
+    background-color: transparent;
+    border-color: #efefef;
+    color: #242529;
+}
+.fc {
+    font-family: "IRANSansFaNum" !important;
+    font-size: var(--fc-font-size)1rem;
+}
+.fc .fc-daygrid-day.fc-day-today {
+    background-color: rgb(172 210 251 / 48%);
+}
+thead {
+  background-color: $color-light-7-1;
+}
+
+tbody {
+  background-color: $color-light-2;
+}
+
+a.fc-event,
+a.fc-event:hover {
+  text-decoration: none;
+  background-color: transparent;
+}
+
+//**********************
+th.resizable {
+  position: relative;
+}
+
+th.resizable .resizer {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+  user-select: none;
+}

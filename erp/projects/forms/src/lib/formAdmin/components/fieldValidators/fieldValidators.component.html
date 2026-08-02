@@ -1,0 +1,128 @@
+<div class="col-12 d-flex justify-content-start flex-wrap" [formGroup]="myForm">
+  <div class="col-lg-3 col-md-4 col-sm-6 col-12 my-auto">
+    <label class="mx-1">{{ g[_language.lang].isRequired }} </label>
+    <input type="checkbox" nz-checkbox formControlName="isRequired" />
+  </div>
+  <div class="col-lg-3 col-md-4 col-sm-6 col-12 px-2 mt-2">
+    <label class="mx-1">Max Length :</label>
+    <input
+      class="mx-1"
+      type="number"
+      nz-input
+      formControlName="maxLength"
+      placeholder="Max Length"
+    />
+  </div>
+  <div class="col-lg-3 col-md-4 col-sm-6 col-12 px-2 mt-2">
+    <label class="mx-1">Min Length :</label>
+    <input
+      type="number"
+      nz-input
+      formControlName="minLength"
+      placeholder="Min Length"
+    />
+  </div>
+  <div class="col-lg-3 col-md-4 col-sm-6 col-12 px-2 mt-2">
+    <label class="mx-1">Max Value :</label>
+    <input
+      type="number"
+      nz-input
+      formControlName="maxValue"
+      placeholder="Max Value"
+    />
+  </div>
+  <div class="col-lg-3 col-md-4 col-sm-6 col-12 px-2 mt-2">
+    <label class="mx-1">Min Value :</label>
+    <input
+      type="number"
+      nz-input
+      formControlName="minValue"
+      placeholder="MinValue"
+    />
+  </div>
+  <div class="col-lg-3 col-md-4 col-sm-6 col-12 px-2 mt-2">
+    <label class="mx-1">Pattern :</label>
+    <input
+    class="direction-ltr"
+      type="text"
+      nz-input
+      formControlName="pattern"
+      placeholder="Pattern"
+    />
+  </div>
+  <div class="col-lg-3 col-md-4 col-sm-6 col-12 px-2 mt-2">
+    <label class="mx-1">Max Variable :</label>
+    <input
+      type="text"
+    class="direction-ltr"
+
+      nz-input
+      formControlName="maxVariable"
+      placeholder="Max Variable"
+    />
+  </div>
+  <div class="col-lg-3 col-md-4 col-sm-6 col-12 px-2 mt-2">
+    <label class="mx-1">Min Variable :</label>
+    <input
+      type="text"
+    class="direction-ltr"
+
+      nz-input
+      formControlName="minVariable"
+      placeholder="Min Variable"
+    />
+  </div>
+  <div class="col-lg-3 col-md-4 col-sm-6 col-12 px-2 mt-2">
+    <span>Action Name :</span>
+    <nz-select
+      nzShowSearch
+      class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+      nzPlaceHolder="Action Name"
+      formControlName="actionName"
+    >
+      <nz-option [nzValue]="'null'" [nzLabel]="'---'">---</nz-option>
+      <nz-option [nzValue]="'MaxServerDate'" [nzLabel]="'MaxServerDate'"
+        >MaxServerDate</nz-option
+      >
+      <nz-option [nzValue]="'MinServerDate'" [nzLabel]="'MinServerDate'"
+        >MinServerDate</nz-option
+      >
+    </nz-select>
+  </div>
+  <div class="col-lg-3 col-md-4 col-sm-6 col-12 px-2 mt-2">
+    <span>Max Date :</span>
+
+    <jalali-date-picker
+      [inputClass]="
+        'ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder   '
+      "
+      placeholder="max Date"
+      formControlName="maxDate"
+    >
+    </jalali-date-picker>
+  </div>
+  <div class="col-lg-3 col-md-4 col-sm-6 col-12 px-2 mt-2">
+    <span>Min Date :</span>
+
+    <jalali-date-picker
+      [inputClass]="
+        'ant-input w-100 custom_input 
+        fk-h-39 bg-F8F7F3 placeholder-f-14
+         radius-12-px text-center IRANSansWebFaNumBold 
+         IRANSansFaNum-placeholder   '
+      "
+      placeholder="Min Date"
+      formControlName="minDate"
+    >
+    </jalali-date-picker>
+  </div>
+
+  <div
+    class="col-lg-3 col-md-4 col-sm-6 col-12 px-2 mt-2 d-flex justify-content-center align-items-end"
+  >
+    <button class="btn btn-1Main   btn-primary mx-2 radius-10-px color1" nzType="primary" (click)="saveOrEdit()">
+       <icon-set iconKey="SaveMain" iconClass="svg-custom2BTNMain"></icon-set>&nbsp;
+      {{ g[_language.lang].save }}
+    </button>
+  </div>
+</div>

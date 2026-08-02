@@ -1,0 +1,64 @@
+.app-header-item:nth-child(1) {
+    width: 3rem;
+}
+.app-header-item:nth-child(2) {
+    width: 3rem;
+}
+.app-header-item:nth-child(4) {
+    width: 9rem;
+}
+nz-header {
+    transition: .6s;
+
+    &.collapsed-header {
+        height: 24px !important;
+        .app-header-item {
+            visibility: hidden !important;
+        }
+    }
+}
+.arrowTop {
+    align-items: start;
+}
+.arrowDown {
+    align-items: start;
+}
+//****************************** 
+
+.container {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  border: 2px solid #333;
+  overflow: hidden; /* برای اینکه محتوای لایه رویی از کانتینر بیرون نزند */
+}
+
+/* لایه زیرین معمولاً تمام فضای کانتینر را پر می‌کند */
+.base-layer {
+  width: 100%;
+  height: 100%;
+  background-color: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* لایه رویی با absolute در کانتینر والد قرار می‌گیرد */
+.overlay-layer {
+  position: absolute;
+  
+  /* برای قرار دادن دقیق در وسط کانتینر */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  /* استایل ظاهری */
+  background-color: rgba(0, 123, 255, 0.8); /* رنگ آبی با شفافیت */
+  color: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  
+  /* تعیین اولویت نمایش (اعداد بالاتر، لایه را بالاتر می‌برند) */
+  z-index: 10;
+}

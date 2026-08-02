@@ -1,0 +1,101 @@
+<div class="d-flex justify-content-end mb-3">
+  <icon-set [iconKey]="'addCircle'"></icon-set>
+</div>
+<nz-table #basicTable [nzData]="apiList">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Url</th>
+      <th>Method</th>
+      <th>Body</th>
+      <th>QueryString</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let data of apiList">
+      <td>{{data.title}}</td>
+      <td>{{data.url}}</td>
+      <td>{{data.method}}</td>
+      <td>{{data.body}}</td>
+      <td>{{data.queryString}}</td>
+      <td>
+        <icon-set [iconKey]="'edit'" iconClass="pointer" (click)="edit(data)"></icon-set>
+        <icon-set [iconKey]="'delete'" iconClass="pointer" nz-popconfirm *ngxPermissionsOnly="['Root']"
+          nzPopconfirmTitle="{{g[_language.lang].sureDeleteRecord}}" nzPopconfirmPlacement="bottom"
+          (nzOnConfirm)="delete(data.id)"></icon-set>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+<nz-modal nzca [(nzVisible)]="isVisible" [nzTitle]="title" [nzWidth]="'70%'" (nzOnCancel)="handleCancel()"
+  (nzOnOk)="saveOrEdit()">
+  <ng-container *nzModalContent>
+    <div class="container mt-4">
+      <form nz-form [formGroup]="myForm">
+        <!-- First Row -->
+        <div class="row">
+          <!-- Title -->
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Title <span class="text-danger">*</span></label>
+            <nz-form-control [nzErrorTip]="titleErrorTpl">
+              <input nz-input formControlName="title" placeholder="Enter title">
+              <ng-template #titleErrorTpl let-control>
+                <ng-container *ngIf="control.hasError('required')">
+                  Title is required
+                </ng-container>
+              </ng-template>
+            </nz-form-control>
+          </div>
+          <!-- URL -->
+          <div class="col-md-4 mb-3">
+            <label class="form-label">URL <span class="text-danger">*</span></label>
+            <nz-form-control [nzErrorTip]="urlErrorTpl">
+              <input nz-input formControlName="url" placeholder="Enter URL">
+              <ng-template #urlErrorTpl let-control>
+                <ng-container *ngIf="control.hasError('required')">
+                  URL is required
+                </ng-container>
+              </ng-template>
+            </nz-form-control>
+          </div>
+          <!-- Method -->
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Method <span class="text-danger">*</span></label>
+            <nz-form-control [nzErrorTip]="methodErrorTpl">
+              <nz-select formControlName="method" nzPlaceHolder="Select method">
+                <nz-option nzValue="GET" nzLabel="GET"></nz-option>
+                <nz-option nzValue="POST" nzLabel="POST"></nz-option>
+                <nz-option nzValue="PUT" nzLabel="PUT"></nz-option>
+                <nz-option nzValue="DELETE" nzLabel="DELETE"></nz-option>
+              </nz-select>
+              <ng-template #methodErrorTpl let-control>
+                <ng-container *ngIf="control.hasError('required')">
+                  Method is required
+                </ng-container>
+              </ng-template>
+            </nz-form-control>
+          </div>
+        </div>
+        <!-- Second Row -->
+        <div class="row">
+          <!-- Query String (Optional) -->
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Query String</label>
+            <nz-form-control>
+              <input nz-input formControlName="queryString" placeholder="Enter query string">
+            </nz-form-control>
+          </div>
+          <!-- Body (Optional) -->
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Body</label>
+            <nz-form-control>
+              <textarea nz-input formControlName="body" placeholder="Enter request body"
+                [nzAutosize]="{minRows: 3}"></textarea>
+            </nz-form-control>
+          </div>
+        </div>
+      </form>
+    </div>
+  </ng-container>
+</nz-modal>

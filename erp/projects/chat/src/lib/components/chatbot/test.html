@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fa" class="light-style customizer-hide" dir="rtl">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>ورود | سامانه شناسه یکتا پتروشیمی</title>
+    <meta name="description" content="سامانه احراز هویت متمرکز شناسه یکتا (ورود یکپارچه پتروشیمی)" />
+    <meta name="author" content="Sina Moradi">
+    <meta name="generator" content="Samiantec,NIE">
+    <meta name="keywords"
+        content="uid,iuid,sso,شناسه یکتا دانشگاه ایلام,احراز هویت متمرکز,احراز هویت مرکزی,سامانه ورود یکپارچه,auth,cas">
+    <meta name="theme-color" content="#696cff">
+    <meta name="msapplication-navbutton-color" content="#696cff">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#696cff">
+    <meta name="csrf-token" content="Isi01jHN07VWyq7HBrT7B0j5lRG0MwsjfsH2Za17">
+    <link rel="canonical" href="https://id.ilpc.local/login" />
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="https://id.ilpc.local/theme/img/favicon/favicon.ico" />
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://id.ilpc.local/theme/vendor/fonts/boxicons.css" />
+    <link rel='stylesheet' href='https://id.ilpc.local/theme/css/boxicons.min.css'>
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="https://id.ilpc.local/theme/vendor/css/core.css"
+        class="template-customizer-core-css" />
+    <link rel="stylesheet" href="https://id.ilpc.local/theme/vendor/css/theme-default.css"
+        class="template-customizer-theme-css" />
+    <link rel="stylesheet" href="https://id.ilpc.local/theme/css/demo.css" />
+    <!-- Vendors CSS -->
+    <link rel="stylesheet" href="https://id.ilpc.local/theme/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+    <!-- Helpers -->
+    <script src="https://id.ilpc.local/theme/vendor/js/helpers.js"></script>
+    <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
+    <script src="https://id.ilpc.local/theme/js/config.js"></script>
+    <!-- Page CSS -->
+    <link rel="stylesheet" href="https://id.ilpc.local/theme/css/login.css" />
+    <link rel="stylesheet" href="https://id.ilpc.local/theme/vendor/css/pages/page-auth.css" />
+    <link rel="preload" as="style" href="https://id.ilpc.local/build/assets/app-oaNG-WEp.css" />
+    <link rel="stylesheet" href="https://id.ilpc.local/build/assets/app-oaNG-WEp.css" />
+</head>
+
+<body dir="rtl">
+
+    <!-- Content -->
+
+    <div class="area">
+        <ul class="circles">
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+        </ul>
+    </div>
+
+    <div class="container-xxl">
+        <div class="authentication-wrapper authentication-basic container-p-y">
+            <div class="authentication-inner">
+                <!--<div style="margin-bottom: 8px; background: var(&#45;&#45;bs-body-bg); padding: 4px; color: orangered">
+                    متن اطلاعیه فوری
+                </div>-->
+                <div class="card">
+                    <div class="card-body">
+                        <!-- Logo -->
+                        <div class="app-brand justify-content-center mb-4">
+                            <span class="app-brand-link gap-2">
+                                <span class="app-brand-text demo text-body fw-bolder" style="font-size: x-large">احراز
+                                    هویت <span class="text-primary">متمرکز</span></span>
+                            </span>
+                        </div>
+
+                        <form id="formAuthentication" class="mb-3">
+                            <input type="hidden" name="_token" value="Isi01jHN07VWyq7HBrT7B0j5lRG0MwsjfsH2Za17"
+                                autocomplete="off">
+                            <div class="mb-3">
+                                <label for="username" class="form-label">نام کاربری</label>
+                                <div class="input-group input-group-merge">
+                                    <input type="text" class="form-control" id="username" name="username"
+                                        placeholder="نام کاربری را وارد کنید" spellcheck="false" autocomplete="username"
+                                        maxlength="20" tabindex="1000">
+                                    <span class="input-group-text"><i class="bx bx-user"></i></span>
+                                </div>
+                                <span id="username-error" class="error"></span>
+                            </div>
+                            <div class="mb-3 form-password-toggle">
+                                <div class="d-flex justify-content-between">
+                                    <label class="form-label" for="password">گذرواژه</label>
+                                </div>
+                                <div class="input-group input-group-merge">
+                                    <span class="input-group-text cursor-pointer"><i class="bx bx-hide"></i></span>
+                                    <input type="password" id="password" class="form-control" style="padding-right: 4px"
+                                        name="password" placeholder="گذرواژه را وارد کنید" maxlength="64"
+                                        tabindex="1001" />
+                                    <span class="input-group-text"><i class="bx bx-lock"></i></span>
+                                </div>
+
+                                <div class="d-flex justify-content-end mt-2">
+                                    <a href="https://id.ilpc.local/password" tabindex="1003">
+                                        <small>گذرواژه را فراموش کرده‌اید؟</small>
+                                    </a>
+                                </div>
+
+                                <span id="password-error" class="error"></span>
+                            </div>
+                            <div class="mb-3" id="captcha_container" style="display: none;">
+                                <label for="captcha_code" class="form-label red-asterisk">کد امنیتی</label>
+                                <div class="input-group input-group-merge" id="captcha-input-group">
+                                    <input type="text" style="padding-left: 1.15rem" class="form-control eng-text"
+                                        id="captcha_code" name="captcha_code" placeholder="کد امنیتی را وارد کنید"
+                                        spellcheck="false" autocomplete="off" maxlength="5">
+
+                                </div>
+                                <span id="captcha_code-error" class="error"></span>
+                            </div>
+                            <div class="h16"></div>
+                            <div class="mb-3">
+                                <button class="btn btn-primary d-grid w-100" type="submit" id="submit" tabindex="1002">
+                                    <div>
+                                        <span>ورود</span>
+                                        <span id="loginSpinner" class="spinner-grow spinner-grow-sm ms-1"
+                                            style="vertical-align: middle; display: none" role="status"
+                                            aria-hidden="true"></span>
+                                    </div>
+
+                                </button>
+                            </div>
+                            <div>
+                                <span id="login-error" class="error"></span>
+                            </div>
+                        </form>
+
+
+                        <div class="divider">
+                            <div class="divider-text">یا</div>
+                        </div>
+
+                        <div class="text-center">
+                            <span class="btn btn-primary btn-sm" style="background: #b90000; display: none;"
+                                id="via-passkey">
+                                ورود با کلید عبور
+                                <img class="sso-icon "
+                                    src="https://id.ilpc.local/theme/img/icons/sso-logos/passkey-white.png"
+                                    height="24px" />
+                                <span id="passkeySpinner" class="spinner-grow spinner-grow-sm ms-1"
+                                    style="vertical-align: middle; display: none" role="status"
+                                    aria-hidden="true"></span>
+                            </span>
+                            <div class="btn btn-secondary btn-sm" id="show-more">
+                                سایر راه‌های ورود
+                                <i class="bx bx-log-in align-sub"></i>
+                            </div>
+                        </div>
+
+                        <div id="spacer" class="mb-3" style="display: none"></div>
+
+                        <div id="via-otp" class="sso-btn mb-2" style="display: none;" data-bs-toggle="modal"
+                            data-bs-target="#otpGuideModal">
+                            <div class="sso-icon-wrapper">
+                                <img class="sso-icon" src="https://id.ilpc.local/theme/img/icons/sso-logos/sms.svg" />
+                            </div>
+                            <p class="btn-text">راهنمای ورود با رمز یک بار مصرف</p>
+                        </div>
+
+                        <div id="via-alumni" class="sso-btn mb-2" style="display: none;">
+                            <div class="sso-icon-wrapper" style="align-content: center; text-align: center;">
+                                <i class="bx bxs-graduation align-sub"></i>
+                            </div>
+                            <p class="btn-text">ورود فارغ التحصیلان</p>
+                        </div>
+
+                        <div id="via-usw" class="sso-btn mb-2" style="display: none;">
+                            <div class="sso-icon-wrapper">
+                                <img class="sso-icon" src="https://id.ilpc.local/theme/img/icons/sso-logos/usw.png" />
+                            </div>
+                            <p class="btn-text">ورود از طریق دولت من</p>
+                        </div>
+
+
+
+                    </div>
+                </div>
+
+                <div class="my-row">
+
+                    <button id="announcements" class="btn btn-outline-secondary btn-sm d-grid w-100 my-column"
+                        style="margin-top: 1.15rem; z-index: 1; margin-left: 4px; background: var(--bs-body-bg)"
+                        data-bs-toggle="offcanvas" data-bs-target="#offcanvasStart"
+                        aria-controls="offcanvasStart">اطلاعیه‌ها</button>
+
+                    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasStart"
+                        aria-labelledby="offcanvasStartLabel">
+                        <div class="offcanvas-header">
+                            <h5 id="offcanvasStartLabel" class="offcanvas-title">اطلاعیه‌ها</h5>
+                            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
+                                aria-label="Close"></button>
+                        </div>
+                        <div class="offcanvas-body my-auto mx-0 flex-grow-0">
+
+                            <ul class="rules">
+                                <li>
+                                    بدون اطلاعیه‌ی عمومی
+                                </li>
+                            </ul>
+
+                            <button id="dismiss-announcements" type="button"
+                                class="btn btn-primary mb-2 d-grid w-100">متوجه شدم</button>
+
+                        </div>
+                    </div>
+
+                    <button id="guides" class="btn btn-outline-secondary btn-sm d-grid w-100 my-column"
+                        style="margin-top: 1.15rem; z-index: 1; margin-left: 2px; margin-right: 2px; background: var(--bs-body-bg)"
+                        data-bs-toggle="offcanvas" data-bs-target="#offcanvasStart4"
+                        aria-controls="offcanvasStart4">راهنما</button>
+
+                    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasStart4"
+                        aria-labelledby="offcanvasStartLabel">
+                        <div class="offcanvas-header">
+                            <h5 id="offcanvasStartLabel" class="offcanvas-title">راهنما</h5>
+                            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
+                                aria-label="Close"></button>
+                        </div>
+                        <div class="offcanvas-body my-auto mx-0 flex-grow-0">
+
+                            <h6>
+                                برای نمایش راهنما، روی لینک موضوع مورد نظر کلیک کنید:
+                            </h6>
+                            <ul class="rules">
+                                <li>
+                                    راهنمایی یافت نشد
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button id="rules" class="btn btn-outline-secondary btn-sm d-grid w-100 my-column"
+                        style="margin-top: 1.15rem; z-index: 1; margin-right: 4px; background: var(--bs-body-bg)"
+                        data-bs-toggle="offcanvas" data-bs-target="#offcanvasStart2"
+                        aria-controls="offcanvasStart">قوانین</button>
+
+                    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasStart2"
+                        aria-labelledby="offcanvasStartLabel2">
+                        <div class="offcanvas-header">
+                            <h5 id="offcanvasStartLabel2" class="offcanvas-title">قوانین</h5>
+                            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
+                                aria-label="Close"></button>
+                        </div>
+                        <div class="offcanvas-body my-auto mx-0 flex-grow-0">
+                            <ul class="rules">
+                                <li>
+                                    اتصال تنها از طریق 802.1x –EAP WPA2 Enterprise با استفاده از نام کاربری یکتا
+                                    امکان‌پذیر است.
+                                </li>
+                                <li>
+                                    محدودیت حجمی برای تمامی کاربران در نظر گرفته نشده است ولی افرادی که اقدام به دانلود
+                                    سیستماتیک (دانلود مستمر) کنند، اتصال آن‌ها به شبکه محدود خواهد گردید.
+                                </li>
+                                <li>
+                                    هرگونه اختلال در شبکه شامل تغییر آدرس فیزیکی دستگاه، اسکن شبکه و ایجاد انواع اختلال
+                                    در شبکه موجب محدودیت در دسترسی به شبکه برای شخص صاحب نام کاربری و شخص صاحب وسیله
+                                    متصل به شبکه خواهد شد و در صورت تکرار طبق قوانین با شخص مذکور برخورد خواهد گردید.
+                                </li>
+                                <li>
+                                    وظیفه نگهداری نام کاربری یکتا با وجود ثبت شماره همراه دارنده اکانت به عهده وی خواهد
+                                    بود و مسئولیت هرگونه سوء استفاده بر عهده دارنده اکانت می‌باشد.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- OTP Guide Modal -->
+    <div class="modal fade" id="otpGuideModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">راهنمای ورود با رمز یک بار مصرف</h5>
+                    <button type="button" class="btn-close new-style10" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul style="line-height: 2rem">
+                        <li>از رمز یک بار مصرف دریافت شده مثل رمز عادی می‌توانید استفاده نمایید. اما این رمز حداکثر ۲۴
+                            ساعت اعتبار داشته و تنها یکبار قابل استفاده است.</li>
+                        <li class="text-danger">این رمز قابل استفاده در سیستم وایرلس نمی‌باشد.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- / Content -->
+
+    <!-- Core JS -->
+    <!-- build:js /theme/vendor/js/core.js -->
+    <script src="https://id.ilpc.local/theme/vendor/libs/jquery/jquery.js"></script>
+    <script src="https://id.ilpc.local/theme/vendor/libs/popper/popper.js"></script>
+    <script src="https://id.ilpc.local/theme/vendor/js/bootstrap.js"></script>
+    <script src="https://id.ilpc.local/theme/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+    <script src="https://id.ilpc.local/theme/vendor/js/menu.js"></script>
+    <!-- endbuild -->
+    <!-- Main JS -->
+    <script src="https://id.ilpc.local/theme/js/main.js"></script>
+    <!-- Page JS -->
+    <script>
+        const AnnouncementId = 0;
+        const isInitiallyBot = false;
+        const loginMethodUSW = "";
+        const loginMethodOTP = "1";
+        const loginMethodPasskey = "1";
+        const loginMethodAlumni = "";
+    </script>
+    <link rel="modulepreload" as="script" href="https://id.ilpc.local/build/assets/login-BxcXMpeK.js" />
+    <script type="module" src="https://id.ilpc.local/build/assets/login-BxcXMpeK.js"></script>
+
+</body>
+
+</html>

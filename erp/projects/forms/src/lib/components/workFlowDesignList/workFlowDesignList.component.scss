@@ -1,0 +1,18 @@
+::ng-deep {
+    .flow-history-modal .ant-modal {
+        width: auto !important;
+    }
+     .ant-pagination-options-quick-jumper {
+        input {
+            border-radius: 8px;
+            border: 1px solid #d9d9d9;
+            padding: 4px 8px;
+            transition: all 0.3s;
+            
+            &:hover, &:focus {
+                border-color: #007B77;
+                box-shadow: 0 0 0 2px rgba(0, 123, 119, 0.2);
+            }
+        }
+    }
+}

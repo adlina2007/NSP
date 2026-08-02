@@ -1,0 +1,29 @@
+
+/* ::ng-deep .preview-modal .ant-modal {
+    width: 80% !important;
+} */
+
+@media (max-width: 680px) {
+    ::ng-deep .preview-modal .ant-modal {
+        width: auto !important;
+    }
+}
+
+::ng-deep .preview-modal .ant-modal-content {
+    direction: rtl;
+    border-radius: 0.86rem;
+}
+::ng-deep .preview-modal .ant-modal-title {
+    text-align: start;
+}
+
+::ng-deep .preview-modal .ant-modal-header {
+    border-radius: 0.86rem 0.86rem 0 0;
+}
+::ng-deep .preview-modal .ant-form-item-label label {
+    margin: 0;
+}
+
+::ng-deep .preview-modal .ant-modal-body {
+    padding: 1rem !important;
+}

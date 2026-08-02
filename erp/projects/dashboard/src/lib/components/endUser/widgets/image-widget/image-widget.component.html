@@ -1,0 +1,40 @@
+ 
+
+<div class="p-1 m-1 d-flex justify-content-between">
+    <h3>{{widgetItem.title}}</h3>
+    <span nz-dropdown nzTrigger="click" [nzDropdownMenu]="menu" class="WidgetIcon font-18 pointer">
+        <icon-set iconKey="threeLine"></icon-set>
+    </span>
+    <nz-dropdown-menu #menu="nzDropdownMenu">
+        <ul nz-menu>
+            <li>
+                <icon-set iconKey="edit" iconClass="WidgetIcon mx-1 pointer" (click)="edit()"
+                    *ngxPermissionsOnly="['Root']" />
+            </li>
+            <li>
+                <icon-set iconKey="closeSquare" iconClass="mx-1 WidgetIcon pointer" nz-popconfirm
+                    *ngxPermissionsOnly="['Root']" nzPopconfirmTitle="{{g[_language.lang].sureDeleteChart}}"
+                    nzPopconfirmPlacement="bottom" (nzOnConfirm)="delete()" />
+            </li>
+        </ul>
+    </nz-dropdown-menu>
+</div>
+
+  <div [ngStyle]="{height: (widgetItem.rowSpan*80)+'px' }" class="w-100">
+       <nz-carousel nzArrows [nzDots]="true" *ngIf="widgetItem.imageConfig && widgetItem.imageConfig.length > 0" 
+                 [nzAutoPlay]="true" 
+                 [nzEffect]="strategy"
+                 [nzAutoPlaySpeed]="4000"
+                 class="image-carousel">
+        
+        <div nz-carousel-content *ngFor="let image of sortedImageConfig; let i = index" class="rounded-5">
+  <div class="carousel-image-container d-flex justify-content-around rounded-5" (click)="ItemClick(image.route)">
+    <img [src]="imageUrl+image.id+'&&phrese='+currentDate" (click)="ItemClick(image.route)"
+         [ngStyle]="{height: ((widgetItem.rowSpan*80)-20)+'px', order: image.priorityImage }" 
+         [alt]="'Image ' + (i + 1)" 
+         class="carousel-image w-100"
+         loading="lazy">
+  </div>
+</div>
+    </nz-carousel>
+      </div>

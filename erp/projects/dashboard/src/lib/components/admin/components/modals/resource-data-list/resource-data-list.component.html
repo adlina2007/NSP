@@ -1,0 +1,21 @@
+<div class="modal-body">
+  <div class="table-scroll-container">
+    <nz-table [nzData]="data" [nzLoading]="loading" [nzFrontPagination]="false" [nzShowPagination]="false"
+      [nzBordered]="true" [nzScroll]="{ x: '100%' }" class="fullsize-table">
+      <thead>
+        <tr>
+          <th nzWidth="50px">#</th>
+          <th *ngFor="let col of columns">{{ col }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of data; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td *ngFor="let cell of row">
+            <div class="cell-wrapper">{{ cell }}</div>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+<div>
+    <div style="text-align: left;" class="flex-row ">
+        <button (click)="printEditor()" class="printBTN">Print</button>
+    </div>
+    <ckeditor [editor]="Editor" [config]="config" [data]="editorData" [disabled]="isDisabled"
+        (change)="onChange($event)" (focus)="onTouched($event)" *ngIf="isLayoutReady"></ckeditor>
+</div>

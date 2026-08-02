@@ -1,0 +1,413 @@
+<div class="w-100">
+  <form class="d-flex flex-wrap direction" [formGroup]="myForm">
+    <div class="row w-100" style="padding: 0px 10px 0px 10px;">
+      <!-- گروه - عنوان - کاربر - شرح - وضعیت - تاریخ - فوریت -->
+      <section class="d-flex flex-wrap justify-content-between w-100 align-items-center">
+        <div class="row w-100" style="padding-right: 10px;">
+          <div class=" col-md-12 p-1">
+            <nz-form-item>
+              <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                <span>{{g[_language.lang].title}} {{g[_language.lang].activity}}</span>
+              </nz-form-label>
+              <nz-form-control [nzSpan]="24" class="text-center">
+                <input id="title" formControlName="title"
+                  class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                  [ngClass]="{'invalid-control': myForm.controls['title'].invalid}" />
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+        <div class="row w-100" style="padding-right: 10px;">
+          <div class=" col-md-12 p-1">
+            <nz-form-item>
+              <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                <span>{{g[_language.lang].description}}</span>
+              </nz-form-label>
+              <nz-form-control [nzSpan]="24" class="text-center">
+                <textarea nz-input type="text" #Description formControlName="description" type="multiline"
+                  style="height: 70px;"
+                  class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-start IRANSansWebFaNumBold IRANSansFaNum-placeholder  "></textarea>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+        <div class="row w-100" style="padding-right: 10px;">
+          <div class=" col-md-6 p-1">
+            <nz-form-item>
+              <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                <span> {{g[_language.lang].User}} </span>
+              </nz-form-label>
+              <nz-form-control [nzSpan]="24" class="text-center">
+                <nz-select class="w-100" formControlName="userId" nzMode="multiple">
+                  <nz-option nzCustomContent *ngFor="let item of dataSource" [nzValue]="item?.id"
+                    [ngClass]="{'invalid-control': myForm.controls['userId'].invalid}"
+                    nzLabel="{{item.firstname}} {{item.lastname}}">{{item.firstname}} {{item.lastname}}</nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div class=" col-md-6 p-1">
+            <nz-form-item>
+              <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                <span>{{g[_language.lang].date}}</span>
+              </nz-form-label>
+              <ng-container *ngIf="lang == 'fa'">
+                <jalali-date-picker placeholder="{{g[_language.lang].FromDate}}" formControlName="fromDate"
+                  style="height: 20px; z-index: 1001;" [timeEnable]="false"
+                  class="ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder   invalid-control':
+                'ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder   "></jalali-date-picker>
+              </ng-container>
+              <ng-container *ngIf="lang != 'fa'">
+                <input [owlDateTime]="dt" [owlDateTimeTrigger]="dt" formControlName="fromDate" title="7"
+                  class="ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  " />
+                <owl-date-time #dt  [pickerType]="'calendar'"></owl-date-time>
+              </ng-container>
+            </nz-form-item>
+          </div>
+        </div>
+        <div class="row w-100" style="padding-right: 10px;">
+          <div class=" col-md-6 p-1">
+            <nz-form-item>
+              <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                <span> {{g[_language.lang].LastStatus}} </span>
+              </nz-form-label>
+              <nz-form-control [nzSpan]="24" class="text-center">
+                <nz-select nzShowSearch formControlName="lastStatus"
+                  class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                  [ngClass]="{'invalid-control': myForm.controls['lastStatus'].invalid}">
+                  <nz-option *ngFor="let x of listLookupType" nzValue="{{x.id}}" nzLabel="{{x.title}}" nzCustomContent>
+                    <span [style]="'color: #' + x.color+';'">{{x.title}}</span>
+                  </nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          
+<div class=" col-md-6 p-1 ">
+            <nz-form-item><!-- [ngClass]="{'d-none': doRepeat == false}"زمان خاتمه -->
+              <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                <span>{{g[_language.lang].ToDate}}</span>
+              </nz-form-label>
+              <ng-container *ngIf="lang == 'fa'">
+                <jalali-date-picker placeholder="{{g[_language.lang].ToDate}}" formControlName="toDate"
+                  [timeEnable]="false" style="height: 20px;; z-index: 1001"
+                  class="ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder   invalid-control':
+                'ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder   "></jalali-date-picker>
+              </ng-container>
+              <ng-container *ngIf="lang != 'fa'">
+                <input [owlDateTime]="dt2" [owlDateTimeTrigger]="dt2" formControlName="toDate" title="6"
+                  class="ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  " />
+                <owl-date-time #dt2 [pickerType]="'calendar'"></owl-date-time>
+              </ng-container>
+            </nz-form-item>
+          </div>
+        </div>
+        <div class="row w-100" style="padding-right: 10px;">
+          <div class=" col-md-6 p-1 ">
+            <nz-form-item>
+              <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                <span> {{g[_language.lang].doningPercent}} </span>
+              </nz-form-label>
+              <nz-input-group class="radius-12-px d-flex flex-column align-items-center">
+                <input (input)="handelProgress($event, 'doningPercent')"
+                  [value]="myForm.controls['doningPercent'].value * 100 | toFixed : 3"
+                  class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder"
+                  type="range" min="0" step="0.1" max="100" />
+                <input
+                  class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                  type="text" formControlName="doningPercent" style="border: 0px;" />
+              </nz-input-group>
+            </nz-form-item>
+          </div>
+        </div>
+      </section>
+      <nz-collapse>
+        <!-- تکرار شنونده -->
+        <nz-collapse-panel nzHeader="{{g[_language.lang].doRepeat}}">
+          <div class="row w-100">
+            <div class=" col-md-4 p-1">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                  <span> {{g[_language.lang].doRepeat}} {{g[_language.lang].type}}</span>
+                </nz-form-label>
+                <nz-select
+                  class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                  formControlName="RepeatType" (ngModelChange)="onRepeatTypeChange($event)">
+                  <nz-option *ngFor="let item of RepeatTypes" [nzValue]="item.id"
+                    [nzLabel]="item.title">{{item.title}}</nz-option>
+                </nz-select>
+              </nz-form-item>
+            </div>
+
+            <div class=" col-md-4 p-1">
+              <nz-form-item *ngIf="TypeJobWeekly">
+                <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                  <span>{{g[_language.lang].weekly}}:</span>
+                </nz-form-label>
+                <nz-select formControlName="daysWeek" nzMode="multiple"
+                  class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+                  <nz-option *ngFor="let item of daysOfWeek" [nzValue]="item.value" [nzLabel]="item.label">
+                  </nz-option>
+                </nz-select>
+              </nz-form-item>
+            </div>
+          </div>
+          <div class="row w-100">
+            <div class=" col-md-3 p-1 ">
+              <nz-form-item *ngIf="TypeJobMonthly">
+                <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                  <span>{{g[_language.lang].month}}:</span>
+                </nz-form-label>
+                <nz-select formControlName="months" nzMode="multiple"
+                  class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+                  <nz-option *ngFor="let item of monthsValue" [nzValue]="item.value" [nzLabel]="item.label">
+                  </nz-option>
+                </nz-select>
+              </nz-form-item>
+            </div>
+            <div class=" col-md-3 p-1">
+              <nz-form-item *ngIf="TypeJobMonthly">
+                <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                  <span>{{g[_language.lang].day}}:</span>
+                </nz-form-label>
+                <nz-select formControlName="daysMonth" nzMode="multiple"
+                  class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+                  <nz-option *ngFor="let item of daysOfMonth" [nzValue]="item.id" [nzLabel]="item.name">
+                  </nz-option>
+                </nz-select>
+              </nz-form-item>
+            </div>
+            <div class=" col-md-3 p-1 ">
+              <nz-form-item *ngIf="TypeJobYearly">
+                <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                  <span>{{g[_language.lang].startYear}}</span>
+                </nz-form-label>
+                <nz-select formControlName="fromYear"
+                  class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+                  <nz-option *ngFor="let item of years" [nzValue]="item.id" [nzLabel]="item.name">
+                  </nz-option>
+                </nz-select>
+              </nz-form-item>
+            </div>
+            <div class=" col-md-3 p-1">
+              <nz-form-item *ngIf="TypeJobYearly">
+                <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                  <span>{{g[_language.lang].endYear}}</span>
+                </nz-form-label>
+                <nz-select formControlName="toYear"
+                  class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+                  <nz-option *ngFor="let item of years" [nzValue]="item.id" [nzLabel]="item.name">
+                  </nz-option>
+                </nz-select>
+                <!-- <nz-select [(ngModel)]="selectedYearTo" style="width: 150px;" placeholder="Select Year to"
+                  [ngModelOptions]="{standalone: true}">
+                  <nz-option *ngFor="let year of years" [nzValue]="year" [nzLabel]="year.toString()"></nz-option>
+                </nz-select> -->
+              </nz-form-item>
+            </div>
+          </div>
+
+          <div class="row w-100">
+            <div class=" col-md-4 p-1 d-none">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                  <span>{{g[_language.lang].Hour}}</span>
+                </nz-form-label>
+                <nz-form-control [nzSpan]="24" class="text-center">
+                  <input nz-input type="number" #FromHour formControlName="fromHour" value="8"
+                    class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  " />
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+            <div class=" col-md-4 p-1 d-none">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                  <span>{{g[_language.lang].ToHour}}</span>
+                </nz-form-label>
+                <nz-form-control [nzSpan]="24" class="text-center">
+                  <input nz-input type="number" #ToHour formControlName="toHour" value="8"
+                    class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  " />
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+        </nz-collapse-panel>
+        <!-- جزئیات -->
+        <nz-collapse-panel nzHeader="{{g[_language.lang].details}}">
+          <div class="row w-100">
+            <div class=" col-md-4 p-1">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                  <span>{{g[_language.lang].group}}</span>
+                </nz-form-label>
+                <nz-select formControlName="category"
+                  class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+                  <nz-option *ngFor="let item of categorys" [nzValue]="item.id" [nzLabel]="item.title">
+                    {{item.title}}
+                  </nz-option>
+                </nz-select>
+              </nz-form-item>
+            </div>
+            <div class=" col-md-4 p-1 ">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                  <span> {{g[_language.lang].uploadFile}} </span>
+                </nz-form-label>
+                <nz-form-control [nzSpan]="24" class="text-center">
+                  <label class="pointer btn btn-1 text-white   flex-grow-1">
+                    <span>{{ g[_language.lang].uploadFile}}</span>
+                    <input class="d-none" type="file" id="fileupload" (change)="uploadChange($event)"
+                      formControlName="fileupload" />
+                  </label>
+                  <button *ngIf="getUploaderTitle().hasFile" class="btn btn-outline-danger mx-2 h-100" nz-popconfirm
+                    nzPopconfirmTitle="{{g[this._language.lang].SureDeleteFile}}" (nzOnConfirm)="removeFile()"
+                    nz-tooltip="{{g[this._language.lang].deleteFile}}" nzTooltipOverlayClassName="numeric-input">
+                    <icon-set iconKey="delete" iconClass="svg-customFillRed" [width]="'20px'" [height]="'20px'" />
+                  </button>
+                  <button *ngIf="getUploaderTitle().hasFile" class="btn btn-outline-secondary" (click)="viewFile()"
+                    nz-tooltip="{{g[this._language.lang].displayFile}}" nzTooltipOverlayClassName="numeric-input">
+                    <icon-set iconKey="Eye" iconClass="svg-custom2" />
+                  </button>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+            <div class=" col-md-4  p-1">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                  <span> {{g[_language.lang].formName}} </span>
+                </nz-form-label>
+                <nz-form-control [nzSpan]="24" class="text-center">
+                  <div class="d-flex justify-content-between">
+                    <div style="width: 70%;">
+                      <nz-select id="route" nzShowSearch class="w-100" formControlName="formName">
+                        <nz-option *ngFor="let item of listFormName" [nzLabel]="item.description"
+                          [nzValue]="'forms/' + item.schemaName + '.' + item.tableName + '/' + item.description"></nz-option>
+                      </nz-select>
+                    </div>
+                    <div class="p-1" style="width: 30%;">
+                      <button nz-button class="btn btn-1Main   btn-primary m-0 radius-10-px color1 w-100" *ngIf="isEdit"
+                        (click)="formLinkClick()">{{g[_language.lang].open}}</button>
+                    </div>
+                  </div>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+        </nz-collapse-panel>
+        <nz-collapse-panel nzHeader="{{g[_language.lang].Reminder}}">
+          <!-- یادآوری -->
+          <div class=" col-md-4">
+            <nz-form-item>
+              <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                <span>{{g[_language.lang].Reminder}}</span>
+              </nz-form-label>
+              <ng-container *ngIf="lang == 'fa'">
+                <jalali-date-picker  formControlName="reminder" [timeEnable]="true"
+                  style="height: 20px; z-index: 1001"
+                  class="ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder invalid-control':'ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder "></jalali-date-picker>
+              </ng-container>
+              <ng-container *ngIf="lang != 'fa'">
+                <input [owlDateTime]="dt1" [owlDateTimeTrigger]="dt1" formControlName="reminder" title="5"
+                  class="ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  " />
+                <owl-date-time #dt1 ></owl-date-time>
+              </ng-container>
+            </nz-form-item>
+          </div>
+        </nz-collapse-panel>
+        <!-- فعالیت پیشرفته -->
+        <nz-collapse-panel nzHeader="{{g[_language.lang].activity}} {{g[_language.lang].advance}}">
+          <div class="row w-100">
+            <div class=" col-md-3 p-1">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                  <span>{{g[_language.lang].PlanTime}}</span>
+                </nz-form-label>
+                <input id="PlanTime" inputmode="numeric" maxlength="8" formControlName="PlanTime" title="1"
+                  class="ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  " />
+              </nz-form-item>
+            </div>
+            <div class=" col-md-3 p-1">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                  <span>{{g[_language.lang].RealTime}}</span>
+                </nz-form-label>
+                <input id="RealTime" inputmode="numeric" value="0" maxlength="8" formControlName="RealTime"
+                  class="ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  " />
+              </nz-form-item>
+            </div>
+            <div class=" col-md-3 p-1">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                  <span>{{g[_language.lang].dependency}} {{g[_language.lang].type}}</span>
+                </nz-form-label>
+                <nz-select
+                  class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                  formControlName="dependencyType">
+                  <nz-option *ngFor="let item of dependencyTypes" [nzValue]="item.id" [nzLabel]="item.title">
+                    {{item.title}}
+                  </nz-option>
+                </nz-select>
+              </nz-form-item>
+            </div>
+            <div class=" col-md-3 p-1">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                  <span> {{g[_language.lang].dependency}} {{g[_language.lang].activity}}</span>
+                </nz-form-label>
+                <nz-form-control [nzSpan]="24" class="text-center">
+                  <nz-select id="route" nzShowSearch class="w-100" formControlName="dependencyTask">
+                    <nz-option *ngFor="let item of listTaskName" [nzLabel]="item.title"
+                      [nzValue]="item.taskId"></nz-option>
+                  </nz-select>
+                </nz-form-control>
+              </nz-form-item>
+            </div>
+          </div>
+          <div class="row w-100">
+            <div class=" col-md-6 p-1">
+              <nz-form-item>
+                <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                  <span>{{g[_language.lang].RealDate}}</span>
+                </nz-form-label>
+                <ng-container *ngIf="lang == 'fa'">
+                  <jalali-date-picker placeholder="{{g[_language.lang].RealDate}}" formControlName="realDoDate"
+                    style="height: 20px;; z-index: 1001" [timeEnable]="false"
+                    class="ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder   invalid-control':
+                'ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder   "></jalali-date-picker>
+                </ng-container>
+                <ng-container *ngIf="lang != 'fa'">
+                  <input [owlDateTime]="dt3" [owlDateTimeTrigger]="dt3" formControlName="realDoDate" title="8"
+                    class="ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder " />
+                  <owl-date-time #dt3  [pickerType]="'calendar'"></owl-date-time>
+                </ng-container>
+              </nz-form-item>
+
+            </div>
+          </div>
+        </nz-collapse-panel>
+      </nz-collapse>
+    </div>
+  </form>
+  <!-- *nzModalFooter -->
+  <div class="w-100 d-flex align-items-center mt-5 div-footer">
+    <button nz-button nzType="primary" type="submit" (click)="save(false)" *ngIf="!isEdit" [nzLoading]="loading"
+      class="btn btn-1Main   btn-primary mx-2 radius-10-px color1">
+      <icon-set iconKey="SaveMain" iconClass="svg-custom2BTNMain"></icon-set>&nbsp;
+      <span class="  text-white"> {{g[_language.lang].save}} </span>
+    </button>
+    <span *ngIf="AccessEdit">
+      <button type="button" class="btn btn-1Main btn-primary mx-2 radius-10-px" (click)="save(true)" *ngIf="isEdit">
+        <icon-set iconKey="edit" iconClass="svg-custom2BTNMain"></icon-set>&nbsp;
+        {{g[_language.lang].edit}}
+      </button></span>
+    <button nz-button nzType="link" type="button" (click)="destroyModal(true)"
+      class="btn btn-1   btn-primary mx-2 radius-10-px color1">
+      <icon-set iconKey="cancel"></icon-set>&nbsp;
+      <span class=""> {{g[_language.lang].cancellation}} </span>
+    </button>
+    <!-- <button type="button" class="btn btn-1   btn-primary mx-2 radius-10-px" (click)="UpdateStatus()" *ngIf="isEdit">
+      <icon-set iconKey="edit"></icon-set>&nbsp;
+      {{g[_language.lang].UpdateStatus}}
+    </button> -->
+  </div>
+</div>

@@ -1,0 +1,73 @@
+<div class="d-flex justify-content-between">
+  <div style=" height: 25px;" class="me-1 w-0">
+    <!-- <span class="ChartTitle" hidden>{{widgetItem.caption}}</span> -->
+    <p style=" font-size: 1rem; " class=" textwarp-ellipsis" [ngStyle]="{width: (widgetItem.colSpan*100)+'px'}"
+      [nz-tooltip]="widgetItem.title">{{widgetItem.title}}</p>
+  </div>
+  <div class="text-center">
+    <!-- Three dots icon -->
+    <span nz-dropdown nzTrigger="click" [nzDropdownMenu]="menu" class="WidgetIcon font-18 pointer">
+      <icon-set iconKey="threeDot"></icon-set>
+    </span>
+
+    <!-- Dropdown Menu -->
+    <nz-dropdown-menu #menu="nzDropdownMenu">
+      <ul nz-menu>
+
+        <!-- Filter -->
+        <li nz-menu-item (click)="filterModal()">
+          <span class="WidgetIcon font-18 pointer mx-1 " [title]="g[_language.lang].filter">
+            <icon-set [iconKey]="'filter'"
+              [iconClass]="privateFilterWidget.length>0? 'svg-custom2' :'text-secondary'"></icon-set>
+          </span>
+        </li>
+
+        <!-- Edit (Root only) -->
+        <li nz-menu-item *ngxPermissionsOnly="['Root']" (click)="openModal()">
+          <span class="WidgetIcon font-18 pointer" [title]="g[_language.lang].chartOperations">
+            <icon-set iconKey="edit" *ngxPermissionsOnly="['Root']" />
+          </span>
+        </li>
+
+        <!-- Delete (Root only) -->
+        <li nz-menu-item *ngxPermissionsOnly="['Root']" nz-popconfirm nzPopconfirmPlacement="left"
+          [nzPopconfirmTitle]="g[_language.lang].sureDeleteChart" (nzOnConfirm)="deleteNumber()">
+          <span class="WidgetIcon font-18 pointer mx-1">
+            <icon-set [iconKey]="'closeSquare'"></icon-set>
+          </span>
+        </li>
+
+      </ul>
+    </nz-dropdown-menu>
+  </div>
+
+</div>
+<div class="border border-1 rounded-4 shadow " style="align-content: center;" (click)="getSubCategory()"
+    [ngStyle]="{height: (widgetItem.rowSpan*100)+'px', background:backGroundColor}">    
+    <div class="d-flex justify-content-center align-items-center ">
+        <div class="col-12 d-flex justify-content-start">
+          <div class="col-3 d-flex justify-content-center py-2">
+                 <icon-set [iconKey]="widgetItem.icon" [iconClass]="'h-1'" [width]="numberConfig.fontSize? numberConfig.fontSize*2.8+16+'px':'1.15rem'"
+                [height]="numberConfig.fontSize? numberConfig.fontSize*2.8+16+'px':'1.15rem'" iconClassStroke="svg-customBalck"></icon-set>
+            </div>
+            <div class="col-6 d-flex justify-content-center align-items-center" *ngIf="numberItem" >
+                <nz-spin nzSimple nzSize="large" class="position-absolute" *ngIf="spinner"></nz-spin>
+              
+                <p *ngIf="numberConfig.format!='numberShorthand'" class="ms-2 font-bold"
+                    [ngStyle]="{color: colorNumber,fontSize :numberConfig.fontSize? numberConfig.fontSize*2.8+16+'px':'1.15rem'}">
+                    {{this.numberShow?.toLocaleString()}}
+                </p>
+                <p *ngIf="numberConfig.format=='numberShorthand'" class="ms-2 font-bold"
+                    [ngStyle]="{color: colorNumber,fontSize :numberConfig.fontSize? numberConfig.fontSize*2.8+16+'px':'1.15rem'}">
+                    {{this.numberShow |numberAbbreviation }}
+                </p>
+         
+                  <p *ngIf="numberConfig.postFix" class="font-bold ps-1"
+                    [ngStyle]="{color: colorNumber,fontSize :numberConfig.fontSize? numberConfig.fontSize*2.8+16+'px':'1.15rem'}">
+                    {{' '+numberConfig.postFix}}</p>
+                <input type="text" [value]="numberItem[0].NumberValue"  [id]="widgetItem.id+'_number'" class="d-none">
+            </div>
+            
+        </div>
+    </div>
+</div>

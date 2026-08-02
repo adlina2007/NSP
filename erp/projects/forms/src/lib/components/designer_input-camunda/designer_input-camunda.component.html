@@ -1,0 +1,14 @@
+<div
+  class="diagram-parent"
+>
+  <flow-designer-camunda [isEditModal]="isEditModal" [xml]="xml" [processId]="processId" [processKey]="processKey"  [componentName]="componentName"
+    [url]="diagramUrl"
+    (importDone)="handleImported($event)"
+  ></flow-designer-camunda>
+
+  <div class="import-error" *ngIf="importError">
+    <strong>Failed to render diagram: </strong>
+    {{ importError.message }}
+  </div>
+</div>
+

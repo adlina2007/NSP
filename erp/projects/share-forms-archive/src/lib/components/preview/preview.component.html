@@ -1,0 +1,23 @@
+<section>
+  <div>
+    <img [src]="fileUrl" alt="image preview" class="w-auto" style="max-width: 100%;"
+      *ngIf="['jpg', 'png', 'tiff', 'gif', 'jpeg'].indexOf(fileType.toLowerCase()) > -1">
+    <div class="w-100 mt-2 text-end">
+      <a nz-button #autoLink [nzType]="'primary'" hidden="hidden" target="_blank" download="{{nzModalData.title}}"
+        [href]="fileUrl">
+        {{g[_language.lang].downloadFile}}</a>
+      <button type="button" [nzLoading]="loading" nz-button nzType="primary" (click)="download(true)"
+        class="no-shadow radius-100-px d-flex align-items-center m-2 btn-1">
+        <icon-set iconKey="download"></icon-set>&nbsp;
+        <span> {{g[_language.lang].downloadFile}}</span>
+      </button>
+    </div>
+  </div>
+  <div class="w-100 d-flex align-items-center justify-content-end" *nzModalFooter>
+    <button nz-button nzType="link" type="button" (click)="destroyModal()"
+      class="no-shadow radius-100-px d-flex align-items-center m-2 btn-1">
+      <icon-set iconKey="close"></icon-set>&nbsp;
+      <span> {{g[_language.lang].close}}</span>
+    </button>
+  </div>
+</section>

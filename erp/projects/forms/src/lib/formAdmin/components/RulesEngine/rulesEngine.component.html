@@ -1,0 +1,163 @@
+<div class="d-flex col-12 justify-content-start">
+  <div class="col-3 mx-2">
+    <button class="btn btn-1   btn-primary mx-2 radius-10-px" (click)="showModalAdd()">
+      <icon-set iconKey="add" iconClass="svg-custom2h"></icon-set>&nbsp;
+      {{g[_language.lang].add}}
+    </button>
+  </div>
+</div>
+<hr />
+<nz-table [nzData]="ruleValue">
+  <thead class="div-header">
+    <tr>
+      <th>{{g[_language.lang].row}}</th>
+      <th>ConstantTitle</th>
+      <th>SourceForm</th>
+      <th>TargetForm</th>
+      <th>SourceField</th>
+      <th>TargetField</th>
+      <th>Alias</th>
+      <th>RuleValue</th>
+      <th>{{g[_language.lang].operation}}</th>
+    </tr>
+  </thead>
+  <tbody class="div-body">
+    <tr *ngFor="let data of ruleValue;let i=index">
+      <td>{{ i+1 }}</td>
+      <td>{{ data.constantValue ==null ? "":data.constantValue.title }}</td>
+      <td>{{ data.sourceForm }}</td>
+      <td>{{ data.targetForm }}</td>
+      <td>{{ data.sourceField }}</td>
+      <td>{{ data.targetField }}</td>
+      <td>{{ data.alias }}</td>
+      <td>{{ data.ruleValue }}</td>
+      <td>
+        <button class="btn btn-1   btn-primary mx-2 radius-10-px">
+          <icon-set iconKey="editForm"></icon-set>&nbsp;
+          <span>{{g[_language.lang].edit}}</span>
+        </button>
+        <button class="btn btn-1   btn-primary mx-2 radius-10-px" nz-popconfirm
+          nzPopconfirmTitle="{{g[_language.lang].sureDeleteRecord}}" (nzOnConfirm)="deleteRow(data.id)">
+          <icon-set iconKey="delete" iconClass="svg-customFillRed"></icon-set>&nbsp;
+          <span>{{g[_language.lang].delete}}</span>
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+<!--Modal-->
+<nz-modal [(nzVisible)]="RuleModalVisible" nzTitle="Add Rule " (nzOnCancel)="modalLoockupClose()" [nzFooter]="null">
+  <ng-container *nzModalContent>
+    <div class="col-12 d-flex justify-content-between flex-row flex-wrap" [formGroup]="RuleForm">
+      <div class="col-md-4 col-sm-12 col-12">
+        <div class="col-11">
+          <span> constant Title : </span>
+          <nz-select nzShowSearch
+            class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            nzPlaceHolder="constant Title" formControlName="constantId">
+            <nz-option [nzValue]="'null'" [nzLabel]="'---'">---</nz-option>
+            <nz-option *ngFor="let item of listConstantValue" nzValue="{{item.id}}"
+              nzLabel="{{item.title}}"></nz-option>
+          </nz-select>
+        </div>
+      </div>
+      <div class="col-md-4 col-sm-12 col-12">
+        <div class="col-11">
+          <span> sourceForm : </span>
+          <nz-select nzShowSearch (ngModelChange)="changeTable($event,true)"
+            class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            nzPlaceHolder="sourceForm" formControlName="sourceForm">
+            <nz-option [nzValue]="'null'" [nzLabel]="'---'">---</nz-option>
+
+            <nz-option *ngFor="let item of FormMetadata" nzValue="{{item.entityName}}"
+              nzLabel="{{item.description}}"></nz-option>
+          </nz-select>
+        </div>
+      </div>
+      <div class="col-md-4 col-sm-12 col-12">
+        <div class="col-11">
+          <span> targetForm : </span>
+          <nz-select nzShowSearch (ngModelChange)="changeTable($event,true,true)"
+            class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            nzPlaceHolder="targetForm" formControlName="targetForm">
+            <nz-option [nzValue]="'null'" [nzLabel]="'---'">---</nz-option>
+
+            <nz-option *ngFor="let item of FormMetadata" nzValue="{{item.entityName}}"
+              nzLabel="{{item.description}}"></nz-option>
+          </nz-select>
+        </div>
+      </div>
+      <div class="col-md-4 col-sm-12 col-12">
+        <div class="col-11">
+          <span> sourceField : </span>
+          <nz-select
+            class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            nzPlaceHolder="sourceField" formControlName="sourceField">
+            <nz-option [nzValue]="'null'" [nzLabel]="'---'">---</nz-option>
+
+            <nz-option *ngFor="let item of dependent" [nzValue]="item.columnName"
+              [nzLabel]="item.description?item.description:item.columnName">{{item.description?item.description:item.columnName}}</nz-option>
+
+          </nz-select>
+        </div>
+      </div>
+
+
+      <div class="col-md-4 col-sm-12 col-12">
+        <div class="col-11">
+
+          <span> targetField : </span>
+          <nz-select
+            class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            nzPlaceHolder="targetField" formControlName="targetField">
+            <nz-option [nzValue]="'null'" [nzLabel]="'---'">---</nz-option>
+
+            <nz-option *ngFor="let item of dependentTarget" [nzValue]="item.columnName"
+              [nzLabel]="item.description?item.description:item.columnName">{{item.description?item.description:item.columnName}}</nz-option>
+
+          </nz-select>
+        </div>
+      </div>
+
+
+
+
+      <div class="col-md-4 col-sm-12 col-12">
+        <div class="col-11">
+
+          <span>alias : </span>
+          <nz-input-group class="radius-12-px">
+            <input
+              class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+              type="text" nz-input placeholder="{{g[_language.lang].alias}}" formControlName="alias" />
+          </nz-input-group>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-sm-12 col-12">
+        <div class="col-11">
+
+          <span> ruleValue : </span>
+          <nz-select
+            class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            nzPlaceHolder="ruleValue" formControlName="ruleValue">
+            <nz-option [nzValue]="'null'" [nzLabel]="'---'">---</nz-option>
+
+            <nz-option *ngFor="let item of dependent" [nzValue]="item.columnName"
+              [nzLabel]="item.description?item.description:item.columnName">{{item.description?item.description:item.columnName}}</nz-option>
+
+          </nz-select>
+        </div>
+      </div>
+
+
+      <div class="col-md-4 col-sm-12 col-12">
+        <button class="btn btn-1   btn-primary mx-2 radius-10-px" (click)="save()">
+          <icon-set iconKey="registration"></icon-set>&nbsp;
+          {{g[_language.lang].registration}}
+        </button>
+
+      </div>
+    </div>
+  </ng-container>
+</nz-modal>

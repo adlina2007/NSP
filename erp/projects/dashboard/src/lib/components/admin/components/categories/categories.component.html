@@ -1,0 +1,126 @@
+<section>
+  <!-- <h3>{{g[_language.lang].groups}}</h3>
+  <hr *ngIf="!isRelocation"> -->
+  <div class="d-flex align-items-center col-xl-12 col-md-8 col-12 flex-wrap">
+    <div *ngIf="!isRelocation" class="d-flex col-12 mb-2">
+      <button [nzLoading]="loading" nz-button nzType="primary" type="button"
+        class="btn btn-1   btn-primary mx-2 radius-10-px" (click)="newCategory()">
+        <span>{{g[_language.lang].newGroup}}</span>
+        <icon-set iconKey="add" iconClass="svg-custom2"></icon-set>
+      </button>
+      <button [nzLoading]="loading" nz-button nzDanger type="button" *ngIf="selectedNode?.key"
+        class="btn btn-1   btn-primary mx-2 radius-10-px" nz-popconfirm
+        [nzPopconfirmTitle]="g[_language.lang].sureDeleteCategory" (nzOnConfirm)="deleteCategory()">
+        <icon-set iconKey="delete" iconClass="svg-customFillRed"></icon-set>&nbsp;
+        {{g[_language.lang].delete}}
+      </button>
+      <button [nzLoading]="loading" nz-button type="button" *ngIf="selectedNode?.key"
+        class="btn btn-1   btn-primary mx-2 radius-10-px" nz-popconfirm
+        [nzPopconfirmTitle]="g[_language.lang].sureChangeNameIconCategory" (nzOnConfirm)="updateCategory()">
+        <icon-set iconKey="edit"></icon-set>&nbsp;
+        {{g[_language.lang].edit}}
+      </button>
+      <button nz-button type="button" *ngIf="selectedNode?.key" class="btn btn-1 btn-primary mx-2 radius-10-px"
+        (click)="openCategoryModal()">
+        <span class="me-1">{{g[_language.lang].relocation}}</span>
+        <icon-set iconKey="selectedParentNode"></icon-set>&nbsp;
+        <span *ngIf="selectedParentNode?.id">({{selectedParentNode?.name}})</span>
+      </button>
+    </div>
+    <div *ngIf="!isRelocation" class="d-flex col-12 mb-2">
+      <span *ngIf="!!selectedIcon" style="width: 120px; display: flex;">
+        <icon-set iconKey="RedDeleteFile" (click)="deleteIconClick(selectedNode)" *ngIf="showDelIcon"
+          nz-tooltip="{{g[_language.lang].delete}} {{g[_language.lang].icon}}"></icon-set>
+        <span class="item-icon ng-star-inserted" [innerHTML]="_Sanetizer.bypassSecurityTrustHtml(selectedIcon)"
+          id="selectedIconVar" style="height: 50px; width: 50px;"></span>
+        <span class="item-icon ng-star-inserted" *ngIf="selectedNode?.key" style="height: 50px; width: 50px;"
+          id="selectedIconVarNew" [innerHTML]="_Sanetizer.bypassSecurityTrustHtml(selectedNode?.icon)"
+          [hidden]="iconIsHidden"></span>
+      </span>
+      <input type="text" [hidden]="textIsHidden" id="text" style="height: 100px; width: 100px;">
+      <span>
+        <i class="fa-solid fa-square-plus pointer mx-1 color6" style="color: #000;" nz-dropdown nzTrigger="click"
+          [nzDropdownMenu]="settingsMenu">
+          <icon-set iconKey="add" iconClass="svg-custom2h"></icon-set>
+          <span class="color5 IRANSansWebFaNumBold">{{g[_language.lang].icon}}
+            <icon-set iconKey="add" iconClass="svg-custom2h"></icon-set>
+          </span>
+        </i>
+        <nz-dropdown-menu #settingsMenu>
+          <ul nz-menu>
+            <li nz-menu-item>
+              <div class="d-flex justify-content-center align-items-center pointer" (click)="fileUpload($event)">
+                <!-- <i class="fa-solid fa-upload mx-1"></i> -->
+                <icon-set iconKey="upload" iconClass="svg-custom2h"></icon-set>
+                <span>{{g[_language.lang].uploadFile}}</span>
+              </div>
+              <input type="file" [hidden]="true" id="upload-{{selectedNode?.key}}"
+                (change)="uploadChange($event, selectedNode)">
+            </li>
+            <li nz-menu-item>
+              <div class="d-flex justify-content-center align-items-center pointer" (click)="opentextBox()">
+                <!-- <i class="fa-solid fa-code mx-1"></i> -->
+                <icon-set iconKey="Pen" iconClass="svg-custom2h"></icon-set>
+                <span>{{g[_language.lang].addHTMLCode}}</span>
+              </div>
+            </li>
+            <li nz-menu-item>
+              <div class="d-flex justify-content-center align-items-center pointer" (click)="openfileSVGUpload($event)">
+                <!-- <i class="fa-solid fa-image mx-1"></i> -->
+                <icon-set iconKey="image" iconClass="svg-custom2h"></icon-set>
+                <span>{{g[_language.lang].addSVG}}</span>
+              </div>
+              <input type="file" [hidden]="true" id="uploadSVG-{{selectedNode?.key}}"
+                (change)="uploadSVGChange($event, selectedNode)">
+            </li>
+          </ul>
+        </nz-dropdown-menu>
+      </span>
+      <span>{{g[_language.lang].name}}:</span>
+      <input type="text" nz-input style="width: 16rem;min-width: 10rem;" [(ngModel)]="categoryName"
+        [ngClass]="{'invalid-control': categoryName.length == 0}">
+
+      <span>{{g[_language.lang].priority}}:</span>
+      <input type="number" nz-input style="width: 10rem;min-width: 10rem;" [(ngModel)]="priority">
+    </div>
+    <div *ngIf="!isRelocation" class="d-flex col-12 mb-2">
+      <span>{{g[_language.lang].roles}}:</span>
+      <nz-select
+        class="col-6 col-md-3 fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+        [nzMaxMultipleCount]="100" nzMode="multiple" [(ngModel)]="roleName">
+        <nz-option nzCustomContent [nzLabel]="item.roleName" [nzValue]="item.id" *ngFor="let item of dataSource"
+          class="direction-rtl text-start">
+          {{item.roleName}}</nz-option>
+      </nz-select>
+
+      <span style="padding-right: 5px;padding-left: 5px;">{{g[_language.lang].group}}:</span>
+      <nz-select
+        class="col-6 col-md-3 fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+        [nzMaxMultipleCount]="100" nzMode="multiple" [(ngModel)]="groupName">
+        <nz-option nzCustomContent [nzLabel]="item.name" [nzValue]="item.id" *ngFor="let item of groupDataSource"
+          class="direction-rtl text-start">
+          {{item.name}}</nz-option>
+      </nz-select>
+    </div>
+    <div class="d-flex col-12 mb-2" *ngIf="isRelocation">
+      <button [nzLoading]="loading" nz-button nzType="primary" type="button"
+        class="btn btn-1   btn-primary mx-2 radius-10-px" (click)="toRoot()">
+        <span>{{g[_language.lang].toRoot}}</span>
+        <icon-set iconKey="{{iconKeys.relation}}" iconClass="svg-custom2"></icon-set>
+      </button>
+    </div>
+  </div>
+  <hr *ngIf="!isRelocation">
+  <nz-tree class="bg-color1 round-1" nzBlockNode [nzData]="nodes" nzShowLine (nzClick)="selectNode($event)"
+    [nzMultiple]="false" [nzExpandedIcon]="iconTemp" nzShowIcon style="border-radius: 20px;"
+    [nzTreeTemplate]="treeNode"></nz-tree>
+  <ng-template #iconTemp let-node let-origin="origin">
+    <icon-set *ngIf="node.isExpanded" iconKey="openFolder"></icon-set>
+    <icon-set *ngIf="!node.isExpanded" iconKey="closeFolder"></icon-set>
+  </ng-template>
+  <ng-template #treeNode let-node let-origin="origin">
+    <span class="custom-node">
+      <span>{{node.title}}</span>
+    </span>
+  </ng-template>
+</section>

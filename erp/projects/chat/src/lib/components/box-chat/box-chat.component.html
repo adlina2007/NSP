@@ -1,0 +1,146 @@
+<div class="chat-container">
+    <div class="chat-box">
+        <nz-tabset class="tabset-style rounded-3" [(nzSelectedIndex)]="index" nzType="editable-card" nzHideAdd
+            style="height: 100%;">
+            <nz-tab [nzTitle]="titleTemplate2" style="height: 100%;" class="h-100">
+                <ng-template #titleTemplate2>
+                    <icon-set iconKey="contactChat" iconClass="svg-customHeader"></icon-set>
+                    <div>{{ g[_language.lang].conversation }}</div>
+                </ng-template>
+                <div *ngIf="!chatView" style="height: 100%;">
+                    <icon-set iconKey="searchHeader" iconClass="svg-customHeader"> </icon-set>
+                    <input type="text" [(ngModel)]="searchText"
+                        placeholder="{{g[_language.lang].search}} {{g[_language.lang].chats}} "
+                        class="chat-search-input">
+                    <ul class="contact-list">
+                        <li *ngFor="let chat of searchChats()" (click)="selectChat(chat)">
+                            <div class="contact-info">
+                                <span class="contact-icon2"></span>
+                                <strong>{{getContactName(chat.userId)}}: </strong>
+                                <div class="last-message">
+                                    {{ chat.lastMessage }}
+                                </div>
+                                <span class="chat-date">{{getTimeFromDate(chat.lastMessageDate)}}</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div *ngIf="chatView" style="height: 100%;">
+                    <div class="selected-contact">
+                        <div style="justify-content: flex-start;"><span class="contact-icon2"></span>
+                            {{ selectedContact?.name }}
+                        </div>
+                        <div>
+                            <button class="back-button" (click)="backToMessages()">
+                                <icon-set iconKey="arrowRight" class="svg-customBalck"></icon-set>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="messages-container" #messagesContainer>
+                        <div *ngFor="let message of messages" class="message"
+                            [ngClass]="{'my-message': message.owned, 'contact-message': !message.owned}">
+                            <div class="message-bubble" [title]="message.date">
+                                {{ message.text }}
+                                <div class="message-time"> {{getTimeFromDate(message.date)}}</div>
+                            </div>
+                        </div>
+                        <div *ngIf="messages?.length == 0" class="no-messages">
+                            {{g[_language.lang].noMessagesYet}}.
+                        </div>
+                    </div>
+                    <div class="message-input-container">
+                        <input type="text" [(ngModel)]="newMessage" placeholder="{{g[_language.lang].typeMessage}}..."
+                            class="message-input" (keydown)="onEnterPress($event)">
+                        <icon-set iconKey="send" iconClass="svg-customFillGray" (click)="sendMessage()"
+                            style="cursor: pointer;"></icon-set>
+                        <!-- -->
+                        <form class="d-flex flex-wrap direction" [formGroup]="myForm">
+                            <nz-form-item>
+                                <nz-form-control [nzSpan]="24" class="text-center">
+                                    <label class="pointer btn btn-1 text-white   flex-grow-1">
+                                        <span>{{ g[_language.lang].uploadFile}}</span>
+                                        <input class="d-none" type="file" id="fileupload"
+                                            (change)="uploadChange($event)" formControlName="fileupload" />
+                                    </label>
+                                    <button *ngIf="getUploaderTitle().hasFile" class="btn btn-outline-danger mx-2 h-100"
+                                        nz-popconfirm nzPopconfirmTitle="{{g[this._language.lang].SureDeleteFile}}"
+                                        (nzOnConfirm)="removeFile()" nz-tooltip="{{g[this._language.lang].deleteFile}}"
+                                        nzTooltipOverlayClassName="numeric-input">
+                                        <icon-set iconKey="delete" iconClass="svg-customFillRed" [width]="'20px'"
+                                            [height]="'20px'" />
+                                    </button>
+                                    <button *ngIf="getUploaderTitle().hasFile" class="btn btn-outline-secondary"
+                                        (click)="viewFile()" nz-tooltip="{{g[this._language.lang].displayFile}}"
+                                        nzTooltipOverlayClassName="numeric-input">
+                                        <icon-set iconKey="Eye" iconClass="svg-custom2" />
+                                    </button>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </form>
+                    </div>
+                </div>
+            </nz-tab>
+            <nz-tab [nzTitle]="titleTemplate">
+                <ng-template #titleTemplate>
+                    <icon-set iconKey="conversation"iconClass="svg-customHeader"></icon-set>
+                    <div>{{ g[_language.lang].contacts }}</div>
+                </ng-template>
+                <icon-set iconKey="searchHeader" iconClass="svg-customHeader"></icon-set>
+                <span *ngIf="searchDisplayShow">
+                    <input type="text" [(ngModel)]="searchText"
+                        placeholder="{{g[_language.lang].search}} {{g[_language.lang].contacts}}"
+                        class="chat-search-input">
+                </span>
+                <div style="height: 95%;">
+                    <ul class="contact-list">
+                        <li *ngFor="let contact of searchContacts()" (click)="selectContact(contact)">
+                            <span class="contact-icon"></span>
+                            <span class="contact-name"> {{ contact.name }}</span>
+                        </li>
+                    </ul>
+                </div>
+            </nz-tab>
+
+            <!-- <nz-tab nzTitle="{{g[_language.lang].Messages}}">
+                <form class="d-flex flex-wrap direction" [formGroup]="myForm">
+                    <div class="row w-100">
+                        <div class="p-1">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                                    <span> {{g[_language.lang].whichMemberHaveAccessToChat}}</span>
+                                </nz-form-label>
+                                <nz-select
+                                    class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                                    formControlName="RepeatType" (ngModelChange)="onRepeatTypeChange($event)">
+                                    <nz-option *ngFor="let item of Members" [nzValue]="item.id"
+                                        [nzLabel]="item.name">{{item.name}}</nz-option>
+                                </nz-select>
+                            </nz-form-item>
+                        </div>
+                        <div class="p-1">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                                    <span>{{g[_language.lang].MaxTextChracter}}</span>
+                                </nz-form-label>
+                                <nz-form-control [nzSpan]="24" class="text-center">
+                                    <input nz-input type="number" #FromHour formControlName="fromHour" value="8"
+                                        class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  " />
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                        <div class="p-1">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                                    <span>{{g[_language.lang].MaxFileCapacity}}</span>
+                                </nz-form-label>
+                                <nz-form-control [nzSpan]="24" class="text-center">
+                                    <input nz-input type="number" #FromHour formControlName="fromHour" value="8"
+                                        class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  " />
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                </form>
+            </nz-tab> -->
+        </nz-tabset>
+    </div>
+</div>

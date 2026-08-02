@@ -1,0 +1,60 @@
+<script>
+  marked.setOptions({
+    gfm: true,
+    breaks: true,
+    smartypants: true,
+    headerIds: false,
+    highlight: function (code, lang) {
+      if (lang && hljs.getLanguage(lang)) {
+        return hljs.highlight(code, { language: lang }).value;
+      }
+      return code;
+    }
+  });
+</script>
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      packages: { '[+]': ['noerrors', 'noundefined'] }
+    },
+    options: {
+      skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+      ignoreHtmlClass: 'tex2jax_ignore',
+      processHtmlClass: 'tex2jax_process'
+    },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<div id="app">
+  <div id="connection-status">
+    <span>{{g[_language.lang].status}}: {{connectionStatus}}</span>
+  </div>
+  <div id="main-content">
+    <div id="chat-section" class="d-flex flex-wrap">
+      <div id="chat-history">
+      <ng-container *ngFor="let item of chatContainer" >
+        <div  style="padding-bottom: 0px;margin-bottom: 3px;" class="row w-100" [ngClass]="{'classYou': item.header != g[_language.lang].you}">
+          <div class=" col-md-2 p-1"><span class="MsgHeader" [innerHTML]="_Sanetizer.bypassSecurityTrustHtml(item.header)"></span>:</div>
+          <div class=" col-md-10 p-1"><span class="MsgContent" [innerHTML]="_Sanetizer.bypassSecurityTrustHtml(item.message)"></span></div>
+        </div>
+      </ng-container>
+    </div>
+      <div class="row w-100" style="padding: 0px 15px 0px 10px;justify-content: center;">
+        <textarea type="text" nz-input style="width: 97%;" [(ngModel)]="userInput" value="ping"
+          title="ping" style="color: black;height: 5rem;" (keyup)="onKeyUp()"></textarea>
+      </div>
+      <div class="w-100 d-flex align-items-center div-footer">
+        <button nz-button [nzLoading]="loading" type="button" (click)="sendMessage()" style="color: black;"
+          class="btn btn-1Main btn-primary mx-2 radius-10-px color1">
+          <icon-set iconKey="send" iconClassStroke="svg-custom2BTNMain"></icon-set>&nbsp;
+          <span class="text-white"> {{g[_language.lang].send}} </span>
+        </button>
+        <span>{{g[_language.lang].sendingData}}: {{textCount}} {{g[_language.lang].character}} 
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

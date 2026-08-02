@@ -1,0 +1,69 @@
+<nz-table
+  #auditTable
+  [nzData]="tableDate"
+  [nzPageSize]="10"
+  [nzShowPagination]="true"
+  [nzScroll]="{ x: '1500px' }"
+>
+  <thead>
+    <tr>
+      <th >{{ g[_language.lang].row}}</th>
+      <th >{{ g[_language.lang].tableName}}</th>
+      <th >{{ g[_language.lang].referenceId}}</th>
+      <th >{{ g[_language.lang].User}}</th>
+      <th >{{ g[_language.lang].changedData}}</th>
+      <th  nzRight="0">{{ g[_language.lang].operation}}</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let data of auditTable.data;let i = index">
+
+       <td>
+        <span>{{i+1}}</span>
+      </td>
+      <!-- Entity Name with Description -->
+      <td>
+        <div class="">
+          <div class="entity-name">{{ data.entityDescription }}</div>
+        </div>
+      </td>
+      
+      <!-- Reference ID -->
+      <td>
+
+        <span >{{data.refId}}</span>
+      </td>
+      
+      <!-- User Full Name -->
+      <td>
+        <div class="user-cell">
+          <span class="user-name">{{ data.fullName || 'Unknown User' }}</span>
+        </div>
+      </td>
+      
+      <!-- Changed Date -->
+      <td>
+        <div class="date-cell">
+          <span >
+            {{ data.changedDate | toJalali }}
+          </span>
+        </div>
+      </td>
+      
+
+      
+      <!-- Actions -->
+      <td nzRight="0">
+            <button  type="button" class="mx-1 my-2 ant-btn-i"
+        (click)="viewDetails(data)" nz-tooltip="{{ g[_language.lang].show }}" nzTooltipOverlayClassName="numeric-input">
+        <icon-set iconKey="showInformation" class="transformSVGoperation"></icon-set>&nbsp;
+      </button>
+       <button  type="button" class="mx-1 my-2 ant-btn-i"
+        (click)="viewDetailsGrid(data)" nz-tooltip="{{ g[_language.lang].grid }}" nzTooltipOverlayClassName="numeric-input">
+        <icon-set iconKey="table"></icon-set>&nbsp;
+      </button>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>
+

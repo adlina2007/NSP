@@ -1,0 +1,280 @@
+<div class="w-100 px-3 pb-3 div-content">
+  <div class="mat-elevation-z8 ">
+    <div class="w-100 d-flex flex-wrap align-items-center justify-content-between mb-2">
+      <div class="d-flex align-items-center">
+        <button nz-button nzType="default" type="button" (click)="showModal('add', '')"
+          class="radius-100-px px-3 m-1 btn-1">
+          <icon-set iconKey="addUser" iconClass="svg-custom2" />{{g[_language.lang].addNewUser}}
+        </button>
+        <button nz-button nzType="default" type="button" (click)="refreshGV()" class="radius-100-px px-3 m-1     btn-1">
+          <icon-set iconKey="refresh" iconClass="svg-custom2" />
+          {{g[_language.lang].refresh}}
+        </button>
+      </div>
+      <div class="w-100 overflow-auto">
+        <nz-table #nzTableRef="nzTable" [nzData]="dataSource" nzBordered class="w-100 mt-2 ant-table-custom"
+          nzTableLayout="fixed" #nzTable [nzSize]="'small'" [nzShowPagination]="true" [nzFrontPagination]="true"
+          [nzTotal]="dataSource.length" [nzPageSize]="10" (nzQueryParams)="tableQueryChanged($event)">
+          <thead>
+            <tr>
+              <th style="width: 20px;">{{g[_language.lang].row}}</th>
+              <ng-container *ngFor="let item of tableTitles">
+                <th style="width: 60px;" class="resizable" (mousedown)="initResize($event, item.name)"
+                  [nzLeft]="item.type == 'action'">
+                  <div class="d-flex justify-content-between">
+                    {{ g[_language.lang][item.displayName] }}
+                    <nz-filter-trigger *ngIf="item.type != 'action'" [nzDropdownMenu]="userFilterMenu">
+                      <icon-set iconKey="filter" [iconClass]="findFilter(item.name)"></icon-set>
+                    </nz-filter-trigger>
+                  </div>
+                <nz-dropdown-menu #userFilterMenu="nzDropdownMenu">
+                  <div class="ant-table-filter-dropdown">
+                    <div [formGroup]="myForm" class="search-box">
+                      <input type="text" nz-input placeholder="{{ g[_language.lang][item.displayName] }}"
+                        formControlName="phrase" />
+                      <div class="w-100 d-flex justify-content-between">
+                        <button nz-button nzSize="small" nzType="primary" (click)="getAllUsers(item.name)"
+                          class="search-button bg-base-btn radius-6-px">
+                          {{g[_language.lang].search}}
+                        </button>
+
+                        <button nz-button nzSize="small" (click)="resetFilter()" class="radius-6-px">
+                          {{g[_language.lang].cancellation}}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </nz-dropdown-menu>
+                  <span class="resizer" (mousedown)="initResize($event, item.name)"></span>
+                </th>
+              </ng-container>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let data of nzTable.data;let i = index">
+              <td>
+                <div>{{ (i + 1) + (pageIndex-1)*10}}</div>
+              </td>
+              <td *ngFor="let item of tableTitles">
+                <div *ngIf="item.name == 'fullName'">
+                  {{data.firstname + ' ' + data.lastname}}
+                </div>
+                <div *ngIf="['userName', 'localNames'].indexOf(item.name) > -1">
+                  {{ data[item.name] }}
+                </div>
+                <div *ngIf="item.name == 'companyId'">
+                  {{ companies[data[item.name]] }}
+                </div>
+                <div *ngIf="item.type == 'action'" class="align-items-center d-flex">
+                  <button nz-tooltip="{{g[_language.lang].edit}}" type="button" nz-button nzType="primary"
+                    class="addButton px-2 m-1 operation-svg" nzTooltipOverlayClassName="numeric-input"
+                    (click)="showModal('edit', data.id)">
+                    <icon-set iconKey="Pen"></icon-set>&nbsp;
+                  </button>
+                  <button nz-tooltip="{{g[_language.lang].delete}}" type="button" nz-button
+                    class="cancel-btn m-1 px-2 operation-svg" nz-popconfirm nzTooltipOverlayClassName="numeric-input"
+                    nzPopconfirmTitle="{{g[_language.lang].sureDeleteRecord}}" (nzOnConfirm)="deleteRow(data.userName, i)">
+                    <icon-set iconKey="RedDeleteFile"></icon-set>&nbsp;
+                  </button>
+                  <a nz-tooltip="{{g[_language.lang].active}} / {{g[_language.lang].inActive}}" href="#" nz-popconfirm
+                    nzPopconfirmTitle="{{g[_language.lang].userDeactivated}}" nzTooltipOverlayClassName="numeric-input"
+                    [nzCondition]="data.isActive" (nzOnConfirm)="userActiveConfirm(data)"
+                    (nzOnCancel)="userActiveCancel(data)">
+                    <nz-switch [nzSize]="'small'" [(ngModel)]="data.isActive"></nz-switch>
+                  </a>
+                  <a style="padding-right: 3px;" nz-tooltip="{{g[_language.lang].lock}} / {{g[_language.lang].unLock}}" href="#" nz-popconfirm
+                    nzPopconfirmTitle="{{g[_language.lang].userLocked}}" nzTooltipOverlayClassName="numeric-input"
+                    [nzCondition]="data.lockoutEnabled" (nzOnConfirm)="userLockConfirm(data)"
+                    (nzOnCancel)="userLockCancel(data)">
+                    <nz-switch [nzSize]="'small'" [(ngModel)]="data.lockoutEnabled"></nz-switch>
+                  </a>
+                  <button nz-tooltip="{{g[_language.lang].roles}}" type="button" nz-button nzType="primary"
+                    class="roles-btn m-1 px-2 operation-svg" nzTooltipOverlayClassName="numeric-input"
+                    (click)="showRolesModal(data)">
+                    <icon-set iconKey="UserGroup"></icon-set>&nbsp;
+                  </button>
+                  <button nz-tooltip="{{g[_language.lang].changePassword}}" type="button" nz-button nzType="primary"
+                    nzTooltipOverlayClassName="numeric-input" class="btn-warning m-1 px-1 py-0  operation-svg"
+                    (click)="changePassword(data)">
+                    <icon-set iconKey="key" />&nbsp;
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </nz-table>
+      </div>
+      <!-- <nz-table #nzTableRef="nzTable" class="w-100 mt-2 ant-table-custom" [nzData]="dataSource" nzTableLayout="fixed"
+        nzBordered #nzTable [nzSize]="'small'" [nzShowPagination]="true" [nzFrontPagination]="true"
+        [nzTotal]="dataSource.length" [nzPageSize]="10">
+        <thead>
+          <tr>
+            <th style="width: 20px;">{{g[_language.lang].row}}</th>
+            <ng-container *ngFor="let item of tableTitles">
+              <th style="width: 60px;" class="resizable" (mousedown)="initResize($event, item.name)"
+                [nzLeft]="item.type == 'action'">
+                {{ g[_language.lang][item.displayName] }}
+                <nz-filter-trigger *ngIf="item.type != 'action'" [nzDropdownMenu]="userFilterMenu">
+                  <icon-set iconKey="search" iconClass="svg-custom2"></icon-set>
+                </nz-filter-trigger>
+                <nz-dropdown-menu #userFilterMenu="nzDropdownMenu">
+                  <div class="ant-table-filter-dropdown">
+                    <div [formGroup]="myForm" class="search-box">
+                      <input type="text" nz-input placeholder="{{ g[_language.lang][item.displayName] }}"
+                        formControlName="phrase" />
+                      <div class="w-100 d-flex justify-content-between">
+                        <button nz-button nzSize="small" nzType="primary" (click)="getAllUsers()"
+                          class="search-button bg-base-btn radius-6-px">
+                          {{g[_language.lang].search}}
+                        </button>
+
+                        <button nz-button nzSize="small" (click)="resetFilter()" class="radius-6-px">
+                          {{g[_language.lang].cancellation}}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </nz-dropdown-menu>
+                <span class="resizer" (mousedown)="initResize($event, item.name)"></span>
+              </th>
+            </ng-container>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of nzTable.data;let i = index">
+            <td>
+              <div>
+                {{ i + 1}}
+              </div>
+            </td>
+            <td *ngFor="let item of tableTitles">
+              <div *ngIf="item.name == 'fullName'">
+                {{data.firstname + ' ' + data.lastname}}
+              </div>
+              <div *ngIf="['userName', 'roles'].indexOf(item.name) > -1">
+                {{ data[item.name] }}
+              </div>
+              <div *ngIf="item.name == 'companyId'">
+                {{ companies[data[item.name]] }}
+              </div>
+              <div *ngIf="item.type == 'action'" class="align-items-center d-flex">
+                <button nz-tooltip="{{g[_language.lang].edit}}" type="button" nz-button nzType="primary"
+                  class="addButton px-2 m-1 operation-svg" nzTooltipOverlayClassName="numeric-input"
+                  (click)="showModal('edit', data.id)">
+                  <icon-set iconKey="Pen"></icon-set>&nbsp;
+                </button>
+                <button nz-tooltip="{{g[_language.lang].delete}}" type="button" nz-button
+                  class="cancel-btn m-1 px-2 operation-svg" nz-popconfirm nzTooltipOverlayClassName="numeric-input"
+                  nzPopconfirmTitle="{{g[_language.lang].sureDeleteRecord}}" (nzOnConfirm)="deleteRow(data.id, i)">
+                  <icon-set iconKey="RedDeleteFile"></icon-set>&nbsp;
+                </button>
+                <a nz-tooltip="{{g[_language.lang].active}} / {{g[_language.lang].inActive}}" href="#" nz-popconfirm
+                  nzPopconfirmTitle="{{g[_language.lang].userDeactivated}}" nzTooltipOverlayClassName="numeric-input"
+                  [nzCondition]="data.isActive" (nzOnConfirm)="userActiveConfirm(data)"
+                  (nzOnCancel)="userActiveCancel(data)">
+                  <nz-switch [nzSize]="'small'" [(ngModel)]="data.isActive"></nz-switch>
+                </a>
+                <button nz-tooltip="{{g[_language.lang].roles}}" type="button" nz-button nzType="primary"
+                  class="roles-btn m-1 px-2 operation-svg" nzTooltipOverlayClassName="numeric-input"
+                  (click)="showRolesModal(data)">
+                  <icon-set iconKey="UserGroup"></icon-set>&nbsp;
+                </button>
+                <button nz-tooltip="{{g[_language.lang].changePassword}}" type="button" nz-button nzType="primary"
+                  nzTooltipOverlayClassName="numeric-input" class="btn-warning m-1 px-1 py-0  operation-svg"
+                  (click)="changePassword(data)">
+                  <icon-set iconKey="key" />&nbsp;
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </nz-table> -->
+      <!-- <nz-table #nzTableRef="nzTable" [nzData]="dataSource" nzBordered #nzTable [nzSize]="'small'"
+        [nzScroll]="{ x: '1100px' }" [nzShowPagination]="true" [nzFrontPagination]="true" nzTableLayout="fixed"
+        [nzTotal]="dataSource.length" [nzPageSize]="20" class="w-100 mt-2 ant-table-custom">
+        <thead>
+          <tr>
+            <th  style="width: 20px;" >{{g[_language.lang].row}}</th>
+            <ng-container *ngFor="let item of tableTitles">
+              <th class="resizable" style="width: 60px;" (mousedown)="initResize($event, 'name')"
+                [nzLeft]="item.type == 'action'" 
+                 [nzWidth]="item.type == 'action'? '60px': '100px'">
+                {{ g[_language.lang][item.displayName] }}
+                <nz-filter-trigger *ngIf="item.type != 'action'" [nzDropdownMenu]="userFilterMenu">
+                  <icon-set iconKey="search" iconClass="svg-custom2"></icon-set>
+                </nz-filter-trigger>
+                <nz-dropdown-menu #userFilterMenu="nzDropdownMenu">
+                  <div class="ant-table-filter-dropdown">
+                    <div [formGroup]="myForm" class="search-box">
+                      <input type="text" nz-input placeholder="{{ g[_language.lang][item.displayName] }}"
+                        formControlName="phrase" />
+                      <div class="w-100 d-flex justify-content-between">
+                        <button nz-button nzSize="small" nzType="primary" (click)="getAllUsers()"
+                          class="search-button bg-base-btn radius-6-px">
+                          {{g[_language.lang].search}}
+                        </button>
+
+                        <button nz-button nzSize="small" (click)="resetFilter()" class="radius-6-px">
+                          {{g[_language.lang].cancellation}}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </nz-dropdown-menu>
+                <span class="resizer" (mousedown)="initResize($event, 'name')"></span>
+              </th>
+            </ng-container>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of nzTable.data;let i = index">
+            <td>
+              <div>
+                {{ i + 1}}
+              </div>
+            </td>
+            <td *ngFor="let item of tableTitles">
+              <div *ngIf="item.name == 'fullName'">
+                {{data.firstname + ' ' + data.lastname}}
+              </div>
+              <div *ngIf="['userName', 'roles'].indexOf(item.name) > -1">
+                {{ data[item.name] }}
+              </div>
+              <div *ngIf="item.name == 'companyId'">
+                {{ companies[data[item.name]] }}
+              </div>
+              <div *ngIf="item.type == 'action'" class="align-items-center d-flex">
+                <button nz-tooltip="{{g[_language.lang].edit}}" type="button" nz-button nzType="primary"
+                  class="addButton px-2 m-1 operation-svg" nzTooltipOverlayClassName="numeric-input"
+                  (click)="showModal('edit', data.id)">
+                  <icon-set iconKey="Pen"></icon-set>&nbsp;
+                </button>
+                <button nz-tooltip="{{g[_language.lang].delete}}" type="button" nz-button
+                  class="cancel-btn m-1 px-2 operation-svg" nz-popconfirm nzTooltipOverlayClassName="numeric-input"
+                  nzPopconfirmTitle="{{g[_language.lang].sureDeleteRecord}}" (nzOnConfirm)="deleteRow(data.id, i)">
+                  <icon-set iconKey="RedDeleteFile"></icon-set>&nbsp;
+                </button>
+                <a nz-tooltip="{{g[_language.lang].active}} / {{g[_language.lang].inActive}}" href="#" nz-popconfirm
+                  nzPopconfirmTitle="{{g[_language.lang].userDeactivated}}" nzTooltipOverlayClassName="numeric-input"
+                  [nzCondition]="data.isActive" (nzOnConfirm)="userActiveConfirm(data)"
+                  (nzOnCancel)="userActiveCancel(data)">
+                  <nz-switch [nzSize]="'small'" [(ngModel)]="data.isActive"></nz-switch>
+                </a>
+                <button nz-tooltip="{{g[_language.lang].roles}}" type="button" nz-button nzType="primary"
+                  class="roles-btn m-1 px-2 operation-svg" nzTooltipOverlayClassName="numeric-input"
+                  (click)="showRolesModal(data)">
+                  <icon-set iconKey="UserGroup"></icon-set>&nbsp;
+                </button>
+                <button nz-tooltip="{{g[_language.lang].changePassword}}" type="button" nz-button nzType="primary"
+                  nzTooltipOverlayClassName="numeric-input" class="btn-warning m-1 px-1 py-0  operation-svg"
+                  (click)="changePassword(data)">
+                  <icon-set iconKey="key" />&nbsp;
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </nz-table> -->
+    </div>
+  </div>
+</div>

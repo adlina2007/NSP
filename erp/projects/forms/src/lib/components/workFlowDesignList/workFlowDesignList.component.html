@@ -1,0 +1,65 @@
+<div class="w-100 div-content">
+  <div class="col-12 d-flex justify-content-between flex-wrap">
+  <div class="col-md-3 col-5">
+    <input type="text" placeholder="{{ g[_language.lang].search }}" (keyup)="search($event)" nz-input class="my-2 m-1" />
+  </div>
+   <div class="col-md-2 d-flex justify-content-end mt-1">
+         <button class="  ant-btn-i m-1" (click)="getFlowHistory()" nz-tooltip="{{ g[_language.lang].loadAgain }}"
+          nzTooltipOverlayClassName="numeric-input">
+          <icon-set iconKey="refresh" class="svg-custom2"></icon-set>
+        </button>
+         <button class="  ant-btn-i m-1"  (click)="formRoute('forms/designerInputCamunda/'+g[_language.lang].NewWorkFlow)" 
+         nz-tooltip="{{ g[_language.lang].NewWorkFlow }}"
+          nzTooltipOverlayClassName="numeric-input">
+          <icon-set iconKey="add" class="svg-custom2"></icon-set>
+        </button>
+    </div>
+    </div>
+  <nz-table #nzTable [nzShowPagination]="true" [nzData]="historyData" [nzTotal]="historyData.length"
+    [nzPageSize]="pageSize" [nzPageIndex]="pageIndex" (nzPageIndexChange)="onPageIndexChange($event)"
+    (nzPageSizeChange)="onPageSizeChange($event)" [nzShowSizeChanger]="true" [nzShowQuickJumper]="true"
+    [nzPageSizeOptions]="[10, 20, 30, 50, 100]" class="rounded">
+    <thead>
+      <tr>
+        <th class="text-center" [nzWidth]="'10'">
+          {{ g[_language.lang].row }}
+        </th>
+        <!-- <th>{{ g[_language.lang].ID }}</th> -->
+        <th>{{ g[_language.lang].uniququIdentifier }}</th>
+        <th>{{ g[_language.lang].processKey }}</th>
+        <th>{{ g[_language.lang].name }}</th>
+        <th>{{ g[_language.lang].starterFormKey }}</th>
+        <th>{{ g[_language.lang].operation }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let data of nzTable.data; let i = index">
+        <td>
+          <div class="text-center">
+            {{ (pageIndex - 1) * pageSize + i + 1 }}
+          </div>
+        </td>
+        <!-- <td>{{ data.id }}</td> -->
+        <td>{{ data.uniququIdentifier }}</td>
+        <td>{{ data.processKey }}</td>
+        <td>{{ data.name }}</td>
+        <td>{{ data.starterFormKey }}</td>
+        <td>
+          <!-- <button class="" nz-button
+            (click)="formRoute('forms/designerInputCamundaEdit*'+data.name+'/'+(g[_language.lang].setting)+'_'+data.name+'/'+'θ'+(data.content+'ϑ'+(data.id)))">
+            <icon-set iconClass="svg-custom2" iconKey="edit"></icon-set>
+          </button> -->
+          <button class="mx-1" nz-button
+            (click)="formRoute('forms/designerInputCamundaEdit*'+data.name+'/'+(g[_language.lang].setting)+'_'+data.name+'/'+'θ'+(''+'ϑ'+(data.id) +'ϑ'+(data.processKey)))">
+            <icon-set iconClass="svg-custom2" iconKey="edit"></icon-set>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+  <!-- </nz-tab>
+        <nz-tab [nzTitle]="g[_language.lang].diagram">
+            <flow-designer [processId]="processId" [referenceCode]="referenceCode"></flow-designer>
+        </nz-tab>
+    </nz-tabset> -->
+</div>

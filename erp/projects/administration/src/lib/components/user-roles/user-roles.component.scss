@@ -1,0 +1,131 @@
+::ng-deep {
+
+    .user_roles_crud_modal_page {
+  
+        .ant-modal {
+        }
+  
+        .datepicker-outer-container {
+            position: absolute;
+            z-index: 99999;
+        }
+
+        .ant-form-item {
+            width: 30em;
+        }
+    }
+    // Alternative simpler approach
+// Search input styles
+.search-container {
+    position: relative;
+    margin-bottom: 1.15rem;
+    
+    .role-search-input {
+        width: 100%;
+        padding: 8px 35px 8px 0.86rem;
+        border: 1px solid #d9d9d9;
+        border-radius: 6px;
+        font-size: 1rem;
+        transition: all 0.3s;
+        background-color: #F8F7F3;
+        
+        &:focus {
+            outline: none;
+            border-color: #007B77;
+            box-shadow: 0 0 0 2px rgba(0, 123, 119, 0.2);
+        }
+        
+        &::placeholder {
+            color: #bfbfbf;
+        }
+    }
+    
+    .search-icon {
+        position: absolute;
+        right: 0.86rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #999;
+        pointer-events: none;
+    }
+}
+
+// Table container styles
+.table-container {
+    position: relative;
+    
+    ::ng-deep .ant-table {
+        .ant-table-container {
+            .ant-table-header {
+                position: sticky;
+                top: 0;
+                z-index: 10;
+                
+                table {
+                    thead {
+                        tr {
+                            th {
+                                background: white;
+                                position: sticky;
+                                top: 0;
+                                font-weight: 600;
+                                border-bottom: 2px solid #f0f0f0;
+                            }
+                        }
+                    }
+                }
+            }
+            
+            .ant-table-body {
+                max-height: 400px;
+                overflow-y: auto;
+                
+                &::-webkit-scrollbar {
+                    width: 8px;
+                    height: 8px;
+                }
+                
+                &::-webkit-scrollbar-track {
+                    background: #f1f1f1;
+                    border-radius: 4px;
+                }
+                
+                &::-webkit-scrollbar-thumb {
+                    background: #c1c1c1;
+                    border-radius: 4px;
+                    
+                    &:hover {
+                        background: #a8a8a8;
+                    }
+                }
+            }
+        }
+    }
+    
+    // Fix column widths
+    .ant-table-thead > tr > th,
+    .ant-table-tbody > tr > td {
+        white-space: nowrap;
+        
+        &:first-child {
+            width: 80px;
+            min-width: 80px;
+            max-width: 80px;
+        }
+        
+        &:last-child {
+            width: 100px;
+            min-width: 100px;
+            max-width: 100px;
+        }
+        
+        &:nth-child(2) {
+            width: auto;
+            min-width: 200px;
+        }
+    }
+}
+
+
+  
+  }

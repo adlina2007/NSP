@@ -1,0 +1,228 @@
+<div [formGroup]="myForm" class="d-flex justify-content-start col-12 row"> 
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+    <label>{{g[_language.lang].source}}</label>
+    <nz-select class="w-100" nzPlaceHolder="{{g[_language.lang].choose}}" (ngModelChange)="getResourceField($event)"
+      formControlName="resourceId" nzShowSearch>
+      <nz-option *ngFor="let item of resourceData" [nzLabel]="item.name + '(' + item.resourceAlias + ')'"
+        [nzValue]="item.id"></nz-option>
+    </nz-select>
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+    <label>{{g[_language.lang].chartTitle}}</label>
+    <input nz-input placeholder="{{g[_language.lang].chartTitle}}" type="text" formControlName="title" />
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+    <label>{{g[_language.lang].maximumDisplayNumber}}</label>
+    <input nz-input placeholder="{{g[_language.lang].maximumDisplayNumber}}" type="number"
+      formControlName="maxRecords" />
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+    <label>ActionType</label>
+    <nz-select class="w-100" nzPlaceHolder="{{g[_language.lang].choose}}" formControlName="actionType" nzShowSearch>
+      <nz-option [nzLabel]="g[_language.lang].none" [nzValue]="null"></nz-option>
+      <nz-option [nzLabel]="'aggregation'" [nzValue]="'agg'"></nz-option>
+    </nz-select>
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+    <label>ActionName</label>
+    <nz-select class="w-100" nzPlaceHolder="{{g[_language.lang].choose}}" formControlName="actionName" nzShowSearch>
+      <nz-option [nzLabel]="g[_language.lang].none" [nzValue]="null"></nz-option>
+      <nz-option [nzLabel]="'count'" [nzValue]="'count'"></nz-option>
+      <nz-option [nzLabel]="'sum'" [nzValue]="'sum'"></nz-option>
+      <nz-option [nzLabel]="'max'" [nzValue]="'max'"></nz-option>
+      <nz-option [nzLabel]="'min'" [nzValue]="'min'"></nz-option>
+      <nz-option [nzLabel]="'Avg'" [nzValue]="'Avg'"></nz-option>
+    </nz-select>
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+    <label>{{g[_language.lang].backGroundColor}}</label>
+    <input nz-input placeholder="{{g[_language.lang].backGroundColor}}" type="color"
+      formControlName="backGroundColor" />
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12"
+    *ngIf="chartType=='Gantt'||chartType=='XY'||chartType=='XY_Vert'||chartType=='Pie'||chartType=='Donut'">
+    <label>{{g[_language.lang].chartColor}}</label>
+    <input nz-input placeholder="{{g[_language.lang].chartColor}}" type="color" [formControl]="color" />
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12" *ngIf="chartType=='Pie'||chartType=='Donut'">
+    <label>{{g[_language.lang].generateRandomColor}}</label>
+    <nz-switch [nzCheckedChildren]="g[_language.lang].yes" [nzUnCheckedChildren]="g[_language.lang].no"
+      [formControl]="generateRandomColor" [nzSize]="'small'"></nz-switch>
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12" *ngIf="chartType!='LineGraph'">
+    <label>{{chartType=='SCurve'?g[_language.lang].fieldDate:g[_language.lang].title}}</label>
+    <nz-select class="w-100" nzPlaceHolder="{{g[_language.lang].choose}}" [formControl]="categoryField" nzShowSearch>
+      <nz-option *ngFor="let item of field" [nzLabel]="item.columnDescription" [nzValue]="item.columnName"></nz-option>
+    </nz-select>
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12"
+    *ngIf="chartType!='LineGraph'||chartType=='GaugeWithBands'||chartType=='SCurve'||chartType=='Clustered_Column'">
+    <label>{{g[_language.lang].value}}</label>
+    <nz-select class="w-100" nzPlaceHolder="{{g[_language.lang].choose}}" [formControl]="valueField" nzShowSearch>
+      <nz-option *ngFor="let item of field" [nzLabel]="item.columnDescription " [nzValue]="item.columnName"></nz-option>
+    </nz-select>
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+    <label>{{g[_language.lang].formula}}</label>
+    <input style="direction: ltr;" nz-input placeholder="{{g[_language.lang].formula}}" type="text"
+      formControlName="formula" />
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12" *ngIf="chartType=='Gantt'">
+    <label>{{g[_language.lang].value}} 2</label>
+    <nz-select class="w-100" nzPlaceHolder="{{g[_language.lang].choose}}" [formControl]="value2Field" nzShowSearch>
+      <nz-option *ngFor="let item of field" [nzLabel]="item.columnDescription " [nzValue]="item.columnName"></nz-option>
+    </nz-select>
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+    <label>{{g[_language.lang].sort}}</label>
+    <nz-select class="w-100" nzPlaceHolder="{{g[_language.lang].choose}}" [formControl]="sortField" nzShowSearch>
+      <nz-option nzValue="{{null}}" nzLabel="---">----</nz-option>
+      <nz-option *ngFor="let item of field" [nzLabel]="item.columnDescription " [nzValue]="item.columnName"></nz-option>
+    </nz-select>
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12"
+    *ngIf="chartType=='GaugeSolid'|| chartType=='LineGraph'|| chartType=='GaugewithTwoAxes'||chartType=='SCurve'||chartType=='Clustered_Column'">
+    <label>{{g[_language.lang].value}} X</label>
+    <nz-select class="w-100" nzPlaceHolder="{{g[_language.lang].choose}}" [formControl]="valueXField" nzShowSearch>
+      <nz-option nzLabel="{{g[_language.lang].none}}" nzValue="{{null}}"></nz-option>
+      <nz-option *ngFor="let item of field" [nzLabel]="item.columnDescription" [nzValue]="item.columnName"></nz-option>
+    </nz-select>
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12"
+    *ngIf="chartType=='GaugewithTwoAxes'||chartType=='SCurve'||chartType=='Clustered_Column'">
+    <label>{{g[_language.lang].formula}}X</label>
+    <input style="direction: ltr;" nz-input placeholder="{{g[_language.lang].formula2}}" type="text"
+      formControlName="formula2" />
+  </div>
+  <div class="col-11"
+    *ngIf="chartType=='GaugewithTwoAxes'||chartType=='SCurve'||chartType=='Clustered_Column'||chartType=='Bubble'||chartType=='SimpleTreemap'||chartType=='DrillTreemap'">
+    <label *ngIf="chartType!='SimpleTreemap' && chartType!='DrillTreemap'">{{g[_language.lang].value}} Z</label>
+    <label *ngIf="chartType=='SimpleTreemap'||chartType=='DrillTreemap'">{{g[_language.lang].category}}</label>
+    <nz-select class="w-100" nzPlaceHolder="{{g[_language.lang].choose}}" [formControl]="valueZField" nzShowSearch>
+      <nz-option nzLabel="{{g[_language.lang].none}}" nzValue="{{null}}"></nz-option>
+
+      <nz-option *ngFor="let item of field" [nzLabel]="item.columnDescription" [nzValue]="item.columnName"></nz-option>
+    </nz-select>
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12"
+    *ngIf="chartType=='SCurve'||chartType=='GaugewithTwoAxes'||chartType=='Clustered_Column'||chartType=='Bubble'||chartType=='SimpleTreemap'||chartType=='DrillTreemap'">
+    <label *ngIf="chartType!='SimpleTreemap'&&chartType!='DrillTreemap'">{{g[_language.lang].formula}}Z</label>
+    <label *ngIf="chartType=='SimpleTreemap'||chartType=='DrillTreemap'">{{g[_language.lang].formula+'
+      '+g[_language.lang].category}} </label>
+    <input style="direction: ltr;" nz-input placeholder="{{g[_language.lang].formula4}}" type="text"
+      formControlName="formula4" />
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12 d-flex align-items-end justify-content-start"
+    *ngIf="chartType=='Donut'||chartType=='Funnel'">
+    <label>{{g[_language.lang].horizontalDisplayInformation}}</label>
+    <nz-switch [nzCheckedChildren]="g[_language.lang].yes" [nzUnCheckedChildren]="g[_language.lang].no"
+      [formControl]="alignLabels" [nzSize]="'small'"></nz-switch>
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12"
+    *ngIf="chartType=='LineGraph'||chartType=='SCurve'||chartType=='Clustered_Column'">
+    <label>{{g[_language.lang].value}} Y</label>
+    <nz-select class="w-100" nzPlaceHolder="{{g[_language.lang].choose}}" [formControl]="valueYField" nzShowSearch>
+      <nz-option nzLabel="{{g[_language.lang].none}}" nzValue="{{null}}"></nz-option>
+
+      <nz-option *ngFor="let item of field" [nzLabel]="item.columnDescription" [nzValue]="item.columnName"></nz-option>
+    </nz-select>
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12" *ngIf="chartType=='SCurve'||chartType=='Clustered_Column'">
+    <label>{{g[_language.lang].formula}}Y</label>
+    <input style="direction: ltr;" nz-input placeholder="{{g[_language.lang].formula3}}" type="text"
+      formControlName="formula3" />
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12 d-flex align-items-end justify-content-start"
+    *ngIf="chartType=='LineGraph'||chartType=='Funnel'">
+    <label> {{g[_language.lang].informationFilter}}</label>
+    <nz-switch [nzCheckedChildren]="g[_language.lang].vertical" [nzUnCheckedChildren]="g[_language.lang].horizontal"
+      [formControl]="orientation" [nzSize]="'small'"></nz-switch>
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12 d-flex align-items-end">
+    <label>{{g[_language.lang].showDetail}}</label>
+    <nz-switch [nzCheckedChildren]="g[_language.lang].yes" [nzUnCheckedChildren]="g[_language.lang].no"
+      [formControl]="showDetail" [nzSize]="'small'"></nz-switch>
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12 d-flex align-items-end">
+    <label>{{g[_language.lang].isMultiResource}}</label>
+    <nz-switch [nzCheckedChildren]="g[_language.lang].yes" [nzUnCheckedChildren]="g[_language.lang].no"
+      formControlName="isMultiResource" [nzSize]="'small'"></nz-switch>
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12 d-flex align-items-end" *ngIf="chartType=='XY'">
+    <label>{{g[_language.lang].showDiffrent}}</label>
+    <nz-switch [nzCheckedChildren]="g[_language.lang].yes" [nzUnCheckedChildren]="g[_language.lang].no"
+      formControlName="showDiffrent" [nzSize]="'small'"></nz-switch>
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12" *ngIf="myForm.controls['isMultiResource'].value == true">
+    <label>{{g[_language.lang].level}}</label>
+    <input nz-input placeholder="{{g[_language.lang].level}}" type="number" formControlName="configLevel" />
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12" *ngIf="chartType=='GaugeWithBands'">
+    <label>LocalFormula</label>
+    <input nz-input placeholder="LocalFormula" type="text" formControlName="localFormula" />
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12" *ngIf="chartType=='GaugeWithBands'">
+    <label>{{g[_language.lang].ID}}</label>
+    <input nz-input placeholder="{{g[_language.lang].ID}}" type="text" formControlName="configId" readonly />
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12 d-flex align-items-end">
+    <label>{{g[_language.lang].numberShorthand}}</label>
+    <nz-switch [nzCheckedChildren]="g[_language.lang].yes" [nzUnCheckedChildren]="g[_language.lang].no"
+      [formControl]="numberShorthand" [nzSize]="'small'"></nz-switch>
+  </div>
+  <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{g[_language.lang].subCategory}}</label>
+      <nz-select formControlName="subCategorieId" nzShowSearch nzAllowClear class="w-100" (ngModelChange)="getFilterCategory($event)">
+        <nz-option nzCustomContent [nzLabel]="item.name" [nzValue]="item.id.toString()" *ngFor="let item of categories">
+          {{item.name}}
+        </nz-option>
+      </nz-select>
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{g[_language.lang].subFilter}}</label>
+      <nz-select formControlName="subFilterId" nzShowSearch nzAllowClear class="w-100">
+        <nz-option nzCustomContent [nzLabel]="item.title" [nzValue]="item.id.toString()" *ngFor="let item of widgetFilter">
+          {{item.title}}
+        </nz-option>
+      </nz-select>
+    </div>
+  <hr class="mt-3" />
+  <h3>{{ g[_language.lang].filter}}</h3>
+  <nz-tabset [nzType]="'card'" *ngIf="isEditeMod">
+    <nz-tab *ngFor="let tab of tabs" [nzTitle]="titleTemplate">
+      <ng-template #titleTemplate (click)="changeTab(tab)">
+        <div (click)="changeTab(tab)">{{ tab.name }}</div>
+      </ng-template>
+      <div *ngIf="tab.index == 1">
+        <div *ngFor="let item of filterList;let i=index" [ngStyle]="{ order: i }">
+          <filterDashboardConfig [index]="i" (removeIndex)='removeIndexFilter($event)' [fieldIndex]="item.field"
+            (filterCulture)="filterCultureChange($event)" [cultureIndex]="item.shamsi" [NameIndex]="item.name"
+            (filterName)='filterNameChange($event)' (filterFiled)='filterFiledChange($event)' [filter]="filter"
+            [field]="field" class="w-100 col-md-6 d-flex justify-content-start align-items-end">
+          </filterDashboardConfig>
+        </div>
+      </div>
+      <div *ngIf="tab.index ==2">
+        <div *ngFor="let item of privateFilter">
+          <AddFilter [WidgetType]="'Chart'" [Data]="item" [ConfigIdFilter]="myForm.controls['configId'].value">
+          </AddFilter>
+        </div>
+        <div class="mt-4 w-100 d-flex justify-content-end">
+          <button nz-button class="btn btn-1   btn-primary mx-2 radius-10-px me-3" [nzType]="'primary'"
+            (click)="addFilterPrivate()">
+            {{ g[_language.lang].addFilter}}
+          </button>
+        </div>
+      </div>
+    </nz-tab>
+  </nz-tabset>
+</div>
+<div class="col-12 d-flex align-items-center justify-content-end mt-2" *ngIf="tabIndex ==1">
+  <button nz-button class="mx-1 btn btn-1   btn-primary mx-2 radius-10-px" [nzType]="'primary'" (click)="addFilter()">
+    {{g[_language.lang].addFilter}}</button>
+  <button (nzOnConfirm)="delete()" nz-button nzDanger="" class="mx-2 btn btn-1   btn-primary mx-2 radius-10-px"
+    *ngIf="isEditeMod&&index!=0" [nz-popconfirm]="g[_language.lang].sureDelete">
+    {{g[_language.lang].delete}}</button>
+  <button class="btn btn-1   btn-primary mx-2 radius-10-px" (click)="saveOrEdit()" nz-button nzType="primary"
+    [nzLoading]="loading">{{btnTxt}}</button>
+</div>

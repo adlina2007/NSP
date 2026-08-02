@@ -1,0 +1,20 @@
+.operation-svg{
+    border: transparent !important;
+}
+.ant-btn-primary{
+    box-shadow: unset !important;
+}
+
+//**********************
+th.resizable {
+  position: relative;
+}
+th.resizable .resizer {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+  user-select: none;
+}

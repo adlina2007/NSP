@@ -1,0 +1,85 @@
+$color-light-1: #fcfcfe;
+$color-light-2-2: #e6e6e6; //border desktopIcon
+$color-light-2-4: #0067FF; //table header
+.divider {
+    width: 100%;
+    border-top: 2px solid $color-light-2-2;
+}
+.d-flex .m-2 {
+    margin: 0.5rem;
+}
+.text-center {
+    text-align: center;
+}
+body {
+    overflow: hidden;
+}
+.drag-drop-hint {
+    margin-top: 10px;
+    color: $color-light-2-4;
+}
+.files-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: start;
+    margin-top: 1rem;
+}
+.file-item {
+    margin: 1rem;
+    padding: 1rem;
+    text-align: center;
+    border: 2px solid $color-light-2-2;
+    border-radius: 10px;
+    width: 150px;
+    height: 150px;
+    position: relative;
+}
+.file-item li {
+    display: none;
+    position: absolute;
+    left: 1%;
+    top: 5%;
+    z-index: 3;
+}
+.file-item:hover li {
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .file-item li {
+        display: block;
+    }
+}
+.file-item li:hover {
+    border: 2px solid $color-light-2-4;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: $color-light-1;
+}
+.icon-container {
+    font-size: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+.image-button {
+    width: 90%;
+    height: 90%;
+    background: none !important;
+    border: none !important;
+    z-index: 2;
+    cursor: pointer;
+}
+.span-click {
+    font-size: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+.title-text {
+    position: absolute;
+    bottom: -23%;
+    position-area: bottom;
+}

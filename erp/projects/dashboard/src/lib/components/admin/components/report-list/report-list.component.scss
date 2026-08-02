@@ -1,0 +1,24 @@
+$color-light-3-2: #6B6B6B;
+$color-light-2-3: #0067FF; //#592E92;
+::ng-deep {
+    .report-item {
+        flex-basis: 13%;
+    }
+    .report-item,
+    .report-section {
+        transition: ease-out .6s;
+        max-height: 64vh;
+    }
+    .report-section.collapse-section {
+        max-height: 0 !important;
+    }
+
+    .report-item.selected {
+        box-shadow: $color-light-2-3 0px 0px 0.86rem 1px !important;
+    }
+
+    .report-item:hover {
+        transform: scale(1.05);
+        box-shadow: $color-light-3-2 0px 0px 0.86rem 1px;
+    }
+}

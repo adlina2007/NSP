@@ -1,0 +1,877 @@
+@import '../../../../../node_modules/maplibre-gl/dist/maplibre-gl.css';
+@import "../../../../../node_modules/@danielmoncada/angular-datetime-picker/assets/style/picker.min.css";
+
+input-group>.ant-input{
+  border-radius: 0.7rem;
+}
+
+.ant-empty-normal {
+  margin: 15px 0;
+  color: rgba(0, 0, 0, .25);
+}
+
+.ant-form-item-label>label {
+  height: 1.4rem;
+}
+
+.ant-table.ant-table-small .ant-table-thead>tr>th {
+  padding: 0px;
+}
+
+h3 {
+  margin: 1px;
+  font-size: 1.5rem;
+}
+
+body a {
+  text-decoration: none;
+}
+
+.ant-select-dropdown {
+  border-radius: 20px;
+}
+
+.ant-modal-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 10;
+  padding: 15px;
+  color: rgba(0, 0, 0, 0.45);
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.ant-select-arrow {
+  right: 4px;
+  height: 1.2rem;
+}
+
+.ant-form-item-label>label::after {
+  content: ":";
+  position: relative;
+  top: -0.5px;
+  margin: 0 0px 0 1px;
+  height: 13px;
+}
+
+.ant-form-item {
+  margin-bottom: 0px;
+}
+
+button.ant-btn.ant-btn-rtl.ant-btn-sm.ng-tns-c3151062421-1 {
+  border-radius: 20px;
+}
+
+.ant-card-meta-avatar {
+  float: left;
+  padding-right: 1.15rem;
+  min-height: 50px;
+  display: grid;
+}
+
+.ant-card-meta-detail {
+  overflow: hidden;
+  display: flow;
+  min-height: 50px;
+  align-items: center;
+}
+
+.ant-collapse-item-active div.rotate {
+  transform: rotate(-90deg) translate(0.86rem, 10px) !important;
+}
+
+menu-inline-collapsed>.ant-menu-submenu>.ant-menu-submenu-title .ant-menu-submenu-arrow {
+  opacity: 1;
+}
+
+.fa-4x {
+  font-size: 2em;
+  padding-top: 15px;
+}
+
+.captcha-input[_ngcontent-ng-c4168829407] {
+  min-height: auto !important;
+  border-top-right-radius: 0px !important;
+  border-bottom-right-radius: 0px !important;
+  height: 2.6rem !important;
+}
+
+.ant-switch-small .ant-switch-handle {
+  width: 9px;
+  height: 9px;
+}
+
+.ant-switch-small {
+  min-width: 15px;
+  height: 13px;
+  line-height: 13px;
+  max-width: fit-content;
+}
+
+.ant-menu {
+  font-size: 0.8rem;
+}
+
+.ant-menu-submenu-inline .ant-menu-item {
+  padding-left: 48px !important;
+}
+
+.steps-content {
+  background-color: transparent;
+  min-height: 200px;
+  padding-top: 80px;
+}
+
+.ant-collapse>div {
+  background-color: transparent !important;
+  border: none;
+}
+
+.ant-collapse {
+  background-color: transparent !important;
+  border: none;
+}
+
+.ant-table {
+  background: transparent;
+  line-height: 1.4rem;
+  padding-right: 5px;
+  padding-left: 5px;
+}
+
+.ant-pagination-prev .ant-pagination-item-link,
+.ant-pagination-next .ant-pagination-item-link {
+  background-color: transparent;
+  border: none;
+}
+
+.data-entry-modal .ant-modal {
+  width: auto !important;
+  min-height: 300px;
+  top: 100px !important;
+}
+
+.attachs-modal .ant-modal-body {
+  padding: 20px;
+  font-size: 0.8rem;
+  height: calc(80vh);
+  overflow-y: auto;
+}
+
+.attachs-modal .ant-modal-footer {
+  border-top: none;
+  padding: 1.15rem;
+}
+
+.columns-list .ant-popover-buttons {
+  display: none;
+}
+
+.filters-container {
+  display: none;
+}
+
+.ant-popover-message .filters-container {
+  display: block;
+}
+
+.numeric-input .ant-tooltip-arrow {
+  display: none;
+}
+
+.numeric-input .ant-tooltip-content {
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: visible;
+  padding-bottom: 6px;
+  display: inline-block;
+}
+
+.ant-tree-list-holder-inner {
+  font-size: 1.4rem;
+  margin-top: 1.5rem !important;
+}
+
+.ant-tree-node-content-wrapper {
+  margin-left: .5rem !important;
+  margin-right: .5rem !important;
+}
+
+.connection-fig {
+  transition: .6s;
+
+  img {
+    max-width: 5em;
+  }
+
+  .connectio-status {
+    right: 0.7rem;
+    transition: .6s;
+  }
+}
+
+.ant-collapse-rtl.ant-collapse>.ant-collapse-item>.ant-collapse-header .ant-collapse-arrow {
+  margin-left: 0;
+  margin-right: 0.86rem;
+}
+
+.ant-collapse-rtl.ant-collapse>.ant-collapse-item>.ant-collapse-header .ant-collapse-arrow svg {
+  transform: rotate(0);
+  margin: 5px;
+}
+
+.me-1 {
+  margin-right: .25rem !important;
+}
+
+nz-breadcrumb-item {
+  display: inline-block;
+}
+
+.ant-tabs-nav-add {
+  display: none !important;
+}
+
+.ant-tabs .ant-tabs-nav .ant-tabs-tab-active {
+  border-bottom: 2px solid;
+}
+
+.ant-layout-sider-children {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ant-layout-sider-collapsed .sidebar-logo img {
+  height: 70px;
+  width: 70px;
+}
+
+.ant-layout-sider-collapsed .sidebar-logo h1 {
+  display: none !important;
+}
+
+.ant-layout-sider-collapsed .sidebar-logo {
+  padding: 0 !important;
+}
+
+:host {
+  display: flex;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app-layout {
+  /* height: 100vh; */
+}
+
+/*************/
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  direction: rtl;
+}
+
+/************/
+.menu-sidebar {
+  position: relative;
+  z-index: 10;
+  min-height: 88vh;
+}
+
+.sidebar-logo img {
+  display: inline-block;
+  height: 110px;
+  width: 110px;
+  vertical-align: middle;
+  border-radius: 100%;
+  text-align: center;
+}
+
+/************* last***************/
+textarea {
+  resize: none;
+}
+
+/* hover animate  start*/
+.position-aware {
+  position: relative;
+  overflow: hidden;
+}
+
+.position-aware span {
+  position: absolute;
+  display: block;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.05);
+  transition: width 0.25s ease-in-out, height 0.25s ease-in-out;
+  -webkit-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.position-aware:hover span {
+  width: 250%;
+  height: 300%;
+}
+
+/* hover animate end*/
+
+/* public start*/
+
+::placeholder {
+  color: #949494;
+}
+
+.transition-width-sm {
+  transition: width 0.25s ease-in-out !important;
+}
+
+.no-shadow {
+  box-shadow: none !important;
+}
+
+.shadow-base {
+  box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.08) !important;
+}
+
+.disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.opacity-1 {
+  opacity: 1 !important;
+  visibility: visible;
+}
+
+.opacity-5 {
+  opacity: 0.5 !important;
+}
+
+.opacity-25 {
+  opacity: 0.25 !important;
+}
+
+.no-outline {
+  overflow: hidden !important;
+}
+
+.pointer {
+  cursor: pointer !important;
+}
+
+.line-height-unset {
+  line-height: unset !important;
+}
+
+.h-100 {
+  height: 100% !important;
+}
+
+.h-28px {
+  height: 28px !important;
+}
+
+.h-32px {
+  height: 32px !important;
+}
+
+.h-100-vh {
+  height: 100vh !important;
+}
+
+.max-h-100-vh {
+  height: 100vh !important;
+}
+
+.w-auto {
+  width: auto !important;
+}
+
+.w-100-vw {
+  width: 100vw;
+}
+
+.w-95 {
+  width: 95% !important;
+}
+
+.w-90 {
+  width: 90% !important;
+}
+
+.w-80 {
+  width: 80% !important;
+}
+
+.w-60 {
+  width: 60% !important;
+}
+
+.w-49 {
+  width: 49% !important;
+}
+
+.w-40 {
+  width: 40% !important;
+}
+
+.w-20 {
+  width: 20% !important;
+}
+
+.w-0 {
+  width: 0px !important;
+}
+
+.w-105-px {
+  width: 105px !important;
+}
+
+.fit-height {
+  height: -moz-fit-content;
+  height: fit-content;
+}
+
+.fit-width {
+  width: -moz-fit-content;
+  width: fit-content;
+}
+
+.max-h-100 {
+  max-height: 100% !important;
+}
+
+.hidden {
+  display: none !important;
+}
+
+
+.overflow-x-hidden {
+  overflow-x: hidden !important;
+}
+
+.overflow-y-hidden {
+  overflow-y: hidden !important;
+}
+
+.overflow-y-auto {
+  overflow-y: auto !important;
+}
+
+.overflow-x-auto {
+  overflow-x: auto !important;
+}
+
+.overflow-unset {
+  overflow: unset !important;
+}
+
+.dont-show-more-line {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.text-overflow-ellipsis {
+  text-overflow: ellipsis !important;
+}
+
+.no-radius {
+  border-radius: 0 !important;
+}
+
+.border-1-px,
+.border-1-px .ant-select-selector {
+  border: 1px solid;
+}
+
+.border-2-px,
+.border-2-px .ant-select-selector {
+  border: 2px solid;
+}
+
+.border-right-2px,
+.border-right-2px .ant-select-selector {
+  border-right: 2px solid !important;
+}
+
+.border-left-2px,
+.border-left-2px .ant-select-selector {
+  border-left: 2px solid !important;
+}
+
+.border-right-4px,
+.border-right-4px .ant-select-selector {
+  border-right: 4px solid !important;
+}
+
+.border-left-4px,
+.border-left-4px .ant-select-selector {
+  border-left: 4px solid !important;
+}
+
+.border-left-6px,
+.border-left-6px .ant-select-selector {
+  border-left: 6px solid !important;
+}
+
+.border-3-px,
+.border-3-px .ant-select-selector {
+  border: 3px solid;
+}
+
+.radius-5-px,
+.radius-5-px .ant-select-selector {
+  border-radius: 5px !important;
+}
+
+.radius-6-px,
+.radius-6-px .ant-select-selector {
+  border-radius: 6px !important;
+}
+
+.radius-8-px,
+.radius-8-px .ant-select-selector {
+  border-radius: 8px !important;
+}
+
+.radius-10-px,
+.radius-10-px .ant-select-selector {
+  border-radius: 10px !important;
+}
+
+.radius-12-px,
+.radius-12-px .ant-select-selector {
+  border-radius: 0.86rem;
+}
+
+.radius-right-12-px,
+.radius-right-12-px .ant-select-selector {
+  border-top-right-radius: 0.86rem !important;
+  border-bottom-right-radius: 0.86rem !important;
+}
+
+.radius-left-12-px,
+.radius-left-12-px .ant-select-selector {
+  border-top-left-radius: 0.86rem !important;
+  border-bottom-left-radius: 0.86rem !important;
+}
+
+.radius-top-12-px,
+.radius-top-12-px .ant-select-selector {
+  border-top-right-radius: 0.86rem !important;
+  border-top-left-radius: 0.86rem !important;
+}
+
+.radius-bottom-12-px,
+
+.radius-bottom-12-px .ant-select-selector {
+  border-bottom-left-radius: 0.86rem !important;
+  border-bottom-right-radius: 0.86rem !important;
+}
+
+.radius-3-px,
+.radius-3-px .ant-select-selector {
+  border-radius: 3px !important;
+}
+
+.radius-15-px,
+.radius-15-px .ant-select-selector {
+  border-radius: 15px !important;
+}
+
+.radius-16-px,
+.radius-16-px .ant-select-selector {
+  border-radius: 10px !important;
+}
+
+.radius-25-px,
+.radius-25-px .ant-select-selector {
+  border-radius: 25px !important;
+}
+
+.radius-32-px,
+.radius-32-px .ant-select-selector {
+  border-radius: 32px !important;
+}
+
+.radius-100,
+.radius-100 .ant-select-selector {
+  border-radius: 100% !important;
+}
+
+.radius-100-px,
+.radius-100-px .ant-select-selector {
+  border-radius: 10px !important;
+}
+
+.ant-card-body {
+  padding: 8px;
+}
+
+.no-text-wrap {
+  white-space: nowrap !important;
+}
+
+.rotate-25 {
+  transform: rotate(25deg);
+}
+
+.rotate-45 {
+  transform: rotate(45deg);
+}
+
+.rotate-90 {
+  transform: rotate(90deg);
+}
+
+.rotate-180 {
+  transform: rotate(180deg);
+}
+
+.rotateY-180 {
+  transform: rotateY(180deg);
+}
+
+.text-decoration-none {
+  text-decoration: none !important;
+}
+
+.p-12-px {
+  padding: 0.86rem !important;
+}
+
+.pb-12-px {
+  padding-bottom: 0.86rem !important;
+}
+
+.px-12-px {
+  padding-left: 0.86rem !important;
+  padding-right: 0.86rem !important;
+}
+
+/* public end*/
+
+.no-pointer-event {
+  pointer-events: none !important;
+}
+
+.justify-content-evenly {
+  justify-content: space-evenly !important;
+}
+
+.fit-height {
+  height: fit-content !important;
+}
+
+.absolute-x-center {
+  position: absolute !important;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.absolute-y-center {
+  position: absolute !important;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.translateY-center {
+  transform: translateX(-50%);
+}
+
+.absolute-center {
+  position: absolute !important;
+  left: 50%;
+  top: 50%;
+  transform: translateX(-50%) translateY(-50%);
+}
+
+.textwarp-ellipsis {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.min-w-unset {
+  min-width: unset !important;
+}
+
+.min-w-100 {
+  min-width: 100% !important;
+}
+
+.fit-min-width {
+  min-width: -moz-fit-content !important;
+  min-width: fit-content !important;
+}
+
+.fit-width {
+  width: -moz-fit-content !important;
+  width: fit-content !important;
+}
+
+.top-0 {
+  top: 0;
+}
+
+.left-0 {
+  left: 0;
+}
+
+.right-0 {
+  right: 0;
+}
+
+.bottom-0 {
+  bottom: 0;
+}
+
+.left-auto {
+  left: auto;
+}
+
+.right-auto {
+  right: auto;
+}
+
+.z-0 {
+  z-index: 0 !important;
+}
+
+.z-1 {
+  z-index: 1 !important;
+}
+
+.z-9 {
+  z-index: 9 !important;
+}
+
+.z-10 {
+  z-index: 10 !important;
+}
+
+.z-99999 {
+  z-index: 99999 !important;
+}
+
+.fk-h-32 {
+  height: 32px;
+  min-height: 32px;
+}
+
+.fk-h-39 {
+  height: 30px;
+  min-height: 30px;
+}
+
+.fk-h-40 {
+  height: 40px;
+  min-height: 40px;
+}
+
+.fk-h-46 {
+  height: 46px;
+  min-height: 46px;
+}
+
+.fk-h-52 {
+  height: 52px;
+  min-height: 52px;
+}
+
+.fk-h-55 {
+  height: 55px;
+  min-height: 55px;
+}
+
+.fk-h-57 {
+  height: 57px;
+  min-height: 57px;
+}
+
+.fk-h-68 {
+  height: 68px;
+  min-height: 68px;
+}
+
+.vertical-align-super {
+  vertical-align: super !important;
+}
+
+.letter-spacing-5 {
+  letter-spacing: 5px !important;
+}
+
+.letter-spacing-2 {
+  letter-spacing: 2px !important;
+}
+
+input {
+  font-size: 1rem !important;
+  vertical-align: middle;
+}
+
+.prevent-select {
+  -webkit-user-select: none;
+  /* Safari */
+  -ms-user-select: none;
+  /* IE 10 and IE 11 */
+  user-select: none;
+  /* Standard syntax */
+}
+
+@media (max-width: 350px) {
+  .font-xs-10 {
+    font-size: 0.7rem !important;
+  }
+}
+
+@media (max-width: 1199px) {
+  .hidden-d-xl {
+    display: none;
+  }
+
+  .show-d-xl {
+    display: block !important;
+  }
+}
+
+@media (min-width: 1600px) {
+  body .justify-content-xxl-around {
+    justify-content: space-around !important;
+  }
+}
+
+nz-select-top-control.ant-select-selector {
+  height: 100% !important;
+}
+
+
+nz-content {
+  margin: 0;
+  vertical-align: middle !important;
+  border-radius: 0% 0% 0% 0% !important;
+  background: none;
+}
+
+.ltr {
+  direction: left;
+}

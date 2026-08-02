@@ -1,0 +1,32 @@
+  $color-light-1-3: #fff; //
+  $color-light-2-3: #0067FF; //#592E92; // #0067FF; //link desktopIcon & bg btn hover
+
+  .form-group {
+    margin-bottom: 15px;
+  }
+
+  .form-group label {
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+
+  .form-actions button {
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+  }
+
+  .form-actions button:first-child {
+    background: #f0f0f0;
+  }
+
+  .form-actions button:last-child {
+    background:   $color-light-2-3;
+    color: $color-light-1-3;
+  }

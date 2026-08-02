@@ -1,0 +1,22 @@
+<div class="p-1 m-1 d-flex justify-content-between">
+    <h3>{{widgetItem.title}}</h3>
+    <span nz-dropdown nzTrigger="click" [nzDropdownMenu]="menu" class="WidgetIcon font-18 pointer">
+        <icon-set iconKey="threeLine"></icon-set>
+    </span>
+    <nz-dropdown-menu #menu="nzDropdownMenu">
+        <ul nz-menu>
+            <li>
+                <icon-set iconKey="edit" iconClass="WidgetIcon mx-1 pointer" (click)="openModal()"
+                    *ngxPermissionsOnly="['Root']" />
+            </li>
+            <li>
+                <icon-set iconKey="closeSquare" iconClass="mx-1 WidgetIcon pointer" nz-popconfirm
+                    *ngxPermissionsOnly="['Root']" nzPopconfirmTitle="{{g[_language.lang].sureDeleteChart}}"
+                    nzPopconfirmPlacement="bottom" (nzOnConfirm)="delete()" />
+            </li>
+        </ul>
+    </nz-dropdown-menu>
+</div>
+<nz-spin [nzSpinning]="loading" class="w-100" style="padding-top: 3px">
+    <div id="viewer-container" style="width: 100%; min-height: 80vh;"></div>
+</nz-spin>

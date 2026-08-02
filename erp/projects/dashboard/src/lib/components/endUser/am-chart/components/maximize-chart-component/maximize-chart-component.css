@@ -1,0 +1,6 @@
+::ng-deep maximize-chart .chart-div {
+    min-height: 80vh !important;
+}
+::ng-deep .ant-modal {
+    top: 0 !important;
+}

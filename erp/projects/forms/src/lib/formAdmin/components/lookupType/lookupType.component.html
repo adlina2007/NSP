@@ -1,0 +1,153 @@
+<div class="d-flex col-12 justify-content-start">
+  <div class="col-md-2">
+    <nz-select [formControl]="LookupListFormControl" nzShowSearch nzAllowClear
+      nzPlaceHolder="{{ g[_language.lang].choose}}"
+      class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+      (ngModelChange)="changeTable($event)">
+      <nz-option [nzLabel]="g[_language.lang].choose" [nzValue]="'-'"></nz-option>
+      <nz-option *ngFor="let item of listLookupType" [nzLabel]="item.title + '(' + item.code + ')'"
+        [nzValue]="item"></nz-option>
+    </nz-select>
+  </div>
+  <div class="col-3 mx-2">
+    <button class="btn btn-1   btn-primary mx-2 radius-10-px" (click)="showModalAdd()">
+      <icon-set iconKey="add" class="svg-custom2"></icon-set>&nbsp;
+      {{ g[_language.lang].add}}
+    </button>
+    <button class="btn btn-1   btn-primary mx-2 radius-10-px" (click)="showModalEdit()">
+      <icon-set iconKey="editForm" class="svg-custom2"></icon-set>&nbsp;
+      {{ g[_language.lang].edit}}
+    </button>
+  </div>
+</div>
+<hr />
+<div class="steps-content p-4 div-content">
+  <div class="col-12 mt-2">
+    <button class="btn btn-1   btn-primary mx-2 radius-10-px" *ngIf="LookupList" (click)="showModalAddLookup()">
+      <icon-set iconKey="add" class="svg-custom2"></icon-set>&nbsp;
+      {{ g[_language.lang].add}}
+    </button>
+    <br />
+    <span><br /></span>
+    <nz-tree [nzData]="LookupList" [nzBlockNode]="true" [nzShowIcon]="true" [nzTreeTemplate]="treeTemplate">
+    </nz-tree>
+
+    <ng-template #treeTemplate let-node>
+      <span class="custom-tree-node">
+        <span class="node-title">{{ node.origin.title }}</span>
+        <icon-set iconKey="edit" iconClass="" (click)="showModalEditLookup(node.origin)"></icon-set>
+        <icon-set iconKey="delete" iconClass="svg-customFillRed" nz-popconfirm
+          nzPopconfirmTitle="{{g[_language.lang].sureDeleteRecord}}" nzPopconfirmPlacement="bottom"
+          (nzOnConfirm)="deleteRow(node.origin.id)"></icon-set>
+        <!-- <icon-set iconKey="editForm" (click)="showModalEditLookup(node.origin)"></icon-set>&nbsp; -->
+        <icon-set iconKey="question" [nz-tooltip]="node.origin.id"></icon-set>
+      </span>
+    </ng-template>
+  </div>
+</div>
+<!--Modal-->
+<nz-modal [(nzVisible)]="lookupTypeModalVisible" nzTitle="{{ g[_language.lang].headOfGroup}}"
+  (nzOnCancel)="modalClose()" [nzFooter]="'    '">
+  <ng-container *nzModalContent>
+    <div class="col-12 justify-content-around d-flex flex-wrap" [formGroup]="lookupTypeForm">
+      <div class="col-md-4 col-sm-12 col-12">
+        <span> {{ g[_language.lang].name}}: </span>
+        <nz-input-group class="radius-12-px">
+          <input
+            class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            type="text" nz-input placeholder="{{ g[_language.lang].title}} " formControlName="title" [ngClass]="{
+              'invalid-control':
+              lookupTypeForm.controls['title']?.invalid &&
+                showValidationErrors
+            }" />
+        </nz-input-group>
+      </div>
+
+      <div class="col-md-4 col-sm-12 col-12">
+        <span> Qs code : </span>
+        <nz-input-group class="radius-12-px">
+          <input
+            class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            type="text" nz-input placeholder="Qs code" formControlName="code" [ngClass]="{
+              'invalid-control':
+                lookupTypeForm.controls['code']?.invalid &&
+                showValidationErrors
+            }" />
+        </nz-input-group>
+      </div>
+
+      <div class="col-md-3 col-sm-12 col-12 align-items-end p-1">
+        <button class="btn btn-1   btn-primary mx-2 radius-10-px" *ngIf="!isEdit" (click)="saveLookupType()">
+          <icon-set iconKey="registration"></icon-set>&nbsp;
+          {{ g[_language.lang].registration}}
+        </button>
+        <button class="btn btn-1   btn-primary mx-2 radius-10-px" *ngIf="isEdit" (click)="saveLookupType()">
+          <icon-set iconKey="editForm"></icon-set>&nbsp;
+          {{ g[_language.lang].edit}}
+        </button>
+      </div>
+    </div>
+  </ng-container>
+</nz-modal>
+
+<!---->
+<nz-modal [(nzVisible)]="lookupModalVisible" nzTitle="{{ g[_language.lang].subcategory}}"
+  (nzOnCancel)="modalLoockupClose()" nzWidth="80%" [nzFooter]="null">
+  <ng-container *nzModalContent>
+    <div class="col-12 d-flex justify-content-around row" [formGroup]="lookupForm">
+      <div class="col-md-3 col-sm-12 col-12">
+        <span> {{ g[_language.lang].name}} : </span>
+        <nz-input-group class="radius-12-px">
+          <input
+            class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            type="text" nz-input placeholder="{{ g[_language.lang].title}} " [ngClass]="{
+              'invalid-control':
+                lookupForm.controls['title']?.invalid &&
+                showValidationErrors
+            }" formControlName="title" />
+        </nz-input-group>
+      </div>
+      <div class="col-md-3 col-sm-12 col-12">
+        <span>{{ g[_language.lang].displayPriority}} : </span>
+        <nz-input-group class="radius-12-px">
+          <input
+            class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            type="number" nz-input placeholder="{{ g[_language.lang].displayPriority}}" [ngClass]="{
+              'invalid-control':
+                lookupForm.controls['priority']?.invalid &&
+                showValidationErrors
+            }" formControlName="priority" />
+        </nz-input-group>
+      </div>
+      <div class="col-md-3 col-sm-12 col-12">
+        <span> {{ g[_language.lang].parentField}} : </span>
+        <nz-input-group class="radius-12-px">
+          <nz-select formControlName="parentId"
+            class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+            <nz-option [nzValue]="null" nzLabel="----">---</nz-option>
+            <nz-option *ngFor="let item of Lookup" [nzValue]="item.id" nzLabel="{{item.title}}">
+            </nz-option>
+          </nz-select>
+        </nz-input-group>
+      </div>
+      <div class="col-md-3 col-sm-12 col-12">
+        <span>{{ g[_language.lang].isItDefault}}: </span>
+        <nz-radio-group formControlName="isDefault"
+          class="justify-content-start d-flex w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+          <label nz-radio [nzValue]="true">{{g[_language.lang].yes}}</label>
+          <label nz-radio [nzValue]="false">{{g[_language.lang].no}}</label>
+        </nz-radio-group>
+      </div>
+      <div class="col-md-2 col-sm-12 col-12 align-items-end d-flex mt-2">
+        <button class="btn btn-1   btn-primary mx-2 radius-10-px" *ngIf="!isEdit" (click)="saveLookup()">
+          <icon-set iconKey="registration"></icon-set>&nbsp;
+          {{ g[_language.lang].registration}}
+        </button>
+        <button class="btn btn-1   btn-primary mx-2 radius-10-px" *ngIf="isEdit" (click)="saveLookup()">
+          <icon-set iconKey="editForm"></icon-set>&nbsp;
+          {{ g[_language.lang].edit}}
+        </button>
+      </div>
+    </div>
+  </ng-container>
+</nz-modal>

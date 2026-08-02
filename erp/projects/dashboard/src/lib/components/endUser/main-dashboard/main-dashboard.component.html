@@ -1,0 +1,27 @@
+<div class="col-12">
+     <icon-set iconKey="mainDashboard"></icon-set>
+    <span style="padding: 5px;color: #2563eb;
+    font-size: medium;">{{g[_language.lang].dashboard}}</span>
+</div>
+<div class="col-12 d-flex">
+    <div class="d-flex justify-content-start flex-wrap col-12 " *ngIf="GetWidgetsNumber().length>0">
+        <section *ngFor="let item of GetWidgetsNumber(); let i = index" class=" px-2 my-2">
+            <!-- {{widgetSizeClasses['colSpan_' + item.colSpan]}} -->
+            <number-widgetMain [widgetItem]="item" (updateWidget)="updateWidget($event)" [widget]="widgets"
+                [ngStyle]="item.numberConfig[0].hidden ? { display: 'none' } : { }" [filter]="filterData"
+                [filterRemove]="filterRemove" (deleteWidget)="deleteWidget($event)"
+                (updatePrivateFilter)="updatePrivateFilter($event)"></number-widgetMain>
+        </section>
+    </div>
+</div>
+<div class="col-12 d-flex">
+    <div class="col-8  flex-wrap">
+        <section *ngIf="hasChartType()" style="width: 100%"  flex-wrap>
+            <containerMain [selectedNode]="selectedNode" class="chart-container d-flex  flex-wrap" [widgetItem]="widgets"
+                [filter]="filterData" [filterRemove]="filterRemove" (dataIChartClick)="chartClick($event)"
+                (updatePrivateFilter)="updatePrivateFilter($event)">
+            </containerMain>
+        </section>
+    </div>
+    <event-widget></event-widget>
+</div>

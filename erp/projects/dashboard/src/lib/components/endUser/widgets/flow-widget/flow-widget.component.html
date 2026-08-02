@@ -1,0 +1,19 @@
+<div class="d-flex justify-content-end" *ngxPermissionsOnly="['Root']">
+    <icon-set iconKey="edit" iconClass="pointer mx-2 WidgetIcon" (click)="edit()" />
+    <icon-set iconKey="closeSquare" iconClass="pointer WidgetIcon" nz-popconfirm
+        nzPopconfirmTitle="{{g[_language.lang].sureDeleteChart}}" nzPopconfirmPlacement="top"
+        (nzOnConfirm)="delete()" />
+</div>
+<div [ngStyle]="{height: (widgetItem.rowSpan*70)+'px' }">
+    <a (click)="ItemClick(widgetItem.route)" class="router-link align-content-center"
+        nzTooltipOverlayClassName="numeric-input">
+        <nz-card class="radius-16-px shadow rounded-2"
+            [ngStyle]="{height: (widgetItem.rowSpan*70)+'px', 'background-color': BGcolor}">
+            <nz-card-meta nzTitle="{{widgetItem.title}}" nzDescription="{{widgetItem.caption}}"
+                [nzAvatar]="avatarTemplate"></nz-card-meta>
+        </nz-card>
+    </a>
+</div>
+<ng-template #avatarTemplate>
+    <icon-set [iconKey]="widgetItem.icon"></icon-set>
+</ng-template>

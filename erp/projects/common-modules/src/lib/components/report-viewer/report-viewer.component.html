@@ -1,0 +1,41 @@
+<nz-spin [nzSpinning]="loading" class="w-100" style="padding-top: 3px">
+    <div id="viewer-container" style="width: 100%; min-height: 80vh;"></div>
+</nz-spin>
+<div class="w-100 d-flex justify-content-center align-items-center position-absolute top-0">    
+    <div *ngIf="isFromInbox&&!isLast">
+        <button [nzPopconfirmTitle]="commentTemp" [nzLoading]="loading" nz-button nzType="primary" nzDanger
+            type="button" nz-popconfirm (nzOnConfirm)="rejectFlow()"
+            class="bg-base-btn submit_btn border-0 no-shadow radius-100-px m-2 pl-5 pr-5 btn-1">
+            <icon-set iconKey="requestRejection"></icon-set>&nbsp;
+            <span>{{g[_language.lang].requestRejection}}</span>
+            <ng-template #commentTemp>
+                <div class="w-100 comment-container">
+                    <span>{{g[_language.lang].sureRejectRequest}}</span>
+                    <input type="text" [(ngModel)]="flowComment" nz-input
+                        class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                        maxlength="512" />
+                </div>
+            </ng-template>
+            <!-- <ng-container  *ngTemplateOutletContext="commentTemp; context: {}" >
+        </ng-container> -->
+        </button>
+    </div>
+    <div *ngIf="isFromInbox&&!isLast">
+        <button [nzLoading]="loading" nz-button nzType="primary" type="button" nz-popconfirm
+            [nzPopconfirmTitle]="commentTemp" (nzOnConfirm)="approveFlow()"
+            class="btn btn-1Main   btn-primary mx-2 radius-10-px color1">
+             <icon-set iconKey="SaveMain" iconClass="svg-custom2BTNMain"></icon-set>&nbsp;
+            {{g[_language.lang].confirmation}}
+            <ng-container [ngTemplateOutlet]="commentTemp" [ngTemplateOutletContext]="{}">
+                <ng-template #commentTemp>
+                    <div class="w-100 comment-container">
+                        <span>{{g[_language.lang].sureRequestApproved}}</span>
+                        <input type="text" [(ngModel)]="flowComment" nz-input
+                            class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                            maxlength="512" />
+                    </div>
+                </ng-template>
+            </ng-container>
+        </button>
+    </div>
+</div>

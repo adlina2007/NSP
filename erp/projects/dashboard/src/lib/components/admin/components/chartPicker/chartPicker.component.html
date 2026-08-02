@@ -1,0 +1,104 @@
+<section>
+  <div class="col-12 d-flex justify-content-between">
+    <h3 class="textSelectWidget">{{ title }}</h3>
+    <button nz-button nzType="primary" *ngIf="!showChart" (click)="showChartfunc()"
+      class="btn btn-1   btn-primary mx-2 radius-10-px">
+      {{g[_language.lang].showChart}}
+    </button>
+  </div>
+  <div class="d-flex justify-content-around col-12 row" *ngIf="showChart">
+    <div class="col-md-3 mt-4 pointer" *ngFor="let item of dataList">
+      <div class="col-10 d-flex justify-content-start flex-column mx-auto bg-white charthover" (click)="picked(item)">
+        <img [src]="item.img" width="200px" height="185px" class="mt-2 mx-auto imgchart" />
+        <label class="text-center text-primary mb-2">{{ item.txt }}</label>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="d-flex justify-content-start col-12 row" *ngIf="!showChart">
+  <span>{{g[_language.lang].displaySettings}}</span>
+  <div [formGroup]="widgetForm" class="d-flex justify-content-start col-12 row mb-4">
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{g[_language.lang].category}}</label>
+      <nz-select formControlName="categoryId" nzShowSearch nzAllowClear class="w-100">
+        <nz-option nzCustomContent [nzLabel]="item.name" [nzValue]="item.id.toString()" *ngFor="let item of categories">
+          {{item.name}}
+        </nz-option>
+      </nz-select>
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{g[_language.lang].horizontalValue}}</label>
+      <input nz-input placeholder="{{g[_language.lang].horizontalValue}}" type="number" formControlName="colSpan" />
+    </div>    
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{g[_language.lang].verticalValue}}</label>
+      <input nz-input placeholder="{{g[_language.lang].verticalValue}}" type="number" formControlName="rowSpan" />
+    </div>    
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{g[_language.lang].displayPriority}}</label>
+      <input nz-input placeholder="{{g[_language.lang].displayPriority}}" type="number" formControlName="priority" />
+    </div>
+    <div class="col-lg-8 col-md-3 col-sm-6 col-12">
+      <label for="description">{{g[_language.lang].widgetPrompt}}</label>
+      <textarea id="description" type="textarea" formControlName="widgetPrompt" nz-input></textarea>
+    </div>
+    <div class="col-lg-8 col-md-3 col-sm-6 col-12">
+      <label for="description">{{g[_language.lang].description}}</label>
+      <textarea id="description" type="textarea" formControlName="description" nz-input></textarea>
+    </div>
+    <div class="col-12">
+      <hr />
+      <div><span>{{g[_language.lang].roles}}:</span></div>
+      <div>
+        <nz-select
+          class="col-12 col-md-6 fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+          nzMode="multiple" formControlName="roleName">
+          <nz-option nzCustomContent [nzLabel]="item.roleName" [nzValue]="item.id" *ngFor="let item of dataSource"
+            class="direction-rtl text-start">
+            {{item.roleName}}</nz-option>
+        </nz-select>
+      </div>
+      <div>
+        <span>{{ g[_language.lang].groups}}:</span>
+      </div>
+      <div>
+        <nz-select
+          class="col-12 col-md-6 fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+          [nzMaxMultipleCount]="100" nzMode="multiple" formControlName="groupName">
+          <nz-option nzCustomContent [nzLabel]="item.name" [nzValue]="item.id" *ngFor="let item of dataSourceGroups"
+            class="direction-rtl text-start">
+            {{ item.name }}</nz-option>
+        </nz-select>
+      </div>
+    </div>
+  </div>
+  <hr />
+  <div class="d-flex flex-wrap">
+    <div class="w-100" *ngFor="let item of list;let i=index" [ngStyle]="{ order: i }">
+      <div class="col-12 d-flex ">
+        <button *ngIf="i>=1&&list.length!=1" class="btn btn-warning" (click)="up(i)" [nz-tooltip]="g[_language.lang].up"
+          nzTooltipOverlayClassName="numeric-input">
+          <icon-set iconKey="angleDoubleUp" />
+        </button>
+      </div>
+      <chart-config [filter]="nzModalData.widgetFilter" [chartType]="chartType" [index]="i" [categories]="categories"
+        [widgetForm]="widgetForm.value" (widgetId)='widgetIdChange($event)' (removeIndex)='removeIndex($event)'
+        [chartData]="chartData?chartData[i]:null"></chart-config>
+      <div class="col-12 d-flex mt-2">
+        <button *ngIf="list.length!=1&&i+1!=list.length" class="btn btn-warning" [nz-tooltip]="g[_language.lang].down"
+          (click)="down(i)" nzTooltipOverlayClassName="numeric-input">
+          <icon-set iconKey="angleDoubleDown" />
+        </button>
+      </div>
+      <hr />
+      <div class="col-12 d-flex justify-content-end" *ngIf="list.length==i+1">
+        <button nz-button [nzType]="'primary'" (click)="addForm()"
+          class="btn btn-1Main   btn-primary mx-2 radius-10-px">{{g[_language.lang].add}}</button>
+        <button nz-button nzDanger="" class="mx-2 btn btn-1   btn-primary mx-2 radius-10-px" (click)="removeForm()"
+          *ngIf="list.length>1&&chartData&&!chartData[i]">{{g[_language.lang].delete}}</button>
+        <button nz-button nzDanger="" class="mx-2 btn btn-1   btn-primary mx-2 radius-10-px" (click)="removeForm()"
+          *ngIf="list.length>1&&!chartData">{{g[_language.lang].delete}}</button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+.table-scroll-container {
+  max-height: 70vh; // Prevents modal overflow
+  overflow-y: auto;
+  padding-right: 8px; // Prevents scrollbar overlap
+}
+
+.fullsize-table {
+  width: 100%;
+  min-width: 600px; // Ensures table doesn't collapse
+}
+
+.cell-wrapper {
+  max-width: 300px;         // or whatever max width you want
+  white-space: nowrap;
+  // text-overflow: ellipsis;
+  // display: block;
+}

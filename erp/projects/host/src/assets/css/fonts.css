@@ -1,0 +1,112 @@
+@font-face {
+    font-family: 'IRANSansFaNum';
+   /*  src: url('/assets/fonts/iran-sans/IRANSansFaNum.ttf');
+    src: url('/assets/fonts/BZar.ttf'); */
+    src: url('/assets/fonts/yekanBakh/YekanBakhFaNum-Regular.woff');
+}
+@font-face {
+    font-family: 'IRANSansWebFaNumBold';
+    /* src: url('/assets/fonts/ZarBd.ttf'); 
+    src: url('/assets/fonts/iran-sans/IRANSansWebFaNum-Bold.ttf');*/
+    src: url('/assets/fonts/yekanBakh/YekanBakhFaNum-Bold.woff');
+}
+@font-face {
+    font-family: 'GARA';
+    src: url('/assets/fonts/ARIALN.TTF');
+}
+@font-face {
+    font-family: 'GARABD';
+    src: url('/assets/fonts/ARIALNB.TTF');
+}
+
+body[dir="rtl"] {
+    font-family: 'IRANSansFaNum';
+}
+
+body[dir="ltr"] {
+   font-family: 'GARA';
+}
+
+/* .IRANSansFaNum {
+    font-family: 'IRANSansFaNum' !important;
+}
+
+.IRANSansWebFaNumBold {
+    font-family: 'IRANSansWebFaNumBold' !important;
+} */
+
+.font-6 {
+     font-size: 0.5rem !important;
+}
+
+.font-8 {
+     font-size: 0.6rem !important;
+}
+
+.font-10 {
+     font-size: 0.7rem !important;
+}
+
+.font-12 {
+     font-size: 0.8rem !important;
+}
+
+.font-12{
+     font-size: 0.8rem !important;
+}
+
+.font-18 {
+     font-size: 1.3rem !important;
+}
+
+.font-14{
+     font-size: 1rem !important;
+}
+
+.font-20 {
+     font-size: 1.5rem !important;
+}
+
+.font-22 {
+     font-size: 1.7rem !important;
+}
+
+.font-24 {
+     font-size: 1.9rem !important;
+}
+
+.font-28 {
+     font-size: 2.2rem !important;
+}
+
+.font-32 {
+     font-size: 2.9rem !important;
+}
+
+.font-36 {
+     font-size: 3rem !important;
+}
+
+.font-40 {
+     font-size: 3.5rem !important;
+}
+
+.font-42 {
+     font-size: 3.6rem !important;
+}
+
+.font-bold {
+    font-weight: bold !important;
+}
+
+.placeholder-f-14::placeholder {
+     font-size: 1rem;
+}
+
+.placeholder-ls-normal::placeholder {
+    letter-spacing: normal;
+}
+
+.IRANSansFaNum-placeholder::placeholder {
+    font-family: 'IRANSansFaNum';
+}

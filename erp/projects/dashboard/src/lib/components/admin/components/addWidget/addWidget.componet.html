@@ -1,0 +1,57 @@
+<div class="col-12 d-flex justify-content-center row">
+    <div class="col-lg-2 col-md-6 col-12  d-flex justify-content-center flex-column pointer selectWidget "
+        *ngxPermissionsOnly="['Root', 'sys.Dashboard.Widget.Chart']">
+        <img src="../../../../../assets/image/Chart.png" width="100px" height="100px" class="mx-auto pointer"
+            (click)="showChartModal()">
+        <h3 class="textSelectWidget text-center pointer" (click)="showChartModal()">{{g[_language.lang].chart}}</h3>
+    </div>
+    <ng-container *ngIf="settings?.formWidget">
+        <div class="col-lg-2 col-md-6 col-12 d-flex  justify-content-center flex-column pointer selectWidget"
+            *ngxPermissionsOnly="['Root', 'sys.Dashboard.Widget.form']">
+            <img src="../../../../../assets/image/form.png" width="100px" height="100px" class="mx-auto pointer"
+                (click)="showFormModal()">
+            <h3 class="textSelectWidget text-center pointer" (click)="showFormModal()">{{g[_language.lang].form}}</h3>
+        </div>
+    </ng-container>
+      <ng-container >
+        <div class="col-lg-2 col-md-6 col-12 d-flex  justify-content-center flex-column pointer selectWidget"
+            *ngxPermissionsOnly="['Root', 'sys.Dashboard.Widget.image']">
+            <img src="../../../../../assets/image/picture.png" width="100px" height="100px" class="mx-auto pointer"
+                (click)="showImageModal()">
+            <h3 class="textSelectWidget text-center pointer" (click)="showImageModal()">{{g[_language.lang].img}}</h3>
+        </div>
+    </ng-container>
+    <div class="col-lg-2 col-md-6 col-12 d-flex justify-content-center flex-column pointer selectWidget"
+        *ngxPermissionsOnly="['Root', 'sys.Dashboard.Widget.Grid']">
+        <img src="../../../../../assets/image/grid.png" width="100px" height="100px" class="mx-auto"
+            (click)="showGridModal()">
+        <h3 class="textSelectWidget text-center">{{g[_language.lang].grid}}</h3>
+    </div>
+    <div class="col-lg-2 col-md-6 col-12 d-flex justify-content-center flex-column pointer selectWidget"
+        *ngxPermissionsOnly="['Root', 'sys.Dashboard.Widget.Grid']">
+        <img src="../../../../../assets/image/map-flat.png" width="100px" height="100px" class="mx-auto"
+            (click)="showGridModal(true)">
+        <h3 class="textSelectWidget text-center">{{g[_language.lang].map}}</h3>
+    </div>
+    <div class="col-lg-2 col-md-6 col-12  d-flex justify-content-center flex-column pointer selectWidget"
+        *ngxPermissionsOnly="['Root', 'sys.Dashboard.Widget.Number']">
+        <img src="../../../../../assets/image/number.png" width="100px" height="100px" class="mx-auto"
+            (click)="showNumberModal()">
+        <h3 class="textSelectWidget text-center">{{g[_language.lang].number}}</h3>
+    </div>
+    <div class="col-lg-2 col-md-6 col-12  d-flex justify-content-center flex-column pointer selectWidget"
+        *ngxPermissionsOnly="['Root', 'sys.Dashboard.Widget.Filter']">
+        <img src="../../../../../assets/image/filter-flat.png" width="100px" height="100px" class="mx-auto"
+            (click)="showFilterModal()">
+        <h3 class="textSelectWidget text-center">{{g[_language.lang].filter}}</h3>
+    </div>
+    <div class="col-lg-2 col-md-6 col-12  d-flex justify-content-center flex-column pointer selectWidget"
+        *ngxPermissionsOnly="['Root', 'sys.Dashboard.Widget.Report']" (click)="showReportModal()">
+        <icon-set iconKey="printWidget"></icon-set>
+        <h3 class="textSelectWidget text-center">{{g[_language.lang].printableReport}}</h3>
+    </div>
+    <div class="col-lg-2 col-md-6 col-12  d-flex justify-content-center flex-column pointer selectWidget"
+        *ngxPermissionsOnly="['Root', 'sys.Dashboard.Widget.Workflow']" (click)="showWorkflowModal()">
+        <img src="../../../../../assets/image/workflow.png" width="100px" height="100px" class="mx-auto">
+        <h3 class="textSelectWidget text-center">{{g[_language.lang].flow}}</h3>
+    </div>

@@ -1,0 +1,163 @@
+.ant-tabs>.ant-tabs-nav{background-color: #fff !important;}
+::ng-deep {
+  body[dir="rtl"] {
+    .chat-container-handler {
+      left: 2rem !important;
+      right: auto;
+    }
+
+    .search-input {
+      direction: rtl;
+    }
+
+    .chat-container {
+      position: absolute;
+      bottom: 0rem;
+      left: 0rem;
+      z-index: 1000;
+      cursor: pointer;
+    }
+
+    .chat-container-handler {
+      position: fixed;
+      bottom: 35px;
+
+      z-index: 1000;
+      cursor: pointer;
+    }
+
+    .chat-bubble {
+      background-color: #007bff;
+      color: #fff;
+      border-radius: 100%;
+      padding: 5px;
+      border-color: transparent;
+      box-shadow: 0 4px 8px #0000001a;
+    }
+
+    .chat-bubble p {
+      margin: 0;
+    }
+
+    .close-btn {
+      position: fixed;
+      //right: -100%;
+      //left: -100%;
+      top: 3.5rem;
+      transition: 0.6s;
+      width: 21px;
+      text-align: center;
+      z-index: 9999;
+      display:none;
+
+      background-color: #ffffff;
+      border-radius: 25%;
+      
+    }
+
+    .close-btn.active {
+      left:1.9rem;
+      display:block;
+    }
+
+    box-chat {
+      position: fixed;
+      width: 35vw;
+      min-width: 368px;
+      height: 90vh;
+      left: -100rem;
+      top:3.5rem;
+      z-index: 9998;
+      background: #ffffff;
+      border: 1px solid #eaeaea;
+      transition: 0.6s;
+      bottom: 2rem;
+    }
+
+    box-chat.active {
+      right: auto;
+      left: 2rem;
+    }
+  }
+
+  body[dir="ltr"] {
+    .chat-container-handler {
+      right: 2rem !important;
+      left: auto;
+    }
+
+    .search-input {
+      direction: ltr;
+    }
+
+    .chat-container {
+      position: absolute;
+      bottom: 0rem;
+      right: 0rem;
+      // left: 0rem;
+      z-index: 1000;
+      cursor: pointer;
+    }
+
+    .chat-container-handler {
+      position: fixed;
+      bottom: 35px;
+
+      z-index: 1000;
+      cursor: pointer;
+    }
+
+    .chat-bubble {
+      background-color: #007bff;
+      color: #ffffff;
+      border-radius: 100%;
+      padding: 15px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .chat-bubble p {
+      margin: 0;
+    }
+
+    .close-btn {
+
+      right: 1.9rem;
+      left: auto;
+
+      position: fixed;
+      //right: -100%;
+      //left: -100%;
+      top:3.5rem;
+      transition: 0.6s;
+      width: 21px;
+      text-align: center;
+      background-color: #8cb7f7;
+      border-radius: 25%;
+      z-index: 9999;
+    }
+
+    .close-btn.active {
+      right: 1.5%;
+    }
+
+    box-chat {
+      position: fixed;
+      width: 35vw;
+      min-width: 368px;
+      height: 95vh;
+      right: -100%;
+      // left: -100%;
+      z-index: 9998;
+      background: #8cb7f7;
+      transition: 0.6s;
+      bottom: 2rem;
+    }
+
+    box-chat.active {
+      left: auto;
+      right: 2rem;
+    }
+  }
+
+
+}

@@ -1,0 +1,57 @@
+$color-light-2-1 : #fff;
+
+.footer-header-menu {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0.86rem 1.15rem;
+  background: #333;
+  color: $color-light-2-1;
+  height: 56px;
+  /* adjust as needed to match your header height */
+}
+
+.footer-header-menu a {
+  color: $color-light-2-1;
+  text-decoration: none;
+  margin-right: 1.15rem;
+}
+
+.app-layout {
+  padding-bottom: 68px;
+  /* height of the fixed footer header + some spacing */
+}
+
+::ng-deep {
+  body[dir="ltr"] {
+    .Header {
+      z-index: 99;
+      //padding-right: 25px;
+    }
+  }
+
+  body[dir="rtl"] {
+    .Header {
+      z-index: 99;
+      //padding-left: 25px;
+    }
+  }
+}
+// .containMain {
+//   position: relative;
+//  height: 100%;
+//   overflow: hidden; 
+// }
+.base-layer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay-layer {
+  position: absolute;
+  width: 100%;
+  z-index: 10;
+}
+.footer-fixed
+{position: fixed; left: 0; right: 0; bottom: 0; z-index: 100; height: 1.5rem;}

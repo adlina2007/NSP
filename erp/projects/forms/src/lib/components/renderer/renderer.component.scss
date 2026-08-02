@@ -1,0 +1,14 @@
+::ng-deep {
+    nz-collapse-panel .ant-collapse-content-box {
+        //overflow-x: auto;
+    }    
+    tr[temp-status="0"] td {
+        background-color: rgb(246, 126, 126) !important;
+    }
+    tr[temp-status="1"] td {
+        background-color: rgb(255, 255, 161) !important;
+    }
+    tr[temp-status="2"] td {
+        background-color: rgb(253, 94, 213) !important;
+    }
+}

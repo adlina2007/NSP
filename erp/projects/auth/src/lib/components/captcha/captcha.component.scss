@@ -1,0 +1,43 @@
+::ng-deep {
+    .captcha-caption {
+        text-decoration: underline;
+    }
+
+    .captcha-image {
+           width: 108px;
+    height: 48px;
+    border-radius: 8px;
+    }
+
+    body[dir=rtl] .captcha-image {
+       // border-radius: 0 10px 10px 0;
+    }
+
+    body[dir=ltr] .captcha-image {
+      //  border-radius: 10px 0 0 10px;
+    }
+
+    .captcha-input {
+        min-height: auto !important;
+        height: 3em !important;
+    }
+
+    .refresh-btn {
+        height: 3em;
+        width: 3em;
+    }
+    
+    body[dir="rtl"] .captcha-input {
+       border-radius: 8px !important;
+    margin-left: 5px;
+    width: 172px !important;
+    height: 48px !important;
+    }
+
+    body[dir="ltr"] .captcha-input {
+        border-radius: 0 !important;
+        border-top-right-radius: 10px !important;
+        border-bottom-right-radius: 10px !important;
+    }
+
+}

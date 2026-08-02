@@ -1,0 +1,62 @@
+<nz-spin [nzSpinning]="uploading || loading">
+    <div class="attachs-modal d-flex flex-wrap">
+        <div class="d-flex flex-wrap justify-content-center align-items-center" style="width: 100%;" *ngIf="!isReadonly">
+
+            <div class="upload-container text-center border border-2 rounded-3 p-4 m-2" style="width: 100%;"
+                (dragover)="onDragOver($event)" (drop)="onDrop($event)"
+                [ngClass]="{'file-selected': selectedFiles.length > 0}">
+                <button *ngIf="selectedFiles.length === 0" (click)="uploadFileClick($event)" nz-button
+                    class="btn btn-1   btn-primary mx-2 radius-10-px color1">
+                    <span style="margin-left: 1em;">{{g[_language.lang].addFile}}</span>
+                    <icon-set [iconKey]="iconKeys.arrowUp" iconClass="svg-custom2" />
+                </button>
+                <input type="file" [hidden]="true" id="uploader" (change)="uploadChange($event)" multiple>
+                <div class="drag-drop-hint mt-3" *ngIf="selectedFiles.length === 0">
+                    {{g[_language.lang].toUploadFileDragDrop}}
+                </div>
+                <div class="file-actions" *ngIf="selectedFiles.length > 0">{{g[_language.lang].selectedFile}}
+                    : {{ selectedFiles[0].name }}
+                    <br>
+                    <br>
+                    <button (click)="removeSelectedFile()" nz-button
+                        class="btn btn-1   btn-primary mx-2 radius-10-px color1">
+                        <span style="margin-left: 1em;">{{g[_language.lang].delete}}</span>
+                        <icon-set [iconKey]="iconKeys.trash" iconClass="svg-custom2" />
+                    </button>
+                    <button (click)="confirmUpload()" nz-button
+                        class="btn btn-1   btn-primary mx-2 radius-10-px color1">
+                        <span style="margin-left: 1em;">{{g[_language.lang].confirmation}}</span>
+                        <icon-set [iconKey]="iconKeys.check" iconClass="svg-custom2" />
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <hr class="divider mt-4 mb-4">
+
+        <div class="files-container">
+            <div *ngFor="let item of files">
+                <div class="file-item">
+                    <li *ngIf="!isReadonly" (nzOnConfirm)="deleteItemClick(item)" nz-popconfirm
+                        nzPopconfirmTitle="{{g[_language.lang].sureDelete}}">
+                        <icon-set [iconKey]="iconKeys.trash" iconClass="svg-custom2" />
+                    </li>
+                    <button nz-button type="button" (click)="archiveItemClick(item)" class="image-button">
+                        <span class="span-click">
+                            <icon-set [iconKey]="iconKeys.image" iconClass="svg-custom2"
+                                *ngIf="item.thumbnailUrl == null" />
+                            <img [src]="item.thumbnailUrl" class="w-100 h-100" alt="thumbnail" *ngIf="item.thumbnailUrl != null"
+                                style="border-radius: 5px;">
+                        </span>
+                    </button>
+                    <span class="title-text" title="{{item.archiveTitle}}">
+                        {{"..." + item.archiveTitle.substring(item.archiveTitle.length - 10,item.archiveTitle.length)}}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</nz-spin>

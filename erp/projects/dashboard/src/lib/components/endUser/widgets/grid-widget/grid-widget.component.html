@@ -1,0 +1,92 @@
+<div class="col-12 d-flex flex-wrap justify-content-between">
+
+  <div class="p-1 m-1">
+    <h3>{{widgetItem.title}}</h3>
+  </div>
+  <div class="p-1 m-1">
+
+    <span nz-dropdown nzTrigger="click" [nzDropdownMenu]="menu" class="WidgetIcon font-18 pointer">
+      <icon-set iconKey="threeLine"></icon-set>
+    </span>
+    <nz-dropdown-menu #menu="nzDropdownMenu">
+      <ul nz-menu>
+        <li>
+
+          <span class="WidgetIcon font-18 pointer mx-1" [title]="g[_language.lang].filter">
+            <icon-set [iconKey]="'filter'" [iconClass]="privateFilterWidget.length>0? 'svg-custom2' :'text-secondary'"
+              (click)="filterModal()"></icon-set>
+          </span>
+        </li>
+        <li>
+          <icon-set iconKey="edit" iconClass="WidgetIcon mx-1 pointer" (click)="openModal()"
+            *ngxPermissionsOnly="['Root']" />
+        </li>
+        <li>
+          <icon-set iconKey="chatbot" iconClass="WidgetIcon mx-1 pointer" (click)="openChatbotModal()"
+            *ngxPermissionsOnly="['Root']" />
+        </li>
+        <li>
+          <icon-set iconKey="excellFile" iconClass="pointer mx-1 WidgetIconFill" nz-popconfirm
+            [nzPopconfirmTitle]="g[_language.lang].getExcelOutput" nzPopconfirmPlacement="bottom"
+            (nzOnConfirm)="exportExcel()" />
+        </li>
+
+        <li>
+          <icon-set iconKey="pdfExport" iconClass="pointer mx-1 WidgetIcon" nz-popconfirm nzPopconfirmPlacement="bottom"
+            (nzOnConfirm)="exportPdf()" [nzPopconfirmTitle]="g[_language.lang].pdfOutput" />
+        </li>
+        <li>
+          <icon-set iconKey="closeSquare" iconClass="mx-1 WidgetIcon pointer" nz-popconfirm
+            *ngxPermissionsOnly="['Root']" nzPopconfirmTitle="{{g[_language.lang].sureDeleteChart}}"
+            nzPopconfirmPlacement="bottom" (nzOnConfirm)="deleteGrid()" />
+        </li>
+      </ul>
+    </nz-dropdown-menu>
+  </div>
+</div>
+<div class="col-12 shadow mat-elevation-z8" *ngIf="widgetItem.cartType=='Grid'">
+  <!-- in th [nzWidth]="header.length + 6 + 'ch'" -->
+  <div class="w-100 overflow-auto">
+    <nz-table nzShowPagination [nzPaginationPosition]="'bottom'" nzShowSizeChanger #rowSelectionTable
+      [nzData]="tableData" [nzBordered]="true" [nzShowSizeChanger]="'false'" [nzPageSize]="widgetItem.rowSpan * 5"
+      [(nzPageIndex)]="currentPageIndex" nzTableLayout="fixed"
+      class="w-100 mt-2 ant-table-custom rounded ant-table-custom-odd">
+      <!-- [nzScroll]="{ x: '840px' }" -->
+      <thead>
+        <tr class="bg-success">
+          <th class="bg-primary text-white" style="width: 20px;"><strong>{{g[_language.lang].row}}</strong></th>
+          <ng-container *ngFor="let header of tableHeaders;let i=index ">
+            <th [id]="i+'header'" class="resizable" (mousedown)="initResize($event, header.header)"
+              style="width: 100px; " [nzSortFn]="true" (nzSortOrderChange)="sortData($event, header.header)">
+              <strong>{{ header.header }}</strong>
+              <span class="resizer" (mousedown)="initResize($event, header.header)"></span>
+            </th>
+          </ng-container>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of rowSelectionTable.data;let i=index">
+          <td> {{(currentPageIndex - 1) * rowSelectionTable.nzPageSize + i + 1}}</td>
+          <td *ngFor="let header of tableHeaders">
+            <div class="align-items-center d-flex justify-content-between">
+              <span nz-tooltip [nzTooltipTitle]="row[header.header]"
+                nzTooltipPlacement="{{_language.lang == 'fa'? 'topRight': 'topLeft'}}">
+                {{ row[header.header] }}
+              </span>
+              <ng-container *ngFor="let item of jsonConfig.columns">
+                <button *ngIf="(header.header==item.title||item.title=='['+header.header+']')&&item.formName"
+                  (click)="formLinkClick(item,row)"
+                  class="ant-btn addButton px-2 m-1 ant-btn-primary ant-btn-rtl"><icon-set iconKey="showInformation"
+                    class="transformSVGoperation"></icon-set></button>
+              </ng-container>
+
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+</div>
+<div class="d-flex justify-content-start flex-wrap col-12 mt-2" *ngIf="widgetItem.cartType=='Map'">
+  <gis-map-widget class="w-100" [height]="widgetItem.rowSpan*100" [Data]="tableData"></gis-map-widget>
+</div>

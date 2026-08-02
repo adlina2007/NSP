@@ -1,0 +1,21 @@
+
+::ng-deep {
+    .data-entry-modal .ant-modal {
+        width: auto !important;
+    }
+      //**********************
+  th.resizable {
+    position: relative;
+  }
+
+  th.resizable .resizer {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 6px;
+    height: 100%;
+    cursor: col-resize;
+    user-select: none;
+  }
+
+}

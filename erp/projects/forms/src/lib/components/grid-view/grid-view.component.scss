@@ -1,0 +1,183 @@
+$color-light-7-2: #d1fbff; //has link in side menu 
+
+.ant-btn-i {
+  background-color: #fcfcfe !important;
+  color: #6D7280 !important;
+  fill: #6D7280 !important;
+  border: 0px !important;
+  width: 35px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.ant-btn-i:hover {
+  background-color: #bbd4fa !important;
+}
+
+::ng-deep {
+  thead tr th div div {
+    align-items: center;
+  }
+
+  .pageSelect {
+    height: 24px !important;
+
+    .ant-select-rtl.ant-select-single.ant-select-show-arrow .ant-select-selection-placeholder {
+      padding-right: 0;
+      padding-left: 18px;
+      height: 24px;
+      font-size: 0.86rem;
+    }
+  }
+
+  .ant-progress-inner {
+    position: relative;
+    line-height: 1;
+    background-color: transparent;
+    width: 50px !important;
+    height: 50px !important;
+  }
+
+  .ant-table-body {
+    overflow-y: auto !important;
+  }
+
+  .ant-pagination-options-quick-jumper {
+    input {
+      border-radius: 8px;
+      border: 1px solid #d9d9d9;
+      padding: 4px 8px;
+      transition: all 0.3s;
+
+      &:hover,
+      &:focus {
+        border-color: #007B77;
+        box-shadow: 0 0 0 2px rgba(0, 123, 119, 0.2);
+      }
+    }
+  }
+
+  .operation-svgGV {
+    border: solid 1px #b7b7b7 !important;
+    border-radius: 30% !important;
+    height: 26px;
+    width: 26px;
+    text-align: center !important;
+    background: none !important;
+
+    &.hover {
+      border: solid 1px #b7b7b7 !important;
+      border-radius: 30% !important;
+      height: 20px;
+      width: 20px;
+      text-align: center !important;
+      background: none !important;
+    }
+  }
+
+  .operation-svgGV:hover {
+    svg {
+      stroke: blue !important;
+    }
+  }
+
+  .ant-btn {
+    border-radius: 20%;
+
+    &:hover {
+      background-color: transparent !important;
+      color: none !important;
+
+      border: none;
+
+      svg {
+        // fill: none !important;
+        // stroke: none !important;
+      }
+    }
+  }
+
+  //********************************* old
+  .columns-list .ant-popover-buttons {
+    display: none;
+  }
+
+  .columns-list .column-item:hover label {
+    color: rgba(0, 0, 0, 0.65);
+  }
+
+  .filters-container {
+    display: none;
+  }
+
+  .ant-popover-message .filters-container {
+    display: block;
+  }
+
+  .data-entry-modal .ant-modal {
+    width: auto !important;
+  }
+
+  tr.even-row td {
+    background: #e5e5e5;
+  }
+
+  .ant-table-header,
+  .ant-table-thead>tr>th {
+    //     background: #59595b !important;
+    //     color: #FFF37a;
+    border-top: none !important;
+  }
+
+  .ant-table-header {
+    overflow: hidden !important;
+  }
+
+  .attachments-icon {
+    color: #18b0e2;
+  }
+
+  .attachs-modal .ant-modal {
+    max-width: 80vw;
+    width: 80%;
+    background-color: #f8f8f8;
+    border-radius: 0.86rem;
+  }
+
+  .attachs-modal .ant-modal-header {
+    background-color: #007b77;
+    color: white;
+    font-size: 1.3rem !important;
+    padding: 1.15rem;
+    border-top-left-radius: 0.86rem;
+    border-top-right-radius: 0.86rem;
+  }
+
+  .attachs-modal .ant-modal-body {
+    padding: 20px;
+    font-size: 0.8rem !important;
+    height: calc(80vh);
+    overflow-y: auto;
+  }
+
+  .attachs-modal .ant-modal-footer {
+    border-top: none;
+    padding: 1.15rem;
+  }
+
+}
+
+//**********************
+th.resizable {
+  position: relative;
+}
+
+th.resizable .resizer {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+  user-select: none;
+}

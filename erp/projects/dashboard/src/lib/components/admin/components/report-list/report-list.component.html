@@ -1,0 +1,29 @@
+<section>
+    <h3>{{g[_language.lang].systemReports}}</h3>
+    <hr>
+    <nz-breadcrumb>
+        <nz-breadcrumb-item *ngIf="selectedReport?.id > 0" class="pointer" (click)="backToList()">
+            {{g[_language.lang].listReports}}
+        </nz-breadcrumb-item>
+        <nz-breadcrumb-item *ngIf="selectedReport?.id > 0">{{selectedReport.templateName}}</nz-breadcrumb-item>
+    </nz-breadcrumb>
+    <nz-spin [nzSpinning]="loading">
+        <section class="d-flex flex-wrap report-section" [ngClass]="{'collapse-section': selectedReport?.id > 0}">
+            <div *ngFor="let item of reportList" class="border border-1 m-2 p-2 pointer radius-10-px report-item"
+                (click)="reportClick(item)" [ngClass]="{'selected': item.id == selectedReport?.id}">
+                <figure class="align-items-center d-flex flex-column justify-content-center m-0">
+                    <icon-set [iconKey]="'report'"></icon-set>
+                    <figcaption class="mt-2 text-center">
+                        <p>{{item.templateName}}</p>
+                        <h6 class="mb-0 font-10">{{item.description}}</h6>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+    </nz-spin>
+    <hr *ngIf="reportList.length > 0">
+    <h4 *ngIf="reportList.length > 0 && !selectedReport" class="text-center">
+        {{g[_language.lang].selectViewReport}}
+    </h4>
+    <report-render *ngIf="selectedReport?.id > 0" [reportItem]="selectedReport"></report-render>
+</section>

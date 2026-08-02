@@ -1,0 +1,189 @@
+<div *ngIf="loading" class="overlay">
+    <div class="spinner"></div>
+    <p>Please wait...</p>
+</div>
+<section>
+    <h3>
+        <icon-set iconKey="database" [height]="'20px'" [width]="'20px'"></icon-set>
+        <span class="mx-2">{{g[_language.lang].DefinedNewConnection}}</span>
+        <!-- <button class="btn btn-primary float-right" style="margin-right: 1rem;"
+            (click)="onRsourceList()">{{g[_language.lang].ResourceList}}
+        </button> -->
+        <button class="btn btn-success float-right" style="margin-right: 1rem;" (click)="showConfirmationDialog()">
+            {{g[_language.lang].save}}
+        </button>
+    </h3>
+    <hr>
+    <section class="d-flex flex-wrap">
+        <div class="bg-color1 border border-color4 d-flex flex-column m-2 p-3 rounded-3 text-center">
+            <label class="text-start">
+                {{g[_language.lang].resourceTitle}} :
+                <span class="text-danger">*</span>
+            </label>
+            <input type="text" nz-input
+                class="custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center mt-2 IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                [(ngModel)]="resourceName">
+            <label class="text-start">{{g[_language.lang].titleAlias}} :<span class="text-danger">*</span></label>
+            <input type="text" nz-input
+                class="custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center mt-2 IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                [(ngModel)]="resourceAlias">
+        </div>
+        <div class="bg-color1 border border-color4 d-flex flex-column m-2 p-3 rounded-3 text-center"
+            [ngClass]="{'has-error': resourceTypeError}">
+            <label class="text-start">{{g[_language.lang].selectSourceType}} :<span class="text-danger">*</span></label>
+            <section class="d-flex flex-wrap">
+                <figure class="glowing-box-fig m-2 ng-star-inserted p-2 pointer rounded-2"
+                    [ngClass]="{'selected-glowing-box': selectedResourceType?.resourceType == item.resourceType}"
+                    *ngFor="let item of resourceTypes" (click)="resourceTypeClick(item)">
+                    <icon-set [iconKey]="item.icon" [iconAlt]="item.title" [iconClass]="'glowing-box-img'"></icon-set>
+                    <figcaption class=" font-size:1.5rem   mt-2">{{item.title}}</figcaption>
+                </figure>
+            </section>
+        </div>
+        <div class="bg-color1 border border-color4 d-flex flex-column m-2 p-3 rounded-3 text-center"
+            [ngClass]="{'has-error': dataTransferTypeError}">
+            <label class="text-start">
+                {{g[_language.lang].selectDataTransferType}} :
+                <span class="text-danger">*</span>
+            </label>
+            <section class="d-flex flex-wrap">
+                <figure class="glowing-box-fig m-2 ng-star-inserted p-2 pointer rounded-2" [ngClass]="{
+                                    'selected-glowing-box': selectedDataTransferType?.dataTransferType === item.dataTransferType,
+                                    'disabled': isDataTransferTypeDisabled(item)
+                                }" *ngFor="let item of dataTransferTypes" (click)="dataTransferTypeClick(item)">
+                    <icon-set [iconKey]="item.icon" [iconAlt]="item.title" [iconClass]="'glowing-box-img'"></icon-set>
+                    <figcaption class=" font-size:1.5rem   mt-2">{{ item.title }}</figcaption>
+                </figure>
+            </section>
+        </div>
+        <hr class="col-12" *ngIf="selectedDataTransferType?.dataTransferType == dataTransferType.scheduled">
+        <div class="border border-2 d-flex flex-column m-2 p-3 rounded-3 text-center"
+            *ngIf="selectedDataTransferType?.dataTransferType == dataTransferType.scheduled"
+            [ngClass]="{'has-error': cronExpressionError}">
+            <label class="text-start">
+                {{g[_language.lang].chooseRunTime}}:<span class="text-danger">*</span>
+            </label>
+            <cron-expression-picker (cronExpressionChange)="onCronExpressionChange($event)"></cron-expression-picker>
+        </div>
+        <hr class="col-12">
+        <div class="bg-color1 border border-color4 d-flex flex-column m-2 p-3 rounded-3 text-center"
+            *ngIf="selectedResourceType?.resourceType == resourceType.Excel">
+            <label class="text-start">
+                {{g[_language.lang].selectExcelFile}} :
+                <span class="text-danger">*</span>
+            </label>
+            <input type="file" class="d-none" id="excel-file" accept=".xlsx,.xls"
+                (change)="resourceExcelChanged($event)">
+            <label [nz-tooltip]="'*.xlsx,*.xls'" for="excel-file" class="pointer btn btn-1   flex-grow-1 mt-2"
+                nzTooltipOverlayClassName="numeric-input">
+                <icon-set iconKey="UploadFile"></icon-set>&nbsp;
+                {{resourceExcelFile ? resourceExcelFile.name: g[_language.lang].uploadFile}}
+            </label>
+        </div>
+        <div class="bg-color1 border border-color4 d-flex flex-column m-2 p-3 rounded-3 text-center"
+            *ngIf="selectedDataTransferType && selectedResourceType?.resourceType != resourceType.Excel"
+            [ngClass]="{'has-error': sqlConnectionError}">
+            <label class="text-start">
+                {{g[_language.lang].select}} connection:
+                <span class="text-danger">*</span>
+            </label>
+            <figure class="m-2 ng-star-inserted p-2 pointer rounded-2 glowing-box-fig" (click)="sqlConnectionClick()"
+                [ngClass]="{'selected-glowing-box': selectedSqlConnection?.id > 0}">
+                <icon-set [iconKey]="'sqlServer'" [iconAlt]="selectedSqlConnection?.name"
+                    [iconClass]="'glowing-box-img'"></icon-set>
+                <figcaption class=" font-size:1.5rem   mt-2">{{selectedSqlConnection?.id > 0 ? selectedSqlConnection.name:
+                    ''}}</figcaption>
+            </figure>
+        </div>
+
+        <hr class="col-12" *ngIf="selectedSqlConnection?.id > 0">
+        <div class="bg-color1 border border-color4 d-flex flex-column m-2 p-3 rounded-3 text-center"
+            *ngIf="selectedSqlConnection?.id > 0" [ngClass]="{'has-error': resourceTypeItemError}">
+            <label class="text-start">
+                {{g[_language.lang].selectTypeResourceUsage}}:
+                <span class="text-danger">*</span>
+            </label>
+            <section class="d-flex flex-wrap">
+                <figure class="glowing-box-fig m-2 ng-star-inserted p-2 pointer rounded-2" [ngClass]="{
+                                          'selected-glowing-box': selectedResourceTypeItem?.resourceTypeItem === item.resourceTypeItem,
+                                          'disabled': isResourceTypeItemDisabled(item)
+                                        }" *ngFor="let item of resourceTypeItems"
+                    (click)="!isResourceTypeItemDisabled(item) && resourceTypeItemClick(item)">
+                    <icon-set [iconKey]="item.icon" [iconAlt]="item.title" [iconClass]="'glowing-box-img'"></icon-set>
+                    <figcaption class=" font-size:1.5rem   mt-2">{{ item.title }}</figcaption>
+                </figure>
+            </section>
+        </div>
+        <hr class="col-12" *ngIf="selectedResourceTypeItem?.resourceTypeItem > 0">
+        <div class="bg-color1 border border-color4 d-flex flex-column m-2 p-3 rounded-3 text-center "
+            [ngClass]="selectedResourceTypeItem?.resourceTypeItem === resourceTypeItem.query ? 'width-100' : 'height-limit'"
+            *ngIf="selectedResourceTypeItem?.resourceTypeItem > 0  && selectedResourceTypeItem?.resourceTypeItem !== resourceTypeItem.query"
+            [ngClass]="{'has-error': originResourceNameError}">
+            <div class="col-12 d-flex justify-content-between">
+                <label class="text-start">
+                    {{selectedResourceTypeItem.resourceTypeItem != resourceTypeItem.query
+                    ?g[_language.lang].select:''}}
+                    {{selectedResourceTypeItem.title}}:<span class="text-danger">*</span>
+                </label>
+                <div *ngIf="selectedResourceTypeItem?.resourceTypeItem !== resourceTypeItem.query">
+                    <nz-input-group [nzSuffix]="suffixIconSearch">
+                        <input type="text" nz-input placeholder="{{g[_language.lang].search}}"
+                            (keyup)="search($event)" />
+                    </nz-input-group>
+                    <ng-template #suffixIconSearch>
+                        <icon-set [iconKey]="'search'"></icon-set>
+                    </ng-template>
+                </div>
+            </div>
+            <section
+                *ngIf="selectedResourceTypeItem?.resourceTypeItem === resourceTypeItem.table || selectedResourceTypeItem?.resourceTypeItem === resourceTypeItem.view"
+                class="d-flex flex-wrap">
+                <figure class="glowing-box-fig m-2 ng-star-inserted p-2 pointer rounded-2"
+                    [ngClass]="{'selected-glowing-box': item == selectedOriginResourceName}"
+                    *ngFor="let item of originResourceNames" (click)="originResourceNameClick(item)">
+                    <icon-set [iconKey]="selectedResourceTypeItem.icon" [iconAlt]="item"
+                        [iconClass]="'glowing-box-img'"></icon-set>
+                    <figcaption class="  mt-2">{{item}}</figcaption>
+                </figure>
+            </section>
+            <section *ngIf="selectedResourceTypeItem?.resourceTypeItem === resourceTypeItem.form"
+                class="d-flex flex-wrap">
+                 <figure class="glowing-box-fig m-2 ng-star-inserted p-2 pointer rounded-2"
+                    [ngClass]="{'selected-glowing-box': item == selectedOriginResourceName}"
+                    *ngFor="let item of originResourceNames" (click)="originFormClick(item)">
+                    <icon-set [iconKey]="selectedResourceTypeItem.icon" [iconAlt]="item"
+                        [iconClass]="'glowing-box-img'"></icon-set>
+                    <figcaption class="  mt-2">{{item}}</figcaption>
+                </figure>
+            </section>
+        </div>
+        <section *ngIf="selectedResourceTypeItem?.resourceTypeItem === resourceTypeItem.query" class="d-flex flex-wrap" style="direction: ltr !important;">
+            <sql-editor [sqlDbConnectionId]="selectedSqlConnection.id" [initialQuery]="initialQuery"
+                (queryChange)="onQueryChange($event)"></sql-editor>
+        </section>
+    </section>
+</section>
+
+<nz-modal
+  [(nzVisible)]="isVisible"
+  nzTitle="{{g[_language.lang].createQueryBaseForm}}"
+  (nzOnCancel)="handleCancel()"
+  (nzOnOk)="createQuery()"
+  nzWidth="70vw"
+>
+<ng-container *nzModalContent>
+  <div class="w-100">
+    <nz-form-item>
+      <nz-form-label [nzSm]="6" [nzXs]="24">{{g[_language.lang].allCols}}</nz-form-label>
+      <nz-form-control [nzSm]="18" [nzXs]="24">
+        <nz-switch [(ngModel)]="allCols"></nz-switch>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label [nzSm]="6" [nzXs]="24">{{g[_language.lang].includeParent}}</nz-form-label>
+      <nz-form-control [nzSm]="18" [nzXs]="24">
+        <nz-switch [(ngModel)]="includeParent"></nz-switch>
+      </nz-form-control>
+    </nz-form-item>
+  </div>
+</ng-container>

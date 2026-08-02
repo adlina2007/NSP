@@ -1,0 +1,55 @@
+<div class="mat-elevation-z8 ">
+  <div class="w-100 d-flex flex-wrap align-items-center justify-content-between mb-2">
+    <div class="col-2 d-flex flex-wrap align-items-center justify-content-between mb-2">
+      <div class="d-flex align-items-center">
+        <button nz-tooltip="{{g[_language.lang].add}}  {{g[_language.lang].new  }}  {{g[_language.lang].task}}"
+          type="button" (click)="showModal('add', '')" class="ant-btn-i" style="border: 0px;"
+          nzTooltipOverlayClassName="numeric-input">
+          <icon-set iconKey="plus" iconClassStroke="svg-custom2GV"
+            style=" border: 1px solid gray !important; border-radius: 6px; padding: 2px 2px 1px 4px;"></icon-set>
+        </button>
+        <button nz-button nz-tooltip="{{g[_language.lang].list}}  {{g[_language.lang].task}}" type="button"
+          (click)="showlistModal()" style=" border: none !important; background: transparent;">
+          <icon-set iconKey="listTask"></icon-set>
+        </button>
+        <button nz-button nz-tooltip="{{g[_language.lang].refresh}}  {{g[_language.lang].task}}" type="button"
+          (click)="refresh()" style=" border: none !important; background: transparent;">
+          <icon-set iconKey="refresh" iconClass="svg-custom2"></icon-set>
+        </button>
+      </div>
+    </div>
+    <div class="col-10 d-flex flex-wrap align-items-center justify-content-between mb-2" style="
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 3px;
+">
+      <div class="col-md-1"> {{g[_language.lang].title}}:</div>
+      <div class="col-md-2"><input [ngModelOptions]="{standalone: true}"
+          class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder "
+          type="text" [(ngModel)]="titleTask" /></div>
+      <div class="col-md-1"> {{g[_language.lang].User}}:</div>
+      <div class="col-md-4">
+
+        <nz-select class="w-100" [(ngModel)]="allUsersTaskFilter" nzMode="multiple"
+          [ngModelOptions]="{standalone: true}">
+          <nz-option nzCustomContent *ngFor="let item of allUsersTask" [nzValue]="item?.id"
+            nzLabel="{{item.firstname}} {{item.lastname}}">{{item.firstname}} {{item.lastname}}</nz-option>
+        </nz-select>
+
+      </div>
+      <div class="col-md-3">
+        <button nz-button nzType="primary" type="submit" (click)="Filter()" [nzLoading]="loading"
+          class="btn btn-1Main   btn-primary mx-2 radius-10-px color1">
+          <icon-set iconKey="search" iconClass="svg-custom2BTNMain"></icon-set>&nbsp;
+          <span class="  text-white"> {{g[_language.lang].search}} </span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="calendar-scroll">
+    <div style="min-width: 600px;">
+      <full-calendar [events]="tasks" [options]='calendarOptions' #fullCalendar>
+      </full-calendar>
+    </div>
+  </div>
+</div>

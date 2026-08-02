@@ -1,0 +1,43 @@
+<section *ngFor="let item of widgets; let i = index" class="col-6 ng-star-inserted pl-[18px]  flex-wrap" style="padding: 10px;min-width: 300px;">
+  <div style="margin: 5px;" class="requestPanel">
+    <div style="justify-content: space-between" class="d-flex">
+      <div class="mb-2 p-3">
+        <strong class=" font-size:1.5rem textwarp-ellipsis" [ngStyle]="{width: (item.colSpan*100)+'px'}"
+          [nz-tooltip]="item.title">{{ item.title }}</strong>
+      </div>
+      <div class="mb-2 p-3">
+        <a style="color: blue; cursor: pointer;">{{g[_language.lang].showAll}}</a>
+         <icon-set iconKey="leftFlash"></icon-set>
+      </div>
+    </div>
+    <map-chart *ngIf="getWidgetActiveChartType(item) == 'SvgMap'" [config]="item" [data]="item.data"></map-chart>
+    <column-bar-chartMain *ngIf="getWidgetActiveChartType(item) == 'XY'" [config]="item" [data]="item.data"
+      (dataItemClick)="widgetDataItemClick($event)"></column-bar-chartMain>
+    <vertical-chart (dataItemClick)="widgetDataItemClick($event)" *ngIf="getWidgetActiveChartType(item) == 'XY_Vert'"
+      [config]="item" [data]="item.data"></vertical-chart>
+    <gantt-chart *ngIf="getWidgetActiveChartType(item) == 'Gantt'" [config]="item" [data]="item.data"></gantt-chart>
+    <pie-chart (dataItemClick)="widgetDataItemClick($event)" *ngIf="getWidgetActiveChartType(item) == 'Pie'"
+      [config]="item" [data]="item.data"></pie-chart>
+    <gauge-with-bands-chart *ngIf="getWidgetActiveChartType(item) == 'GaugeWithBands'" [config]="item"
+      [data]="item.data"></gauge-with-bands-chart>
+    <gauge-solid-chart *ngIf="getWidgetActiveChartType(item) == 'GaugeSolid'" [config]="item"
+      [data]="item.data"></gauge-solid-chart>
+    <gauge-with-two-axes-chart *ngIf="getWidgetActiveChartType(item) == 'GaugewithTwoAxes'" [config]="item"
+      [data]="item.data">
+    </gauge-with-two-axes-chart>
+    <donut-chartMain (dataItemClick)="widgetDataItemClick($event)" *ngIf="getWidgetActiveChartType(item) == 'Donut'"
+      [config]="item" [data]="item.data"></donut-chartMain>
+    <line-graph-chart (dataItemClick)="widgetDataItemClick($event)"
+      *ngIf="getWidgetActiveChartType(item) == 'LineGraph'" [config]="item" [data]="item.data"></line-graph-chart>
+    <simple-treemap-chart *ngIf="getWidgetActiveChartType(item) == 'SimpleTreemap'" [config]="item"
+      (dataItemClick)="widgetDataItemClick($event)" [data]="item.data"></simple-treemap-chart>
+
+    <funnel-chart (dataItemClick)="widgetDataItemClick($event)" *ngIf="getWidgetActiveChartType(item) == 'Funnel'"
+      [config]="item" [data]="item.data"></funnel-chart>
+    <bubble-chart *ngIf="getWidgetActiveChartType(item) == 'Bubble'" [config]="item" [data]="item.data"></bubble-chart>
+    <SCurve-chart [config]="item" [data]="item.data" *ngIf="getWidgetActiveChartType(item) == 'SCurve'"></SCurve-chart>
+    <clustered_column_chart [config]="item" [data]="item.data"
+      *ngIf="getWidgetActiveChartType(item) == 'Clustered_Column'"></clustered_column_chart>
+
+  </div>
+</section>

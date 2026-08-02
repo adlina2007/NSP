@@ -1,0 +1,18 @@
+::ng-deep {
+  .layout-container {
+    height: 100vh;
+  }
+
+  .sidebar {
+    transition: width 0.3s;
+  }
+
+  .sidebar.collapsed {
+    width: 80px;
+  }
+
+  .main-content {
+    background-color: #f8f9fa;
+  }
+
+}

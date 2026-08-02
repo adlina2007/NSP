@@ -1,0 +1,19 @@
+<section>
+    <section class="d-flex flex-wrap" *ngFor="let item of groupedFields; let i=index">
+        <hr class="w-100" *ngIf="i > 0">
+        <resource-filters class="w-100" [fields]="item.fields" [commandHandler]="commandHandler"
+            [parameters]="item.parameters || []" (expressionChanged)="expressionChanged($event, item)"></resource-filters>
+    </section>
+    <section class="w-100 d-flex justify-content-end align-items-center mt-2" *nzModalFooter>
+        <button nz-button nzType="link" type="button" (click)="close()"
+            class="no-shadow radius-100-px d-flex align-items-center m-2 btn-1">
+            <icon-set  iconKey="cancel"></icon-set>&nbsp;
+            <span class="  text-007B77"> {{g[_language.lang].cancellation}} </span>
+        </button>
+        <button nz-button nzType="primary" type="button" (click)="save()"
+            class="btn btn-1Main   btn-primary mx-2 radius-10-px color1">
+             <icon-set iconKey="SaveMain" iconClass="svg-custom2BTNMain"></icon-set>&nbsp;
+            {{g[_language.lang].save}}
+        </button>
+    </section>
+</section>

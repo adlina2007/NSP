@@ -1,0 +1,13 @@
+
+::ng-deep {
+    .chart-modal .ant-modal {
+        min-width: 80%;
+
+        .chart-header .fa-expand {
+            display: none;
+        }
+        .ant-card-bordered {
+            border: 0 !important;
+        }
+    }
+}

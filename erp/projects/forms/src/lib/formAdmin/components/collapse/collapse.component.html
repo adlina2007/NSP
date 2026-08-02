@@ -1,0 +1,545 @@
+<div class="col-12 d-flex  flex-wrap" [formGroup]="settingForm" *ngIf="showForm">
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span> {{g[_language.lang].displayPriority}} : </span>
+    <nz-input-group class="radius-12-px">
+      <input formControlName="priority"
+        class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+        type="number" nz-input placeholder="{{g[_language.lang].displayPriority}}" />
+    </nz-input-group>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span> css class : </span>
+    <!-- <nz-input-group [nzSuffix]="suffixTemplateFild" class="radius-12-px">
+      <input formControlName="cssClass"
+        class="w-100 direction-ltr custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+        type="text" nz-input placeholder="css class" (keypress)="omit_char($event)"
+        />
+    </nz-input-group> -->
+<input 
+  placeholder="css Class" 
+  nz-input 
+  formControlName="cssClass"
+  [style.direction]="item.cssClass.indexOf('ltr')>-1 ? 'ltr' : 'rtl'" 
+  [nzAutocomplete]="auto"
+  placeholder="{{ g[_language.lang].search}}" 
+  #autocompleteInput
+  class="w-100 direction-ltr custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder"
+  (keypress)="omit_char($event)"
+  (input)="onSearchChange(autocompleteInput.value)"
+/>
+<nz-autocomplete #auto>
+  <nz-auto-option 
+    *ngFor="let option of filteredOptions"
+    [nzValue]="option.value" 
+    [nzLabel]="option.label">
+    {{ option.label }}
+  </nz-auto-option>
+</nz-autocomplete>
+
+    <ng-template #suffixTemplateFild>
+      <span nz-tooltip nzTooltipOverlayClassName="numeric-input"
+        nzTooltipTitle="{{g[_language.lang].onlyEnglishCharacter}}"></span>
+    </ng-template>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span> {{g[_language.lang].segmentation}} : </span>
+    <nz-select nzShowSearch
+      class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+      nzPlaceHolder="{{g[_language.lang].Segmentation}}" formControlName="sectionId">
+      <nz-option [nzValue]="'null'" [nzLabel]="'---'">---</nz-option>
+      <nz-option *ngFor="let item of formSections" nzValue='{{item.id}}'
+        nzLabel='{{item.sectionName}} : ({{item.sectionPriority}})'></nz-option>
+    </nz-select>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span> {{g[_language.lang].dependentOn}} : </span>
+    <nz-select nzShowSearch (ngModelChange)="changeTable($event,true)"
+      class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+      nzPlaceHolder="{{g[_language.lang].dependentOn}}" formControlName="dependentTo">
+      <nz-option [nzValue]="'null'" [nzLabel]="'---'">---</nz-option>
+
+      <nz-option *ngFor="let item of FormMetadata" nzValue="{{item.entityName}}"
+        nzLabel="{{item.description}}"></nz-option>
+    </nz-select>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span> {{g[_language.lang].dependentOnfield}} : </span>
+    <nz-select
+      class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+      nzPlaceHolder="{{g[_language.lang].dependentOn}}" formControlName="dependentField">
+      <nz-option [nzValue]="'null'" [nzLabel]="'---'">---</nz-option>
+
+      <nz-option *ngFor="let item of dependent" [nzValue]="item.columnName"
+        [nzLabel]="item.description?item.description:item.columnName">{{item.description?item.description:item.columnName}}</nz-option>
+
+    </nz-select>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span> {{g[_language.lang].baseFormDisplayField}}: </span>
+    <nz-select
+      class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+      nzPlaceHolder="{{g[_language.lang].baseFormDisplayField}}" formControlName="dependentDisplay">
+      <nz-option [nzValue]="'null'" [nzLabel]="'---'">---</nz-option>
+
+      <nz-option *ngFor="let item of dependent" [nzValue]="item.columnName"
+        [nzLabel]="item.description?item.description:item.columnName">{{item.description?item.description:item.columnName}}</nz-option>
+
+    </nz-select>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span> {{g[_language.lang].baseFormListDisplayField}}: </span>
+    <nz-select
+      class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+      nzPlaceHolder="{{g[_language.lang].baseFormListDisplayField}}" formControlName="dependentList"
+      [nzMode]="'multiple'">
+      <nz-option [nzValue]="'null'" [nzLabel]="'---'">---</nz-option>
+
+      <nz-option *ngFor="let item of dependent" [nzValue]="item.columnName"
+        [nzLabel]="item.description?item.description:item.columnName">{{item.description?item.description:item.columnName}}</nz-option>
+
+    </nz-select>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span> {{g[_language.lang].displayFilter}} : </span>
+    <nz-input-group [nzSuffix]="suffixTemplateFild" class="radius-12-px">
+      <input formControlName="dependentFilter"
+        class="w-100 direction-ltr custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder   direction-ltr"
+        type="text" nz-input placeholder="{{g[_language.lang].displayFilter}}" />
+    </nz-input-group>
+
+    <ng-template #suffixTemplateFild>
+      <span nz-tooltip nzTooltipTitle="{{g[_language.lang].onlyEnglishCharacter}}"></span>
+    </ng-template>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span>{{g[_language.lang].parentField}} : </span>
+    <nz-select nzShowSearch
+      class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+      nzPlaceHolder="{{g[_language.lang].parentField}}" formControlName="dependentFormControl">
+      <nz-option [nzValue]="'null'" [nzLabel]="'---'">---</nz-option>
+      <nz-option *ngFor="let item of fields" nzValue='{{item.formControlName}}'
+        nzLabel='{{item.labelTitle}}'></nz-option>
+    </nz-select>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span>{{g[_language.lang].childField}}: </span>
+    <nz-select nzShowSearch
+      class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+      nzPlaceHolder="{{g[_language.lang].childField}}" formControlName="dependentDataField" [nzMode]="'multiple'">
+      <nz-option [nzValue]="'null'" [nzLabel]="'---'">---</nz-option>
+      <nz-option *ngFor="let item of fields" nzValue='{{item.formControlName}}'
+        nzLabel='{{item.labelTitle}}'></nz-option>
+    </nz-select>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span> {{g[_language.lang].childData}}: </span>
+    <nz-select
+      class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+      nzPlaceHolder="{{g[_language.lang].childData}}" formControlName="dependentDataList" [nzMode]="'multiple'">
+      <nz-option [nzValue]="'null'" [nzLabel]="'---'">---</nz-option>
+
+      <nz-option *ngFor="let item of dependent" [nzValue]="item.columnName"
+        [nzLabel]="item.description?item.description:item.columnName">{{item.description?item.description:item.columnName}}</nz-option>
+
+    </nz-select>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span> {{g[_language.lang].formula}} : </span>
+    <nz-input-group class="radius-12-px">
+      <input formControlName="formula"
+        class="w-100 direction-ltr custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+        type="text" nz-input placeholder="{{g[_language.lang].formula}}" />
+    </nz-input-group>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12 ">
+    <span> {{g[_language.lang].displayWithField}} : </span>
+    <nz-select nzShowSearch
+      class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+      nzPlaceHolder="{{g[_language.lang].displayWithField}}" formControlName="showByFormControl">
+      <nz-option [nzValue]="'null'" [nzLabel]="'---'">---</nz-option>
+      <nz-option *ngFor="let item of fields" nzValue='{{item.formControlName}}'
+        nzLabel='{{item.labelTitle}}'></nz-option>
+    </nz-select>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12 ">
+    <span> {{g[_language.lang].displayWithData}} : </span>
+    <div class="d-flex">
+      <!-- <div class="col-9"> -->
+        <nz-input-group class="radius-12-px">
+          <input formControlName="showByValue"
+            class="w-100  direction-ltr custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            type="text" nz-input placeholder="{{g[_language.lang].displayWithData}}" />
+        </nz-input-group>
+      <!-- </div> -->
+      <!-- <div class="col-3">
+        <nz-input-group class="radius-12-px">
+          <nz-select nzShowSearch
+            class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            nzPlaceHolder="{{g[_language.lang].oprator}}" formControlName="Oprator">
+            <nz-option [nzValue]="'null'" [nzLabel]="'---'">---</nz-option>
+            <nz-option nzValue='>' nzLabel='>'></nz-option>
+            <nz-option nzValue='>=' nzLabel='>='></nz-option>
+            <nz-option nzValue='<' nzLabel='<'></nz-option>
+            <nz-option nzValue='<=' nzLabel='<='></nz-option>
+            <nz-option nzValue='==' nzLabel='=='></nz-option>
+            <nz-option nzValue='===' nzLabel='==='></nz-option>
+            <nz-option nzValue='!=' nzLabel='!='></nz-option>
+            <nz-option nzValue='includes' nzLabel='includes'></nz-option>
+            <nz-option nzValue='startsWith' nzLabel='startsWith'></nz-option>
+            <nz-option nzValue='endsWith' nzLabel='endsWith'></nz-option>
+            <nz-option nzValue='exclude' nzLabel='exclude'></nz-option>
+
+          </nz-select>
+        </nz-input-group>
+      </div> -->
+    </div>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12 ">
+    <span> {{g[_language.lang].filedType}} </span>
+    <nz-select
+      class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+      nzPlaceHolder="{{g[_language.lang].filedType}}" formControlName="fieldType">
+      <nz-option [nzValue]="'null'" [nzLabel]="g[_language.lang].default">{{g[_language.lang].default}}</nz-option>
+      <nz-option [nzValue]="'radio'" [nzLabel]="g[_language.lang].radio">{{g[_language.lang].radio}}</nz-option>
+      <nz-option [nzValue]="'list'" [nzLabel]="g[_language.lang].list">{{g[_language.lang].list}}</nz-option>
+      <nz-option [nzValue]="'listMultiple'"
+        [nzLabel]="g[_language.lang].listMultiple">{{g[_language.lang].listMultiple}}</nz-option>
+      <nz-option [nzValue]="'multiselect'"
+        [nzLabel]="g[_language.lang].multiplex">{{g[_language.lang].multiplex}}</nz-option>
+      <nz-option [nzValue]="'gis'" [nzLabel]="g[_language.lang].map">{{g[_language.lang].map}}</nz-option>
+      <nz-option [nzValue]="'polygan'" [nzLabel]="g[_language.lang].range">{{g[_language.lang].range}}</nz-option>
+      <nz-option [nzValue]="'percent'" [nzLabel]="g[_language.lang].percent">{{g[_language.lang].percent}}</nz-option>
+      <nz-option [nzValue]="'editor'" [nzLabel]="g[_language.lang].editor">{{g[_language.lang].editor}}</nz-option>
+      <nz-option [nzValue]="'link'" [nzLabel]="g[_language.lang].FormLink">{{g[_language.lang].FormLink}}</nz-option>
+      <nz-option [nzValue]="'autocomplete'"
+        [nzLabel]="g[_language.lang].autocomplete">{{g[_language.lang].autocomplete}}</nz-option>
+      <nz-option [nzValue]="'json'" [nzLabel]="'json'">json</nz-option>
+      <nz-option [nzValue]="'mention'" [nzLabel]="'mention'">mention</nz-option>
+    </nz-select>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12 ">
+    <span> FromFlow</span>
+    <nz-select
+      class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+      nzPlaceHolder="FromFlow" formControlName="FromFlow">
+      <nz-option [nzValue]="'null'" [nzLabel]="g[_language.lang].default"></nz-option>
+      <nz-option [nzValue]="'referenceCode'" [nzLabel]="'referenceCode'"></nz-option>
+
+
+    </nz-select>
+
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12 ">
+    <span> {{g[_language.lang].fieldStatus}} ؟ </span>
+    <nz-radio-group formControlName="dataEntryHidden"
+      class="mt-2 w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+      <label nz-radio [nzValue]="false">{{g[_language.lang].active}}</label>
+      <label nz-radio [nzValue]="true">{{g[_language.lang].inActive}}</label>
+    </nz-radio-group>
+  </div>
+
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12 ">
+    <span> {{g[_language.lang].IsItDisplayedInTheTableOutput}} ؟ </span>
+    <nz-radio-group formControlName="atResultSet"
+      class="mt-2 w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+      <label nz-radio [nzValue]="true">{{g[_language.lang].yes}}</label>
+      <label nz-radio [nzValue]="false">{{g[_language.lang].no}}</label>
+    </nz-radio-group>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span>toggle</span>
+    <nz-input-group class="radius-12-px">
+      <input formControlName="toggle"
+        class="w-100 direction-ltr custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder   direction-ltr"
+        type="text" nz-input placeholder="toggle" />
+    </nz-input-group>
+  </div>
+
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span>{{g[_language.lang].defultValue}}</span>
+    <nz-input-group class="radius-12-px">
+      <input formControlName="defaultValue"
+        class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+        type="text" nz-input placeholder="{{g[_language.lang].defultValue}}" />
+    </nz-input-group>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12 ">
+    <span> {{g[_language.lang].readonly}} </span>
+    <nz-radio-group formControlName="isReadOnly"
+      class="mt-2 w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+      <label nz-radio [nzValue]="true">{{g[_language.lang].yes}}</label>
+      <label nz-radio [nzValue]="false">{{g[_language.lang].no}}</label>
+    </nz-radio-group>
+  </div>
+
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span> Base Link : </span>
+    <nz-select nzShowSearch
+      class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+      nzPlaceHolder="Base Link" formControlName="baseLink">
+      <nz-option [nzValue]="'null'" [nzLabel]="'---'">---</nz-option>
+
+      <nz-option *ngFor="let item of FormMetadata" nzValue="{{item.entityName}}"
+        nzLabel="{{item.description}}"></nz-option>
+    </nz-select>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12 ">
+    <span> Inherited</span>
+    <nz-radio-group formControlName="inherited"
+      class="mt-2 w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+      <label nz-radio [nzValue]="true">{{g[_language.lang].yes}}</label>
+      <label nz-radio [nzValue]="false">{{g[_language.lang].no}}</label>
+    </nz-radio-group>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span> Access By Task : </span>
+    <nz-input-group class="radius-12-px">
+      <input formControlName="accessByTask"
+        class="w-100 custom_input direction-ltr bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+        type="text" nz-input placeholder="AccessByTask"  />
+    </nz-input-group>
+  </div>
+   <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span> Access By Group : </span>
+    <nz-input-group class="radius-12-px">
+             <nz-select nzShowSearch
+            class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            placeholder="AccessByGroup" formControlName="accessByGroup">
+            <nz-option [nzValue]="'null'" [nzLabel]="'---'">---</nz-option>
+              <nz-option nzCustomContent [nzLabel]="item.name" nzValue="'{{item.id}}'" *ngFor="let item of allGroups"
+            class="direction-rtl text-start">
+            {{ item.name }}</nz-option>
+
+          </nz-select>
+    </nz-input-group>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span>Access By Role : </span>
+    <nz-input-group class="radius-12-px">
+      <input formControlName="accessByRole"
+        class="w-100 direction-ltr custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+        type="text" nz-input placeholder="AccessByRole"  />
+    </nz-input-group>
+  </div>
+
+
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span> DependentJsonTo : </span>
+    <nz-select nzShowSearch (ngModelChange)="changeTable($event,true,true)"
+      class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+      nzPlaceHolder="DependentJsonTo" formControlName="dependentJsonTo">
+      <nz-option [nzValue]="'null'" [nzLabel]="'---'">---</nz-option>
+
+      <nz-option *ngFor="let item of FormMetadata" nzValue="{{item.entityName}}"
+        nzLabel="{{item.description}}"></nz-option>
+    </nz-select>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span>DependentJsonField : </span>
+    <nz-select
+      class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+      nzPlaceHolder="DependentJsonField" formControlName="dependentJsonField">
+      <nz-option [nzValue]="'null'" [nzLabel]="'---'">---</nz-option>
+
+      <nz-option *ngFor="let item of dependentJson" [nzValue]="item.columnName"
+        [nzLabel]="item.description?item.description:item.columnName">{{item.description?item.description:item.columnName}}</nz-option>
+
+    </nz-select>
+  </div>
+
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span>{{g[_language.lang].description}} : </span>
+    <nz-input-group class="radius-12-px">
+      <input formControlName="fieldDescription"
+        class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+        type="text" nz-input placeholder="{{g[_language.lang].description}}"  />
+    </nz-input-group>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span>From base : </span>
+    <nz-input-group class="radius-12-px">
+      <input formControlName="fromBase"
+        class="w-100 direction-ltr custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+        type="text" nz-input placeholder="From base" />
+    </nz-input-group>
+  </div>
+
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span>Read Only Mod : </span>
+    <nz-select nzShowSearch
+      class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+      nzPlaceHolder="readOnlyMode" formControlName="readOnlyMode">
+      <nz-option [nzValue]="'null'" [nzLabel]="'---'">---</nz-option>
+
+      <nz-option nzValue="edit" nzLabel="{{g[_language.lang].edit}}"></nz-option>
+    </nz-select>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12">
+    <span>ReadOnlyCondition : </span>
+    <nz-input-group class="radius-12-px">
+      <input formControlName="readOnlyCondition"
+        class="w-100 direction-ltr custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+        type="text" nz-input placeholder="readOnlyCondition" />
+    </nz-input-group>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12 ">
+    <span> {{g[_language.lang].isWorkFlowVariable}} </span>
+    <nz-radio-group formControlName="isWorkFlowVariable"
+      class="mt-2 w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+      <label nz-radio [nzValue]="true">{{g[_language.lang].yes}}</label>
+      <label nz-radio [nzValue]="false">{{g[_language.lang].no}}</label>
+    </nz-radio-group>
+  </div>
+    <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12 ">
+    <span> {{g[_language.lang].isFinancialDocument}} </span>
+    <nz-radio-group formControlName="isFinancialDocument"
+      class="mt-2 w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+      <label nz-radio [nzValue]="true">{{g[_language.lang].yes}}</label>
+      <label nz-radio [nzValue]="false">{{g[_language.lang].no}}</label>
+    </nz-radio-group>
+  </div>
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12 " *ngIf="item.formControlType=='nvarchar'">
+    <span> {{g[_language.lang].isInboxTitle}} </span>
+    <nz-radio-group formControlName="isInboxTitle"
+      class="mt-2 w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+      <label nz-radio [nzValue]="true">{{g[_language.lang].yes}}</label>
+      <label nz-radio [nzValue]="false">{{g[_language.lang].no}}</label>
+    </nz-radio-group>
+  </div>
+   <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12 ">
+    <span> {{g[_language.lang].limitationWithGroup}} </span>
+    <nz-radio-group formControlName="groupAccess"
+      class="mt-2 w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+      <label nz-radio [nzValue]="true">{{g[_language.lang].yes}}</label>
+      <label nz-radio [nzValue]="false">{{g[_language.lang].no}}</label>
+    </nz-radio-group>
+  </div>
+  <div class="col-lg-4 col-md-6 px-2 col-sm-12 col-12 ">
+    <span> {{g[_language.lang].ifYouWantColorConfig}}</span>
+    <div class="d-flex">
+      <div class="col-8">
+        <nz-input-group class="radius-12-px">
+          <input formControlName="showByValue2"
+            class="w-100 direction-ltr custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            type="text" nz-input placeholder="{{g[_language.lang].displayWithData}}" />
+        </nz-input-group>
+      </div>
+      <div class="col-3">
+        <nz-input-group class="radius-12-px">
+          <nz-select nzShowSearch
+            class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            nzPlaceHolder="{{g[_language.lang].oprator}}" formControlName="Oprator2">
+            <nz-option [nzValue]="'null'" [nzLabel]="'---'">---</nz-option>
+            <nz-option nzValue='>' nzLabel='>'></nz-option>
+            <nz-option nzValue='>=' nzLabel='>='></nz-option>
+            <nz-option nzValue='<' nzLabel='<'></nz-option>
+            <nz-option nzValue='<=' nzLabel='<='></nz-option>
+            <nz-option nzValue='==' nzLabel='=='></nz-option>
+            <nz-option nzValue='===' nzLabel='==='></nz-option>
+            <nz-option nzValue='!=' nzLabel='!='></nz-option>
+            <nz-option nzValue='includes' nzLabel='includes'></nz-option>
+            <nz-option nzValue='startsWith' nzLabel='startsWith'></nz-option>
+            <nz-option nzValue='endsWith' nzLabel='endsWith'></nz-option>
+          </nz-select>
+        </nz-input-group>
+      </div>
+      <div class="col-1 d-flex">
+        <!-- //color picker -->
+        <input type="color" formControlName="colorConfig" />
+      </div>
+    </div>
+
+  </div>
+  <!-----Icon-->
+  <div class="col-lg-2 col-md-3 px-2 col-sm-12 col-12 ">
+    <span>{{g[_language.lang].displayIcon}}</span>
+    <nz-input-group class="radius-12-px">
+      <input formControlName="icon"
+        class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+        type="text" nz-input placeholder="{{g[_language.lang].displayIcon}}" />
+    </nz-input-group>
+    <label for="icon">{{g[_language.lang].icon}}</label>
+
+    <nz-select formControlName="icon" nzShowSearch nzAllowClear nzPlaceHolder="{{ g[_language.lang].icon }}"
+      class="w-100">
+      <nz-option nzCustomContent [nzLabel]="item" [nzValue]="item" *ngFor="let item of icon">
+        <icon-set [iconKey]="item" iconClass="SelectIcon" iconClassStroke="svg-custom2" iconAlt="item" width="20px"
+          height="20px"></icon-set>
+        {{ item }}
+      </nz-option>
+    </nz-select>
+  </div>
+ 
+  <!-----Icon-->
+  <div class=" col-sm-12 col-12 align-items-end justify-content-center d-flex mt-3">
+    <button nzType="primary" *ngIf="item.formControlType=='grid'"
+      class="btn-1 color1 bg-color6 border-0 btn btn-success rounded-4  "
+      (click)="linkClicked(item)">{{g[_language.lang].subform}}</button>
+    <button class="btn btn-1Main   btn-primary mx-2 radius-10-px color1" nzType="primary" (click)="save()">
+       <icon-set iconKey="SaveMain" iconClass="svg-custom2BTNMain"></icon-set>&nbsp;
+      {{g[_language.lang].save}}
+    </button>
+  </div>
+    <div class="col-12">
+    <hr />
+    <h5 class="text-start color4">{{g[_language.lang].formInformation}}</h5>
+  </div>
+  <div class="col-12 d-flex justify-content-start flex-wrap" >
+<div class="col-lg-3 col-md-3 px-2 col-sm-12 col-12">
+    <span>{{g[_language.lang].fieldType}}</span>
+    <nz-input-group class="radius-12-px">
+      <input value="{{item.dbType?item.dbType:item.formControlType}}"
+        class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+        type="text" nz-input placeholder="{{g[_language.lang].fieldType}}" readonly disabled="true" />
+    </nz-input-group>
+  </div>
+    <div class="col-lg-3 col-md-3 px-2 col-sm-12 col-12">
+    <span>{{g[_language.lang].fieldNameInTheTable}}</span>
+    <nz-input-group class="radius-12-px">
+      <input value="{{item.formControlName?item.formControlName:''}}"
+        class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+        type="text" nz-input placeholder="{{g[_language.lang].fieldNameInTheTable}}" readonly disabled="true" />
+    </nz-input-group>
+  </div>
+    </div>
+  <div class="col-12" *ngIf="item.formControlType!='grid'">
+    <hr />
+    <h5 class="text-start color4">{{g[_language.lang].formation}}</h5>
+  </div>
+  <div class="col-12 d-flex justify-content-start flex-wrap" [formGroup]="formationForm"
+    *ngIf="item.formControlType!='grid'">
+    <div class="col-md-3 px-2 col-sm-12 col-12 ">
+      <span> {{g[_language.lang].fieldFormatType}} ؟ </span>
+      <nz-select
+        class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+        nzPlaceHolder="{{g[_language.lang].fieldFormatType}}" formControlName="formatType">
+        <nz-option [nzValue]="'null'" [nzLabel]="g[_language.lang].default"></nz-option>
+        <nz-option [nzValue]="'Number'" [nzLabel]="g[_language.lang].numeric"></nz-option>
+        <nz-option [nzValue]="'Gregorian'" [nzLabel]="g[_language.lang].gregorian"></nz-option>
+        <nz-option [nzValue]="'Jalali'" [nzLabel]="g[_language.lang].shamsi"></nz-option>
+        <nz-option [nzValue]="'Money'" [nzLabel]="g[_language.lang].money"></nz-option>
+        <nz-option [nzValue]="'Signecher'" [nzLabel]="g[_language.lang].signecher"></nz-option>
+
+      </nz-select>
+    </div>
+
+
+    <div class="col-md-3 px-2 col-sm-12 col-12 ">
+      <span> {{g[_language.lang].pattern}} : </span>
+      <nz-input-group class="radius-12-px">
+        <input formControlName="pattern"
+          class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+          type="text" nz-input placeholder="{{g[_language.lang].pattern}}" />
+      </nz-input-group>
+    </div>
+    <div class="col-md-2 px-2 col-sm-12 col-12 align-items-end justify-content-start d-flex mt-3">
+      <button class="btn btn-1Main   btn-primary mx-2 radius-10-px color1" nzType="primary" (click)="saveFormation()">
+         <icon-set iconKey="SaveMain" iconClass="svg-custom2BTNMain"></icon-set>&nbsp;
+        {{g[_language.lang].save}}
+      </button>
+    </div>
+  </div>
+  <hr class="w-100" />
+  <h5 class="text-start color4">{{g[_language.lang].validation}}</h5>
+  <FieldValidators class="w-100" [fields]="fields" [item]="item"></FieldValidators>
+</div>

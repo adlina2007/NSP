@@ -1,0 +1,56 @@
+::ng-deep {
+    // .data-entry-modal .ant-modal {
+    //     width: auto !important;
+    // }
+
+    // .PopconfirmOverlay {
+    //     color: #a0a0a0;
+    //     background-color: #000;
+    // }
+
+    // .seen-class {
+    //     font-weight: 85;
+    //     background-color: #c0daff;
+    //      font-size: 0.8rem;
+    // }
+    //**********************
+    .empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 56px;
+  color: #d9d9d9;
+  margin-bottom: 16px;
+}
+
+.empty-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: #595959;
+  margin: 0 0 4px 0;
+}
+
+.empty-hint {
+  font-size: 13px;
+  color: #8c8c8c;
+}
+    th.resizable {
+        position: relative;
+    }
+
+    th.resizable .resizer {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 6px;
+        height: 100%;
+        cursor: col-resize;
+        user-select: none;
+    }
+}

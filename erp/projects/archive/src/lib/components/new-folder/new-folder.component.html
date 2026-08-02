@@ -1,0 +1,24 @@
+<section>
+    <form nz-form [formGroup]="myForm">
+        <nz-form-item class="m-0">
+            <nz-form-label>
+                {{g[_language.lang].title}}  {{g[_language.lang].folder}}
+            </nz-form-label>
+            <nz-form-control>
+                <input class="ant-input" nz-input formControlName="folderName" type="text" id="folderName" placeholder="{{g[_language.lang].title}}  {{g[_language.lang].folder}}......">
+            </nz-form-control>
+        </nz-form-item>
+    </form>
+    <div class="w-100 d-flex align-items-center justify-content-end" *nzModalFooter>
+        <button nz-button nzType="link" type="button" (click)="destroyModal()"
+            class="btn btn-1   btn-primary mx-2 radius-10-px color1">
+            <icon-set  iconKey="cancel"></icon-set>&nbsp;
+            <span >{{g[_language.lang].cancellation}} </span>
+        </button>
+        <button nz-button nzType="primary" type="submit" (click)="approve()"
+            class="btn btn-1Main   btn-primary mx-2 radius-10-px color1">
+             <icon-set iconKey="SaveMain" iconClass="svg-custom2BTNMain"></icon-set>&nbsp;
+            <span >{{g[_language.lang].confirmation}} </span>
+        </button>
+    </div>
+</section>

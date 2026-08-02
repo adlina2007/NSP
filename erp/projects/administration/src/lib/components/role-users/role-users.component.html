@@ -1,0 +1,21 @@
+<div class="w-100">
+    <h4 class="text-start mt-2 direction-rtl">{{g[_language.lang].roleMembers}}
+        {{nzModalData.role.localizedName}}</h4>
+    <form class="d-flex flex-wrap direction" >
+        <button *ngFor="let item of dataSource" nz-button nzType="link" type="button" 
+            class="role-user radius-100-px d-flex align-items-center m-2" 
+            nz-popconfirm nzPopconfirmTitle="{{g[_language.lang].sureDeleteRole}} {{nzModalData.role.roleName}} {{g[_language.lang].forThisUser}}" (nzOnConfirm)="deleteRole(item)">
+            <icon-set iconKey="delete" iconClass="svg-customFillRed" [width]="'20px'" [height]="'20px'"></icon-set>&nbsp;  
+            <span class="  text-007B77">{{item.userFullname}}</span>
+            <!-- <i class="fa-delete-left fa-solid font-20 mr-3 rotate-180 text-danger"></i> -->
+        </button>
+
+    </form>
+    <div class="w-100 d-flex align-items-center mt-5" *nzModalFooter>
+        <button nz-button nzType="link" type="button" (click)="destroyModal(true)"
+            class="no-shadow radius-100-px d-flex align-items-center m-2 btn-1">
+            <icon-set iconKey="close"></icon-set>&nbsp;   
+            <span class="  text-007B77"> {{g[_language.lang].close}} </span>
+        </button>
+    </div>
+</div>

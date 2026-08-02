@@ -1,0 +1,150 @@
+<div class="col-12 d-flex justify-content-around w-100" [formGroup]="uploderImport">
+  <hr />
+  <div class="col-12 d-flex justify-content-around mt-3 row w-100">
+    <div class="col-12 div-header p-2" >
+      <span class="font-20">{{g[_language.lang].uploaderInformation}}</span>
+    </div>
+    <form class="d-flex flex-wrap div-body w-100 direction" [formGroup]="form" >
+      <div
+        formArrayName="credentials"
+        class="d-flex justify-content-start align-items-end row w-100"
+        *ngFor="let creds of credentials.controls; let i = index"
+      >
+        <ng-container [formGroupName]="i">
+          <div class="col-md-3 col-sm-3 col-3 color4">
+            <span>{{g[_language.lang].uploaderName}} : </span>
+            <nz-input-group [nzSuffix]="suffixTemplateFild" class="radius-12-px">
+              <input
+                formControlName="uploaderName"
+                class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder"
+                type="text"
+                nz-input
+                placeholder="{{g[_language.lang].fieldName}}"
+                (keypress)="omit_char($event)"
+                [ngClass]="{'invalid-control': creds.get('uploaderName').invalid }"
+                [disabled]="creds.get('uploaderName').disabled"
+              />
+            </nz-input-group>  
+            <ng-template #suffixTemplateFild>
+              <span                
+                nz-tooltip nzTooltipOverlayClassName="numeric-input"
+                nzTooltipTitle="{{g[_language.lang].onlyEnglishCharacter}}"                
+              ></span>
+            </ng-template>
+          </div>
+          <div class="col-md-3 col-sm-3 col-3 color4">
+            <span>{{g[_language.lang].uploaderDescription}} : </span>
+            <nz-input-group>
+              <input
+                [ngClass]="{'invalid-control': creds.get('uploaderLabel').invalid }"
+                formControlName="uploaderLabel"
+                class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder"
+                type="text"
+                nz-input
+                placeholder="{{g[_language.lang].uploaderDescription}}"
+              />
+            </nz-input-group>
+          </div>
+          <div class="col-md-2 col-sm-3 col-3 color4">
+            <span>{{g[_language.lang].maximumUploadCapacity}} : </span>
+            <nz-select
+              formControlName="sizeLimit"
+              nzPlaceHolder="{{g[_language.lang].maximumUploadCapacity}} ({{g[_language.lang].inMB}}) "
+              [nzSize]="'default'"
+              [ngClass]="{'invalid-control': creds.get('sizeLimit').invalid }"
+              class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder"
+            >
+              <nz-option [nzLabel]="'1'" [nzValue]="1024*1024"></nz-option>
+              <nz-option [nzLabel]="'2'" [nzValue]="1024*1024*2"></nz-option>
+              <nz-option [nzLabel]="'5'" [nzValue]="1024*1024*5"></nz-option>
+              <nz-option [nzLabel]="'10'" [nzValue]="1024*1024*10"></nz-option>
+              <nz-option [nzLabel]="'15'" [nzValue]="1024*1024*15"></nz-option>
+              <nz-option [nzLabel]="'20'" [nzValue]="1024*1024*20"></nz-option>
+              <nz-option [nzLabel]="'30'" [nzValue]="1024*1024*30"></nz-option>
+              <nz-option [nzLabel]="'50'" [nzValue]="1024*1024*50"></nz-option>
+              <nz-option [nzLabel]="'100'" [nzValue]="1024*1024*100"></nz-option>
+            </nz-select>
+          </div>
+          <div class="col-md-2 col-sm-3 col-3 color4">
+            <span>{{g[_language.lang].allowedType}} : </span>
+            <nz-select
+              formControlName="allowedTypes"
+              nzPlaceHolder="{{g[_language.lang].allowedType}} "
+              [nzSize]="'default'"
+              nzMode="tags"
+              [nzTokenSeparators]="[';']"
+              [ngClass]="{'invalid-control': creds.get('allowedTypes').invalid }"
+              class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder"
+            >
+              <nz-option-group nzLabel="{{g[_language.lang].images}}">
+                <nz-option [nzLabel]="'jpg'" [nzValue]="'jpg'"></nz-option>
+                <nz-option [nzLabel]="'jpeg'" [nzValue]="'jpeg'"></nz-option>
+                <nz-option [nzLabel]="'png'" [nzValue]="'png'"></nz-option>
+                <nz-option [nzLabel]="'giff'" [nzValue]="'giff'"></nz-option>
+                <nz-option [nzLabel]="'tiff'" [nzValue]="'tiff'"></nz-option>
+                <nz-option [nzLabel]="'bmp'" [nzValue]="'bmp'"></nz-option>
+                <nz-option [nzLabel]="'ico'" [nzValue]="'ico'"></nz-option>
+              </nz-option-group>
+              <nz-option-group nzLabel="{{g[_language.lang].media}}">
+                <nz-option [nzLabel]="'mp3'" [nzValue]="'mp3'"></nz-option>
+                <nz-option [nzLabel]="'mp4'" [nzValue]="'mp4'"></nz-option>
+                <nz-option [nzLabel]="'3gp'" [nzValue]="'3gp'"></nz-option>
+                <nz-option [nzLabel]="'webmp'" [nzValue]="'webmp'"></nz-option>
+                <nz-option [nzLabel]="'ogg'" [nzValue]="'ogg'"></nz-option>
+                <nz-option [nzLabel]="'mkv'" [nzValue]="'mkv'"></nz-option>
+              </nz-option-group>
+              <nz-option-group nzLabel="{{g[_language.lang].documents}}">
+                <nz-option [nzLabel]="'pdf'" [nzValue]="'pdf'"></nz-option>
+                <nz-option [nzLabel]="'doc'" [nzValue]="'doc'"></nz-option>
+                <nz-option [nzLabel]="'docx'" [nzValue]="'docx'"></nz-option>
+                <nz-option [nzLabel]="'xlsx'" [nzValue]="'xlsx'"></nz-option>
+                <nz-option [nzLabel]="'xls'" [nzValue]="'xls'"></nz-option>
+                <nz-option [nzLabel]="'ppt'" [nzValue]="'ppt'"></nz-option>
+                <nz-option [nzLabel]="'pptx'" [nzValue]="'pptx'"></nz-option>
+                <nz-option [nzLabel]="'txt'" [nzValue]="'txt'"></nz-option>
+              </nz-option-group>
+              <nz-option-group nzLabel="{{g[_language.lang].archive}}">
+                <nz-option [nzLabel]="'rar'" [nzValue]="'rar'"></nz-option>
+                <nz-option [nzLabel]="'zip'" [nzValue]="'zip'"></nz-option>
+                <nz-option [nzLabel]="'7z'" [nzValue]="'7z'"></nz-option>
+              </nz-option-group>
+            </nz-select>
+          </div>
+          <div class="col-2 justify-content-end d-flex ms-auto my-2">
+              <button
+            class="btn btn-1 btn-primary mx-2 radius-10-px"
+              *ngIf="creds.get('isFromDb')?.value"
+            nz-popconfirm
+            nzPopconfirmTitle="{{ g[_language.lang].msg58 }}"
+            nzPopconfirmPlacement="top"
+            (nzOnConfirm)="updateForm(i)"
+          >
+            <icon-set iconKey="edit" iconClass="svg-custom2"></icon-set>&nbsp;
+            {{ g[_language.lang].edit }}
+          </button>
+          <button
+            class="btn btn-outline-danger font-12 mx-2 radius-10-px"
+            nz-popconfirm
+            nzPopconfirmTitle="{{ g[_language.lang].msg57 }}"
+            nzPopconfirmPlacement="top"
+            (nzOnConfirm)="deleteForm(i)"
+          >
+            <icon-set iconKey="delete" iconClass="svg-customFillRed"></icon-set>
+            {{ g[_language.lang].delete }}
+          </button>
+          </div>
+          <hr />
+        </ng-container>
+      </div>
+    </form>
+    <div class="w-100 d-flex align-items-center justify-content-center div-footer">
+      <button nz-button [nzSize]="'default'" nzType="primary" (click)="addForm(false)" class="btn btn-1 btn-primary mx-2 radius-10-px">
+        <icon-set iconKey="add" iconClass="svg-custom2"></icon-set>&nbsp;
+        {{g[_language.lang].add}}
+      </button>
+      <button nz-button [nzSize]="'default'" nzType="primary" (click)="importUploder()" class="btn btn-1 btn-primary mx-2 radius-10-px">
+        <icon-set iconKey="registerForm" iconClass="svg-custom2"></icon-set>&nbsp;
+        {{g[_language.lang].registerForm}}
+      </button>
+    </div>
+  </div>

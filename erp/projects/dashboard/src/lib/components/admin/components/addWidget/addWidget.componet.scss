@@ -1,0 +1,14 @@
+/* Ensures the image takes up the full width of its container */  
+.responsive-image {  
+    width: 50%;        /* Set width to 100% of the containing element */  
+    height: auto;      /* Maintains the aspect ratio */ 
+    min-width: 3.5rem; 
+}  
+
+
+/* Optional: Adds some padding for mobile devices */  
+@media (max-width: 5rem) {  
+    .responsive-image {  
+        padding: 10px; /* Adjust padding as needed */  
+    }  
+}

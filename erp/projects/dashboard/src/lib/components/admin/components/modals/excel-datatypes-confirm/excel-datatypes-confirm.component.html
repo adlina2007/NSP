@@ -1,0 +1,56 @@
+<div class="modal-content">
+  <div class="modal-body">
+    <div class="warning">
+      <p class="warning-text">1- {{g[_language.lang].columnNameCanNotDuplicat}}</p>
+      <p class="warning-text">2- {{g[_language.lang].cannotStartWithNumber}}</p>
+      <p class="warning-text">3- {{g[_language.lang].colNameValueOnlyContainUpperLowercase}}</p>
+      <p class="warning-text">4- {{g[_language.lang].carefulSelectedDataType}}</p>
+    </div>
+    <form class="d-flex flex-wrap direction" [formGroup]="myForm">
+      <div *ngFor="let item of data.excelInfoes; let i = index"
+        class="border border-2 form-group d-flex align-items-center w-100 mb-3">
+        <div class="col-md-4 col-12 px-2 partition">
+          <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+            <span>{{g[_language.lang].currentColumnName}}</span>
+          </nz-form-label>
+          <nz-form-control [nzSpan]="24" class="text-center">
+            <input nz-input type="text" [value]="item.key"
+              class="w-100 custom_input placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+              disabled />
+          </nz-form-control>
+        </div>
+        <div class="col-md-4 col-12 px-2 partition">
+          <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+            <span>{{g[_language.lang].NewColumnName}}</span>
+          </nz-form-label>
+          <nz-form-control [nzSpan]="24" class="text-center">
+            <input nz-input formControlName="newName_{{i}}"
+              class="w-100 custom_input placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+              [ngClass]="{
+                     'bg-warning': isModifiedText(i) && !isValid(i) && !isInvalid(i) && !isDuplicate(i),
+                     'bg-success': isValid(i) && !isDuplicate(i),
+                     'bg-danger': isInvalid(i) || isDuplicate(i)
+                   }" (ngModelChange)="markTextAsModified(i)" (focusout)="validateField(i)" />
+          </nz-form-control>
+        </div>
+        <div class="col-md-4 col-12 px-2 partition">
+          <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+            <span>{{g[_language.lang].dataType}} </span>
+          </nz-form-label>
+          <nz-form-control [nzSpan]="24" class="text-center">
+            <nz-select formControlName="newValue_{{i}}"
+              class="w-100 custom_input placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+              <nz-option *ngFor="let dataType of dataTypes" [nzLabel]="dataType" [nzValue]="dataType"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </div>
+        <div class="col-md-4 col-12 d-flex justify-content-end align-items-center">
+          <button nz-button nzType="default" nzSize="small" class="rounded-button"
+            *ngIf="isModifiedText(i) || isModifiedDropdown(i)" (click)="resetField(i)">
+            <icon-set [iconKey]="'undo'"></icon-set>
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

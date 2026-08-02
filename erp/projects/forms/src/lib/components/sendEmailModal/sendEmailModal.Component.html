@@ -1,0 +1,51 @@
+<div class="w-100">
+  <form class="d-flex flex-wrap  direction" [formGroup]="myForm">
+    <!-- 
+    body: this.body,
+    recipients: this.recipients,
+    subject: this.subject 
+    -->
+
+    <nz-form-item class="mb-0  col-12 px-2">
+      <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+        <span> {{g[_language.lang].recipients}} </span>
+      </nz-form-label>
+      <nz-form-control [nzSpan]="24" class="text-center">
+        <input nz-input placeholder="{{g[_language.lang].recipients}}" #recipients formControlName="recipients"
+          class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  " />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item class="mb-0  col-12 px-2">
+      <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+        <span> {{g[_language.lang].subject}} </span>
+      </nz-form-label>
+      <nz-form-control [nzSpan]="24" class="text-center">
+        <input nz-input placeholder="{{g[_language.lang].subject}}" #subject formControlName="subject"
+          class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+          [ngClass]="{'invalid-control': myForm.controls['subject'].invalid}" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item class="mb-0  col-12 px-2">
+      <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+        <span> {{g[_language.lang].body}} </span>
+      </nz-form-label>
+      <nz-form-control [nzSpan]="24" class="text-center">
+
+        <ck-editor #body formControlName="body"
+          [ngClass]="{'invalid-control': myForm.controls['body'].invalid}"></ck-editor>
+
+      </nz-form-control>
+    </nz-form-item>
+
+  </form>
+
+  <div class="w-100 d-flex align-items-center justify-content-start" *nzModalFooter>
+    <button nz-button nzType="primary" type="submit" (click)="onSubmit()"
+      class="btn btn-1Main   btn-primary mx-2 radius-10-px color1 ">
+      <icon-set iconKey="email" class="svg-custom2BTNMain"></icon-set>&nbsp;
+      <span>{{g[_language.lang].confirmation}} </span>
+    </button>
+  </div>
+</div>

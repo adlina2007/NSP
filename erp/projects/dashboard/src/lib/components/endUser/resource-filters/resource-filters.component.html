@@ -1,0 +1,57 @@
+<section class="w-100">
+    <section class="d-flex flex-wrap" *ngFor="let param of parameters">
+        <div class="px-2 flex-grow-1">
+            <label class="col-12 text-start">{{g[_language.lang].parentheses}}</label>
+            <nz-select nzShowSearch [(ngModel)]="param.parenthesis" class="w-100 fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px 
+                        text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+                <nz-option nzValue="None" nzLabel="-"></nz-option>
+                <nz-option nzValue="Open" nzLabel="("></nz-option>
+                <nz-option nzValue="Close" nzLabel=")"></nz-option>
+            </nz-select>
+        </div>
+        <div class="px-2 flex-grow-1">
+            <label class="col-12 text-start">{{g[_language.lang].parameter}}</label>
+            <nz-select nzShowSearch [(ngModel)]="param.name"
+                class="w-100 fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+                <nz-option *ngFor="let x of fields" nzValue="@{{x.fieldName}}"
+                    nzLabel="{{x.fieldDisplayName}}"></nz-option>
+            </nz-select>
+        </div>
+        <div class="px-2 flex-grow-1">
+            <label class="col-12 text-start">{{g[_language.lang].conditionalOperator}}</label>
+            <nz-select nzShowSearch [(ngModel)]="param.operator" dir="ltr" class="w-100 fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px 
+                        text-start IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+                <nz-option nzValue="=" nzLabel="== ({{g[_language.lang].equalTo}})"></nz-option>
+                <nz-option nzValue="<>" nzLabel="!= ({{g[_language.lang].inequalityWith}})"></nz-option>
+                <nz-option nzValue=">" nzLabel="&gt; ({{g[_language.lang].biggerThan}})"></nz-option>
+                <nz-option nzValue="<" nzLabel="&lt; ({{g[_language.lang].smallerThan}})"> </nz-option>
+                <nz-option nzValue=">=" nzLabel="&geq; ({{g[_language.lang].greaterThanOrEqualTo}})"></nz-option>
+                <nz-option nzValue="<=" nzLabel="&leq; ({{g[_language.lang].lessThanOrEqualTo}})"> </nz-option>
+                <nz-option nzValue="contains" nzLabel="{{g[_language.lang].including}}"></nz-option>
+            </nz-select>
+        </div>
+        <div class="px-2 flex-grow-1">
+            <label class="col-12 text-start">{{g[_language.lang].value}}</label>
+            <input nz-input type="text" [(ngModel)]="param.value" class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center 
+                        IRANSansWebFaNumBold IRANSansFaNum-placeholder  " />
+        </div>
+        <div class="px-2 flex-grow-1">
+            <label class="col-12 text-start">{{g[_language.lang].logicalOperator}}</label>
+            <nz-select nzShowSearch [(ngModel)]="param.logicalOperator" class="w-100 fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px 
+                        text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+                <nz-option nzValue="AND" nzLabel="AND"></nz-option>
+                <nz-option nzValue="OR" nzLabel="OR"></nz-option>
+            </nz-select>
+        </div>
+    </section>
+    <section class="w-100 d-flex justify-content-end align-items-center mt-2">
+        <button nz-button [nzType]="'primary'" nzDanger type="button" (click)="popParameter()"
+            class="no-shadow radius-100-px d-flex align-items-center m-2 btn-1">
+            <span class="  text-007B77">{{g[_language.lang].removeTheFilter}}  - </span>
+        </button>
+        <button nz-button type="button" (click)="addParameter()"
+            class="btn btn-1Main   btn-primary mx-2 radius-10-px color1">
+            <span class="  text-007B77">{{g[_language.lang].addFilter}}  + </span>
+        </button>        
+    </section>
+</section>

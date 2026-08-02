@@ -1,0 +1,46 @@
+<div class="example justify-content-center align-items-center d-flex" *ngIf="showSpinner">
+  <nz-spin nzSimple [nzSize]="'large'"></nz-spin>
+</div>
+<div class="col-md-4 col-6">
+  <input nz-input type="text" placeholder="Search" (input)="search($event)" *ngIf="!showSpinner">
+</div>
+<nz-collapse class="rounded-2" *ngIf="!showSpinner">
+  <nz-collapse-panel *ngFor="let items of fields;let i=index" [nzHeader]="items.labelTitle" [nzActive]="i==0"
+    [nzDisabled]="false" (nzActiveChange)="onPanelChange($event, i)">
+    <Collapse (TableName)="onTableNameChange($event)" [item]="items" i="{{i}}" [formSections]="formSections" [allGroups]="allGroups"
+      [FormMetadata]="FormMetadata" [fields]="fields" [activePanelIndex]="activePanelIndex"
+      [inactivePanelIndex]="inactivePanelIndex"></Collapse>
+  </nz-collapse-panel>
+</nz-collapse>
+<!-- <div class="accordion rounded-2" *ngIf="!showSpinner" id="formFieldsAccordion">
+  <div class="accordion-item" *ngFor="let items of fields; let i = index">
+    <h2 class="accordion-header" [id]="'heading' + i">
+      <button 
+        class="accordion-button" 
+        [class.collapsed]="i !== 0" 
+        type="button" 
+        data-bs-toggle="collapse" 
+        [attr.data-bs-target]="'#collapse' + i" 
+        [attr.aria-expanded]="i === 0 ? 'true' : 'false'" 
+        [attr.aria-controls]="'collapse' + i">
+        {{items.labelTitle}}
+      </button>
+    </h2>
+    <div 
+      [id]="'collapse' + i" 
+      class="accordion-collapse collapse" 
+      [class.show]="i === 0"
+      [attr.aria-labelledby]="'heading' + i" 
+      data-bs-parent="#formFieldsAccordion">
+      <div class="accordion-body">
+        <Collapse 
+          [item]="items" 
+          i="{{i}}" 
+          [formSections]="formSections" 
+          [FormMetadata]="FormMetadata" 
+          [fields]="fields">
+        </Collapse>
+      </div>
+    </div>
+  </div>
+</div>  -->

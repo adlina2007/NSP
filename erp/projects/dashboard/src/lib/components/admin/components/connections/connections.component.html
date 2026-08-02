@@ -1,0 +1,47 @@
+<section>
+    <h3>connections</h3>
+    <hr *ngIf="!nzModalData">
+    <div class="d-flex flex-wrap text-center" *ngIf="!nzModalData">
+        <figure class="connection-type-fig mt-4 mx-4 ng-star-inserted p-2 pointer rounded-2"
+            [ngClass]="{'selected-connection': selectedConnectionType?.key==item.key}"
+            *ngFor="let item of connectionTypes" (click)="connectionTypeClick(item)">
+            <icon-set [width]="'64px'" [height]="'64px'" [iconKey]="item.icon" [iconAlt]="item.title" [iconClass]="'connection-type-img'"></icon-set>
+            <figcaption class="font-20 font-bold mt-2">{{item.title}}</figcaption>
+        </figure>
+    </div>
+    <div *ngIf="selectedConnectionType?.key == 'sql'">
+        <hr>
+        <div class="d-flex align-items-center col-xl-4 col-md-6 col-12">
+            <button [nzLoading]="loading" nz-button nzType="primary" type="button"
+                class="bg-base-btn submit_btn border-0 no-shadow radius-100-px m-2 pl-5 pr-5 btn-1"
+                (click)="newSqlConnection()">
+                <span class="me-1">connection {{g[_language.lang].new}}</span>
+                <icon-set iconKey="add"></icon-set>
+            </button>
+            <nz-input-group [nzSuffix]="searchIcon">
+                <input type="text" nz-input class="custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center 
+                    IRANSansWebFaNumBold IRANSansFaNum-placeholder pe-5" [(ngModel)]="searchPhrase"
+                    (ngModelChange)="searchSqlConnection()">
+            </nz-input-group>
+            <ng-template #searchIcon>
+                <icon-set iconKey="search" iconClass="svg-custom2h"></icon-set>
+            </ng-template>
+            <!-- <div class="align-items-center d-flex position-relative search-input border-color4">
+                
+            </div> -->
+        </div>
+        <div class="d-flex flex-wrap mt-3">
+            <figure *ngFor="let item of sqlConnections" (click)="sqlConnectionClick(item)"
+                class="align-items-center connection-fig d-flex flex-column mx-2 p-2 pointer rounded-2 position-relative">
+                <icon-set [iconKey]="item.connected?'plugConnected':'plugDisconnected'"
+                    [iconClass]="item.connected?'position-absolute top-0 connectio-status':'rotate-90 position-absolute top-0 connectio-status'"></icon-set>
+                <icon-set [iconKey]="'sqlServer'" [iconAlt]="item.name"></icon-set>
+                <figcaption class="font-bold mt-1">{{item.name}}</figcaption>
+            </figure>
+        </div>
+    </div>
+    <div *ngIf="selectedConnectionType?.key == 'api'">
+        <hr>
+        <p>api connections......</p>
+    </div>
+</section>

@@ -1,0 +1,351 @@
+<div class="fullscreen-spinner" *ngIf="showSpinner">
+  <div class="spinner-content">
+    <nz-spin nzSimple [nzSize]="'large'"></nz-spin>
+  </div>
+</div>
+<div class="col-12 d-flex flex-wrap" [formGroup]="tableImport">
+  <div class="col-md-5 col-sm-12 col-12">
+    <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+      <span>{{ g[_language.lang].formName }} : </span>
+    </nz-form-label>
+    <nz-input-group [nzSuffix]="suffixTemplateInfo" [nzPrefix]="prefixTemplateUser"
+      class="radius-12-px nzFormInputCreateTable">
+      <input
+        class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder"
+        type="text" nz-input placeholder="{{ g[_language.lang].formNameInTable }}" (keypress)="omit_char($event)"
+        formControlName="entityName" [ngClass]="{
+          'invalid-control': tableImport.controls['entityName'].invalid,
+        }" />
+    </nz-input-group>
+    <ng-template #prefixTemplateUser>
+      <icon-set [iconKey]="'table'"></icon-set>
+    </ng-template>
+    <ng-template #suffixTemplateInfo>
+      <span nz-tooltip nzTooltipOverlayClassName="numeric-input"
+        nzTooltipTitle="{{ g[_language.lang].onlyEnglishCharacter }}"></span>
+    </ng-template>
+  </div>
+  <div class="col-md-5 col-sm-12 col-12 px-2">
+    <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+      <span> {{ g[_language.lang].formTitle }} : </span>
+    </nz-form-label>
+    <nz-input-group [nzSuffix]="descriptionSuffix" [nzPrefix]="prefixTemplateUser"
+      class="radius-12-px nzFormInputCreateTable">
+      <input maxlength="50"
+        class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder"
+        type="text" nz-input placeholder="{{ g[_language.lang].displayFormTitle }}" formControlName="tableDesc"
+        [ngClass]="{
+          'invalid-control': tableImport.controls['tableDesc'].invalid,
+        }" />
+    </nz-input-group>
+    <ng-template #prefixTemplateUser>
+      <icon-set [iconKey]="'table'"></icon-set>
+    </ng-template>
+    <ng-template #descriptionSuffix>
+      <span nz-tooltip nzTooltipOverlayClassName="numeric-input"
+        nzTooltipTitle="{{ g[_language.lang].maximum50Characters }}"></span>
+    </ng-template>
+  </div>
+  <div class="col-md-2 col-sm-12 col-12 d-flex justify-content-center align-items-center">
+    <button class="btn btn-1 font-12 btn-primary mx-2 radius-10-px" *ngIf="tableName " (click)="editTableDesc()">
+      <icon-set iconKey="edit" iconClass="svg-custom2"></icon-set>&nbsp;
+      {{ g[_language.lang].editFormTitle }}
+    </button>
+  </div>
+  <div class="col-md-10 col-sm-12 col-12 mt-3 flex-row">
+    <div class="d-flex row">
+      <div class="d-flex flex-column col-lg-3 col-md-4 col-sm-6 col-12">
+        <label>{{ g[_language.lang].formMode }} </label>
+        <nz-select formControlName="formMode">
+          <nz-option [nzLabel]="'inline'" [nzValue]="'inline'"></nz-option>
+          <nz-option [nzLabel]="'tabed'" [nzValue]="'tabed'"></nz-option>
+          <nz-option [nzLabel]="'collapse'" [nzValue]="'collapse'"></nz-option>
+        </nz-select>
+      </div>
+      <div class="d-flex flex-column col-lg-3 col-md-4 col-sm-6 col-12 px-2">
+        <label>{{ g[_language.lang].formKey }} </label>
+        <nz-input-group class="radius-12-px">
+          <input formControlName="formKey" readonly
+            class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder"
+            type="text" nz-input />
+        </nz-input-group>
+      </div>
+      <div class="d-flex flex-column col-lg-3 col-md-4 col-sm-6 col-12 px-2">
+        <label>{{ g[_language.lang].indicatorPattern }} </label>
+        <nz-input-group class="radius-12-px" nz-tooltip [nzTooltipTitle]="g[_language.lang].help1"
+          [nzTooltipColor]="'#87d068'" nzTooltipPlacement="top">
+          <input formControlName="indicatorPattern"
+            class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder"
+            type="text" nz-input />
+        </nz-input-group>
+      </div>
+      <div class="d-flex flex-column col-lg-3 col-md-4 col-sm-6 col-12 px-2">
+        <label>{{ g[_language.lang].sequenceLenght }} </label>
+        <nz-input-group class="radius-12-px">
+          <input formControlName="sequenceLenght"
+            class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder"
+            type="number" nz-input />
+        </nz-input-group>
+      </div>
+      <div class="d-flex flex-column col-lg-3 col-md-4 col-sm-6 col-12 px-2">
+        <label>{{ g[_language.lang].defaultColumn }} </label>
+        <nz-input-group class="radius-12-px">
+          <input formControlName="defaultColumn"
+            class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder"
+            type="text" nz-input />
+        </nz-input-group>
+      </div>
+      <div class="d-flex flex-column col-lg-3 col-md-4 col-sm-6 col-12 px-2">
+        <label>{{ g[_language.lang].workFlowCode }} </label>
+        <nz-select formControlName="workFlowCode" nzShowSearch [ngClass]="{
+            'invalid-control': tableImport.controls['workFlowCode'].invalid,
+          }">
+          <nz-option *ngFor="let item of flowDataList" [nzLabel]="item.name" [nzValue]="item.processKey"></nz-option>
+        </nz-select>
+      </div>
+
+      <div class="d-flex flex-column col-lg-3 col-md-4 col-sm-6 col-12">
+        <label>{{ g[_language.lang].CFG_ModuleG_Id }} </label>
+        <nz-select formControlName="formType" (ngModelChange)="onModuleGoupsChange($event)" [ngClass]="{
+            'invalid-control': tableImport.controls['formType'].invalid,
+          }">
+          <nz-option *ngFor="let item of formTypesData" [nzLabel]="item.explanation" [nzValue]="item.title"></nz-option>
+        </nz-select>
+      </div>
+      <div class="d-flex flex-column col-lg-3 col-md-4 col-sm-6 col-12">
+        <label>{{ g[_language.lang].CFG_Module_Id }} </label>
+        <nz-select formControlName="cFG_Module_Id" [ngClass]="{
+            'invalid-control': tableImport.controls['cFG_Module_Id'].invalid,
+          }">
+          <nz-option *ngFor="let item of modulesData" [nzLabel]="item.explanation"
+            [nzValue]="item.abbreviation"></nz-option>
+        </nz-select>
+      </div>
+
+      <div class="d-flex flex-column col-lg-3 col-md-4 col-sm-6 col-12 px-2">
+        <label>{{ g[_language.lang].tableKind }}</label>
+        <!-- <nz-switch [nzSize]="'small'" formControlName="tableKind" ></nz-switch> -->
+        <nz-select formControlName="tableKind" (ngModelChange)="onTableKindChange($event)">
+          <nz-option [nzLabel]="'عادی'" [nzValue]="0"></nz-option>
+          <nz-option [nzLabel]="'لیست'" [nzValue]="1"></nz-option>
+          <nz-option [nzLabel]="'درختی'" [nzValue]="2"></nz-option>
+        </nz-select>
+      </div>
+
+      <div *ngIf="showCodeList" class="d-flex flex-column col-lg-3 col-md-4 col-sm-6 col-12">
+        <label>{{ g[_language.lang].codeList }} </label>
+        <nz-select
+          class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder"
+          formControlName="cfG_CodesList_Id">
+          <nz-option *ngFor="let item of codeList" [nzValue]="item.CFG_CodesList_Id" [nzLabel]="item.Title">{{
+            item.Title }}
+          </nz-option>
+        </nz-select>
+      </div>
+
+      <div class="d-flex flex-column col-lg-3 col-md-4 col-sm-6 col-12 px-2">
+        <label>{{ g[_language.lang].indicatorResetParam }}</label>
+        <!-- <nz-switch [nzSize]="'small'" formControlName="tableKind" ></nz-switch> -->
+        <nz-select formControlName="indicatorResetParam">
+          <nz-option [nzLabel]="'---'" [nzValue]="''"></nz-option>
+          <nz-option [nzLabel]="g[_language.lang].year" [nzValue]="'Y'"></nz-option>
+          <nz-option [nzLabel]="g[_language.lang].month" [nzValue]="'M'"></nz-option>
+          <nz-option [nzLabel]="g[_language.lang].day" [nzValue]="'D'"></nz-option>
+        </nz-select>
+      </div>
+      <div class="d-flex flex-column col-lg-3 col-md-4 col-sm-6 col-12 px-2">
+        <label for="">{{ g[_language.lang].formRole }}</label>
+        <nz-select nzShowSearch nzMode="multiple"
+          class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder"
+          [formControl]="cfG_TablesRole_Id">
+          <nz-option *ngFor="let item of tableRoles" [nzValue]="item.CFG_TablesRole_Id" [nzLabel]="item.Title">
+            {{ item.Title }}
+          </nz-option>
+        </nz-select>
+      </div>
+      <div class="d-flex flex-column col-lg-3 col-md-4 col-sm-6 col-12">
+        <label>{{ g[_language.lang].isEditebleGrid }}</label>
+        <nz-switch [nzSize]="'small'" formControlName="editebleGrid"></nz-switch>
+      </div>
+      <div class="d-flex flex-column col-lg-3 col-md-4 col-sm-6 col-12">
+        <label>{{ g[_language.lang].subFormInTab }}</label>
+        <nz-switch [nzSize]="'small'" formControlName="subFormInTab"></nz-switch>
+      </div>
+      <div class="d-flex flex-column col-lg-3 col-md-4 col-sm-6 col-12 px-2">
+        <label>{{ g[_language.lang].hasActiveColumn }}</label>
+        <nz-switch [nzSize]="'small'" formControlName="hasActiveColumn"></nz-switch>
+      </div>
+
+      <div class="d-flex flex-column col-lg-3 col-md-4 col-sm-6 col-12 px-2">
+        <label>{{ g[_language.lang].hasSysColumn }}</label>
+        <nz-switch [nzSize]="'small'" formControlName="hasSysColumn"></nz-switch>
+      </div>
+
+      <div class="d-flex flex-column col-lg-3 col-md-4 col-sm-6 col-12">
+        <label>{{ g[_language.lang].hasEmail }}</label>
+        <nz-switch [nzSize]="'small'" formControlName="hasEmail"></nz-switch>
+      </div>
+
+    </div>
+    <div class="d-flex flex-column col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].sort }}</label>
+      <!-- nzMode="multiple" -->
+      <nz-select nzShowSearch
+        class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder"
+        formControlName="sortFieldName">
+        <nz-option *ngFor="let creds of credentials.controls" nzValue="{{creds.get('colNames').value}}"
+          nzLabel="{{creds.get('colNames').value}}">
+          {{ creds.get('colNames').value }}
+        </nz-option>
+      </nz-select>
+      <label>{{ g[_language.lang].sort }} {{g[_language.lang].asc}}</label>
+      <nz-switch [nzSize]="'small'" formControlName="sortAsc"></nz-switch>
+    </div>
+  </div>
+  <div class="col-md-2 col-sm-12 col-12 justify-content-center align-items-center d-flex">
+    <button *ngIf="tableName" class="btn btn-1 btn-primary mx-2 radius-10-px" (click)="editFormAbility()">
+      <icon-set iconKey="add" class="svg-custom2"></icon-set>&nbsp;
+      {{ g[_language.lang].saveChanges }}
+    </button>
+  </div>
+  <div class="col-md-12 col-sm-12 col-12 mt-3 justify-content-between" *ngIf="!tableName ">
+    <input type="file" class="d-none btn-1" id="excel-file" accept=".xlsx,.xls"
+      (change)="resourceExcelChanged($event)" />
+    <label [nz-tooltip]="'*.xlsx,*.xls'" for="excel-file" nzTooltipOverlayClassName="numeric-input"
+      class="pointer btn btn-success text-white flex-grow-1 btn-1">
+      <icon-set iconKey="registerFormExcel"></icon-set>&nbsp;
+      <span> {{ g[_language.lang].registerFormExcel }}</span>
+    </label>
+    <a class="btn-1 btn btn-primary mx-2" href="{{ url }}/assets/xlxs/sampel.xlsx" target="_blank">
+      <icon-set iconKey="excelSample"></icon-set>&nbsp;
+      <span>{{ g[_language.lang].excelSample }}</span>
+    </a>
+  </div>
+</div>
+
+<hr class="color5" />
+<div class="w-100">
+  <div class="col-12 div-header p-2">
+    <span class="font-20">
+      {{ g[_language.lang].formInformation }}
+    </span>
+  </div>
+  <form class="d-flex flex-wrap div-body w-100 direction" [formGroup]="form">
+    <div formArrayName="credentials" class="d-flex justify-content-around align-items-end div-body"
+      *ngFor="let creds of credentials.controls; let i = index">
+      <ng-container [formGroupName]="i" class="w-100 direction-rtl">
+        <div class="col-md-2 col-sm-3 col-3 color4">
+          <span>{{ g[_language.lang].fieldName }}: </span>
+          <nz-input-group [nzSuffix]="suffixTemplateFild" class="radius-12-px">
+            <input formControlName="colNames"
+              class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder"
+              type="text" nz-input placeholder="{{ g[_language.lang].fieldName }}" (keypress)="omit_char($event)"
+              [ngClass]="{ 'invalid-control': creds.get('colNames').invalid }" />
+          </nz-input-group>
+          <ng-template #suffixTemplateFild>
+            <span nz-tooltip nzTooltipOverlayClassName="numeric-input"
+              nzTooltipTitle="{{ g[_language.lang].onlyEnglishCharacter }}"></span>
+          </ng-template>
+        </div>
+        <div class="col-md-2 col-sm-3 col-3 color4">
+          <span>{{ g[_language.lang].fieldType }}: </span>
+          <nz-select formControlName="colTypes" nzPlaceHolder="{{ g[_language.lang].fieldTypeTable }}"
+            [nzSize]="'default'" [ngClass]="{ 'invalid-control': creds.get('colTypes').invalid }" nzShowSearch
+            class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder">
+            <nz-option [nzLabel]="'int'" [nzValue]="'int'"></nz-option>
+            <nz-option [nzLabel]="'bigint'" [nzValue]="'bigint'"></nz-option>
+            <nz-option [nzLabel]="'smallint'" [nzValue]="'smallint'"></nz-option>
+            <nz-option [nzLabel]="'tinyint'" [nzValue]="'tinyint'"></nz-option>
+            <nz-option [nzLabel]="'float'" [nzValue]="'float'"></nz-option>
+            <nz-option [nzLabel]="'uniqueidentifier'" [nzValue]="'uniqueidentifier'"></nz-option>
+            <nz-option [nzLabel]="'bit'" [nzValue]="'bit'"></nz-option>
+            <nz-option [nzLabel]="'date'" [nzValue]="'date'"></nz-option>
+            <nz-option [nzLabel]="'datetime'" [nzValue]="'datetime'"></nz-option>
+            <nz-option [nzLabel]="'nvarchar(5)'" [nzValue]="'nvarchar(5)'"></nz-option>
+            <nz-option [nzLabel]="'nvarchar(10)'" [nzValue]="'nvarchar(10)'"></nz-option>
+            <nz-option [nzLabel]="'nvarchar(20)'" [nzValue]="'nvarchar(20)'"></nz-option>
+            <nz-option [nzLabel]="'nvarchar(30)'" [nzValue]="'nvarchar(30)'"></nz-option>
+            <nz-option [nzLabel]="'nvarchar(50)'" [nzValue]="'nvarchar(50)'"></nz-option>
+            <nz-option [nzLabel]="'nvarchar(100)'" [nzValue]="'nvarchar(100)'"></nz-option>
+            <nz-option [nzLabel]="'nvarchar(250)'" [nzValue]="'nvarchar(250)'"></nz-option>
+            <nz-option [nzLabel]="'nvarchar(500)'" [nzValue]="'nvarchar(500)'"></nz-option>
+            <nz-option [nzLabel]="'nvarchar(1000)'" [nzValue]="'nvarchar(1000)'"></nz-option>
+            <nz-option [nzLabel]="'nvarchar(2000)'" [nzValue]="'nvarchar(2000)'"></nz-option>
+            <nz-option [nzLabel]="'nvarchar(Max)'" [nzValue]="'nvarchar(Max)'"></nz-option>
+            <nz-option [nzLabel]="'decimal(10,8)'" [nzValue]="'decimal(10,8)'"></nz-option>
+            <nz-option [nzLabel]="'decimal(18,2)'" [nzValue]="'decimal(18,2)'"></nz-option>
+            <nz-option [nzLabel]="'decimal(18,4)'" [nzValue]="'decimal(18,4)'"></nz-option>
+
+            <nz-option [nzLabel]="'decimal(38,10)'" [nzValue]="'decimal(38,10)'"></nz-option>
+            <nz-option [nzLabel]="'Percent'" [nzValue]="'PercentType'"></nz-option>
+            <nz-option [nzLabel]="'TimeStamp'" [nzValue]="'timestamp'"></nz-option>
+            <!-- <nz-option nzHide="true" [nzLabel]="g[_language.lang].generateBySystem" [nzValue]="''"></nz-option> -->
+            <nz-option nzHide="true" [nzLabel]="'---'" [nzValue]="''"></nz-option>
+          </nz-select>
+        </div>
+        <div class="col-md-2 col-sm-3 col-3 color4">
+          <span>{{ g[_language.lang].fieldDescription }}: </span>
+          <nz-input-group>
+            <input [ngClass]="{ 'invalid-control': creds.get('colDescs').invalid }" formControlName="colDescs"
+              class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder"
+              type="text" nz-input placeholder="{{ g[_language.lang].fieldDisplayName }}" />
+          </nz-input-group>
+        </div>
+        <div class="col-md-1 col-sm-3 col-3 color4 d-flex justify-content-center">
+          <label>{{ g[_language.lang].unique }}</label>
+          <nz-switch [nzSize]="'small'" formControlName="unique"></nz-switch>
+        </div>
+
+        <div class="col-md-1 col-sm-3 col-3 color4 d-flex justify-content-center">
+          <label>{{ g[_language.lang].isIndex }}</label>
+          <nz-switch nzSize="small" formControlName="isIndex" (ngModelChange)="IndexChange()">
+          </nz-switch>
+        </div>
+
+        <div class="col-md-1 col-sm-3 col-3 color4 d-flex justify-content-center">
+          <label>{{ g[_language.lang].virtualField }}</label>
+          <nz-switch [nzSize]="'small'" formControlName="virtualField"></nz-switch>
+        </div>
+        <div class="col-2">
+          <button class="radius-12-px ms-2 btn-1" nz-button nzType="primary" nzDanger
+            *ngIf="(!tableName ) || (i != 0 && i >= feildLength)" (click)="deleteForm(i)">
+            {{ g[_language.lang].delete }}
+          </button>
+          <button class="btn btn-1 btn-primary mx-2 radius-10-px" *ngIf="feildLength && tableName " nz-popconfirm
+            nzPopconfirmTitle="{{ g[_language.lang].msg58 }}" nzPopconfirmPlacement="top"
+            (nzOnConfirm)="editColumnDesc(i)">
+            <icon-set iconKey="edit" iconClass="svg-custom2"></icon-set>&nbsp;
+            {{ g[_language.lang].edit }}
+          </button>
+          <button class="btn btn-outline-danger font-12 mx-2 radius-10-px" *ngIf="
+              feildLength &&
+              tableName  &&
+              !creds.get('colTypes').disabled
+              &&!creds.get('unique').disabled
+            " nz-popconfirm nzPopconfirmTitle="{{ g[_language.lang].msg57 }}" nzPopconfirmPlacement="top"
+            (nzOnConfirm)="deleteColumnDb(i)">
+            <icon-set iconKey="delete" iconClass="svg-customFillRed"></icon-set>
+            {{ g[_language.lang].delete }}
+          </button>
+        </div>
+      </ng-container>
+    </div>
+  </form>
+  <div class="w-100 d-flex align-items-center justify-content-center div-footer">
+    <button nz-button [nzSize]="'default'" nzType="primary" (click)="addForm()"
+      class="btn btn-1 btn-primary mx-2 radius-10-px">
+      <icon-set iconKey="add" class="svg-custom2"></icon-set>&nbsp;
+      <span>{{ g[_language.lang].add }}</span>
+    </button>
+    <button nz-button [nzSize]="'default'" nzType="primary" *ngIf="isUpdateMod" (click)="updateColumn()"
+      class="btn btn-1 btn-primary mx-2 radius-10-px">
+      {{ g[_language.lang].registerNewFields }}
+    </button>
+    <button nz-button [nzSize]="'default'" nzType="primary" (click)="importTable()" *ngIf="!isUpdateMod" [disabled]="
+        tableImport.value.tableKind == 0 && form.value?.credentials?.length == 0
+      " class="btn btn-1 btn-primary mx-2 radius-10-px">
+      <icon-set iconKey="registerForm"></icon-set>&nbsp;
+      {{ g[_language.lang].registerForm }}
+    </button>
+  </div>
+</div>

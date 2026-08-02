@@ -1,0 +1,103 @@
+<div class="mat-elevation-z8 " style="overflow: scroll;">
+  <!-- <nz-table #nzTableRef="nzTable" class="w-100 mt-2 ant-table-custom" [nzData]="dataSource" nzTableLayout="fixed" nzBordered #nzTable
+    [nzSize]="'small'" [nzShowPagination]="true" [nzFrontPagination]="true" [nzTotal]="dataSource?.length" [nzPageSize]="10">
+    <thead style="font-size: 0.8rem !important;">
+      <tr>
+        <th style="width: 50px;">{{g[_language.lang].row}} </th>
+        <ng-container *ngFor="let item of tableTitles">
+          <th class="resizable" (mousedown)="initResize($event, item.name)" style="width: 200px">
+            {{g[_language.lang][item.displayName]}}
+            <span class="resizer" (mousedown)="initResize($event, item.name)"></span>
+          </th>
+        </ng-container>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let data of dataSource;let i = index">
+        <td> {{ (pageIndex - 1) * nzTable.nzPageSize + i + 1 }}</td>
+        <td *ngFor="let item of tableTitles" [nzLeft]="item.type == 'action'">
+          <span nz-tooltip [nzTooltipTitle]="data[item.name]"
+            nzTooltipPlacement="{{_language.lang == 'fa'? 'topRight': 'topLeft'}}">
+            {{data[item.name] }}
+          </span>
+          <div *ngIf="item.type == 'action'">
+            <button nz-tooltip="{{g[_language.lang].edit}}" type="button" nz-button nzType="primary"
+              class="addButton px-2 m-1 operation-svg" nzTooltipOverlayClassName="numeric-input"
+              (click)="showModal('edit', data.id)">
+              <icon-set iconKey="Pen"></icon-set>&nbsp;
+            </button>
+            <button nz-tooltip="{{g[_language.lang].delete}}" type="button" nz-button nzType="primary"
+              class="addButton px-2 m-1 operation-svg" nzTooltipOverlayClassName="numeric-input" nz-popconfirm
+              nzPopconfirmTitle="{{g[_language.lang].sureDeleteRecord}}" (nzOnConfirm)="delete(data.taskId)">
+              <icon-set iconKey="RedDeleteFile"></icon-set>&nbsp;
+            </button>
+            <button type="button" nz-button class="m-1 px-2 operation-svg" (click)="onManageAttachments(data.id)"
+              nz-tooltip="{{ g[_language.lang].attachments}}" nzTooltipOverlayClassName="numeric-input">
+              <icon-set iconKey="AttachFile" iconClassStroke="ant-btn-svg-ColorFill"></icon-set>&nbsp;
+            </button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table> -->
+  <nz-table #nzTableRef="nzTable" class="w-100 mt-2 ant-table-custom" [nzData]="dataSource" nzTableLayout="fixed" nzBordered #nzTable
+     [nzSize]="'small'" [nzShowPagination]="true" [nzTotal]="dataSource.length" [nzFrontPagination]="true" [nzPageSize]="15">
+     <!-- [nzScroll]="{ x: '1100px' }" -->
+    <thead style="font-size: 0.8rem !important;">
+      <tr>
+        <th style="width: 80px;">{{g[_language.lang].row}} </th>
+        <ng-container *ngFor="let item of tableTitles">
+          <th [nzLeft]="item.type == 'action'" class="resizable" (mousedown)="initResize($event, item.name)"
+            style="width: 220px;">
+            {{g[_language.lang][item.displayName]}}
+            <nz-filter-trigger *ngIf="item.type != 'action'" [nzDropdownMenu]="userFilterMenu">
+              <icon-set iconKey="search" iconClass="svg-custom2"></icon-set>
+            </nz-filter-trigger>
+            <nz-dropdown-menu #userFilterMenu="nzDropdownMenu">
+              <div class="ant-table-filter-dropdown">
+                <div [formGroup]="myForm" class="search-box">
+                  <input type="text" nz-input placeholder="{{item.displayName}}" formControlName="phrase" />
+                  <div class="w-100 d-flex justify-content-between">
+                    <button nz-button nzSize="small" nzType="primary" (click)="getTasks()"
+                      class="search-button bg-base-btn radius-6-px">{{g[_language.lang].search}}</button>
+                    <button nz-button nzSize="small" (click)="resetFilter()" class="radius-6-px">
+                      <icon-set  iconKey="cancel"></icon-set>&nbsp;{{g[_language.lang].cancellation}}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </nz-dropdown-menu>
+            <span class="resizer" (mousedown)="initResize($event, item.name)"></span>
+          </th>
+        </ng-container>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let data of nzTable.data;let i = index">
+        <td> {{ (pageIndex - 1) * nzTable.nzPageSize + i + 1 }}</td>
+        <td *ngFor="let item of tableTitles" [nzLeft]="item.type == 'action'">
+          <span *ngIf="item.type != 'action'" nz-tooltip [nzTooltipTitle]="data[item.name]"
+            nzTooltipPlacement="{{_language.lang == 'fa'? 'topRight': 'topLeft'}}">
+            {{ data[item.name] }}
+          </span>
+          <div *ngIf="item.type == 'action'">
+            <button nz-tooltip="{{g[_language.lang].edit}}" type="button" nz-button nzType="primary"
+              class="addButton px-2 m-1 operation-svg" nzTooltipOverlayClassName="numeric-input"
+              (click)="showModal('edit', data.id)">
+              <icon-set iconKey="Pen"></icon-set>&nbsp;
+            </button>
+            <button nz-tooltip="{{g[_language.lang].delete}}" type="button" nz-button nzType="primary"
+              class="addButton px-2 m-1 operation-svg" nzTooltipOverlayClassName="numeric-input" nz-popconfirm
+              nzPopconfirmTitle="{{g[_language.lang].sureDeleteRecord}}" (nzOnConfirm)="delete(data.taskId)">
+              <icon-set iconKey="RedDeleteFile"></icon-set>&nbsp;
+            </button>
+            <button type="button" nz-button class="m-1 px-2 operation-svg" (click)="onManageAttachments(data.id)"
+              nz-tooltip="{{ g[_language.lang].attachments}}" nzTooltipOverlayClassName="numeric-input">
+              <icon-set iconKey="AttachFile" iconClassStroke="svg-custom2"></icon-set>&nbsp;
+            </button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+</div>

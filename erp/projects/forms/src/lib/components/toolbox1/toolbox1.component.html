@@ -1,0 +1,41 @@
+<div class="d-flex justify-content-between align-items-center " style="width: auto;">
+    <div class="toolbox d-flex justify-content-between align-items-center " nzTooltipOverlayClassName="numeric-input"
+        style=" width: auto; background-color: #e0e5ef; border-radius: 10px; height: 30px; padding: 0px;">
+        <!-- <div class="w-100 d-flex flex-wrap justify-content-end align-items-center"> -->
+        <div style=" width: 40px;" *ngIf="hasCleanForm" class="ant-row col-xxl-3 flex-column mb-0  ant-row-rtl  col-md-6 col-lg-3 p-1 flex-column">
+            <button nz-button [nzLoading]="loading" type="button" (click)="resetForm()"
+                nzTooltipOverlayClassName="numeric-input" nz-tooltip="{{g[this._language.lang].newForm}}"
+                class="ant-btn-i p-1"
+                *ngxPermissionsOnly="['Root','part.Forms.' + formKey + '.Write','part.Forms.' + formKey + '.Full']">
+                <icon-set iconKey="emptyForm" class="svg-custom2"></icon-set>
+            </button>
+        </div>
+        <div style="width: 40px;" [hidden]="editId > 0" class="ant-row col-xxl-3 flex-column mb-0  ant-row-rtl  col-md-6 col-lg-3 p-1 flex-column">
+            <button nz-button type="button" (click)="save()" class="ant-btn-i p-1" [nzLoading]="loading"
+                *ngxPermissionsOnly="['Root','part.Forms.' + formKey + '.Write','part.Forms.' + formKey + '.Full']"
+                nz-tooltip="{{g[this._language.lang].save}}">
+                <icon-set iconKey="saveFlapi" class="svg-customFill2"></icon-set>
+            </button>
+        </div>
+        <div style="width: 40px;" *ngIf="checkSpecialAccess('part.Forms.' + formKey + '.Write')" [hidden]="!editId"
+            class="ant-row col-xxl-3 flex-column mb-0  ant-row-rtl  col-md-6 col-lg-3 p-1 flex-column">
+            <button nz-button [nzLoading]="loading" nzType="primary" type="button" nz-popconfirm
+                [nzPopconfirmTitle]="g[this._language.lang].sureSavingInformation" (nzOnConfirm)="edit()"
+                class="ant-btn-i p-1"
+                *ngxPermissionsOnly="['Root','part.Forms.' + formKey + '.Write','part.Forms.' + formKey + '.Full']"
+                nz-tooltip="{{g[this._language.lang].save}}">
+                <icon-set iconKey="saveFlapi" class="svg-customFill2"></icon-set>
+            </button>
+        </div>
+        <div style="width: 40px;" *ngIf="hasCopyRecord" [hidden]="!editId"
+            class="ant-row col-xxl-3 flex-column mb-0  ant-row-rtl  col-md-6 col-lg-3 p-1 flex-column">
+            <button nz-button [nzLoading]="loading" (click)="saveNew()" type="button"
+                nzTooltipOverlayClassName="numeric-input" class="ant-btn-i p-1"
+                *ngxPermissionsOnly="['Root','part.Forms.' + formKey + '.Copy','part.Forms.' + formKey + '.Full']"
+                nz-tooltip="{{g[this._language.lang].saveNew}}">
+                <icon-set iconKey="saveNewFlapi" class="svg-customFill2"></icon-set>
+            </button>
+        </div>
+        <!-- </div> -->
+    </div>
+</div>

@@ -1,0 +1,137 @@
+<div class="form-chart-container">
+  <div class="form-header">
+    <h2>{{g[_language.lang].setting}}</h2>
+    <div class="header-actions">
+      <button nz-button nzType="primary" (click)="addChart()">
+        <i nz-icon nzType="plus" nzTheme="outline"></i>
+        {{g[_language.lang].addNewChart}}
+      </button>
+    </div>
+  </div>
+
+  <form [formGroup]="mainForm">
+    <div formArrayName="charts">
+      <div *ngFor="let chart of chartsArray.controls; let i = index" 
+           [formGroupName]="i" 
+           class="chart-item">
+        
+        <nz-card [nzTitle]="g[_language.lang].chart + ' ' + (i + 1)" 
+                 [nzExtra]="chartExtra"
+                 nzHoverable>
+          
+          <ng-template #chartExtra>
+            <div class="chart-extra-actions">
+              <button nz-button 
+                      nzType="text" 
+                      nzDanger 
+                      *ngIf="chart.get('id')?.value"
+                      (click)="deleteFromDatabase(i)"
+                      nz-tooltip [nzTooltipTitle]="g[_language.lang].deleteFromDatabaseText">
+                <icon-set iconKey="delete"></icon-set>
+              </button>
+              <button nz-button 
+                      nzType="text" 
+                      nzDanger 
+                      (click)="removeChart(i)"
+                      *ngIf="chartsArray.length > 1">
+                <icon-set iconKey="cancel"></icon-set>
+              </button>
+            </div>
+          </ng-template>
+
+          <div class="form-row">
+            <nz-form-item>
+              <nz-form-label [nzSpan]="8" nzRequired>{{g[_language.lang].chartName}}</nz-form-label>
+              <nz-form-control [nzSpan]="16" [nzErrorTip]="g[_language.lang].pleaseSelectChartName">
+                <nz-select formControlName="WidgetId" nzShowSearch 
+                          (ngModelChange)="getResourceField(i, $event)"
+                          [nzPlaceHolder]="g[_language.lang].selectChartName"
+                          nzAllowClear>
+                  <nz-option *ngFor="let option of chartOptions" 
+                            [nzValue]="option.id" 
+                            [nzLabel]="option.title">
+                  </nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <div class="filters-section">
+            <div class="filters-header">
+              <span class="filters-title">{{g[_language.lang].filter}}</span>
+              <button nz-button 
+                      nzType="link" 
+                      (click)="addFilter(i)">
+                <icon-set iconKey="addChart"></icon-set>
+                {{g[_language.lang].addFilter}}
+              </button>
+            </div>
+
+            <div formArrayName="filters">
+              <div *ngFor="let filter of getFilters(i).controls; let j = index" 
+                   [formGroupName]="j" 
+                   class="filter-item">
+                
+                <div class="filter-row">
+                  <div class="filter-field">
+                    <nz-form-item>
+                      <nz-form-label nzFor="fieldName" nzRequired>{{g[_language.lang].fieldName}}</nz-form-label>
+                      <nz-form-control [nzErrorTip]="g[_language.lang].pleaseSelectFieldName">
+                        <nz-select formControlName="fieldName" nzShowSearch
+                                  [nzPlaceHolder]="g[_language.lang].selectFieldName"
+                                  nzAllowClear>
+                          <nz-option *ngFor="let field of fieldOptions" 
+                                    [nzValue]="field.formControlName" 
+                                    [nzLabel]="field.labelTitle">
+                          </nz-option>
+                        </nz-select>
+                      </nz-form-control>
+                    </nz-form-item>
+                  </div>
+
+                  <div class="filter-field">
+                    <nz-form-item>
+                      <nz-form-label nzFor="chartFieldValue" nzRequired>{{g[_language.lang].chartFieldValueText}}</nz-form-label>
+                      <nz-form-control [nzErrorTip]="g[_language.lang].pleaseSelectChartFieldValue">
+                        <nz-select formControlName="chartFieldValue" nzShowSearch
+                                  [nzPlaceHolder]="g[_language.lang].selectChartFieldValue"
+                                  nzAllowClear>
+                          <nz-option *ngFor="let value of getChartFieldOptions(i)" 
+                                    [nzValue]="value.columnName" 
+                                    [nzLabel]="value.columnDescription">
+                          </nz-option>
+                        </nz-select>
+                      </nz-form-control>
+                    </nz-form-item>
+                  </div>
+
+                  <div class="filter-actions">
+                    <button nz-button 
+                            nzType="text" 
+                            nzDanger 
+                            (click)="removeFilter(i, j)">
+                      <icon-set iconKey="delete"></icon-set>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div *ngIf="getFilters(i).length === 0" class="empty-filters">
+                <span>{{g[_language.lang].noFilterDefined}}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="single-chart-actions">
+            <button nz-button 
+                    nzType="primary" 
+                    (click)="saveSingleChart(i)">
+              <i nz-icon nzType="save" nzTheme="outline"></i>
+              {{chart.get('id')?.value ? g[_language.lang].updateChart : g[_language.lang].saveThisChart}}
+            </button>
+          </div>
+        </nz-card>
+      </div>
+    </div>
+  </form>
+</div>

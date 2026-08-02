@@ -1,0 +1,87 @@
+<section>
+  <h3><strong>{{g[_language.lang].strategicPlan}}</strong></h3>
+  <button nz-button nzType="default" type="button" (click)="onCreate()"
+    class="radius-100-px px-3 m-1    btn-1 add-new-btn">
+    <icon-set [iconKey]="'newForm'" iconClass="svg-custom2"></icon-set>&nbsp;
+    {{g[_language.lang].create}} {{g[_language.lang].branch}} {{g[_language.lang].new}}
+  </button>
+  <button nz-button nzType="primary" type="button" (click)="recalculate()"
+    class="radius-100-px px-3 m-1    btn-1 add-new-btn">
+    <icon-set [iconKey]="'refresh'"></icon-set>&nbsp;
+    {{g[_language.lang].recalculate}}
+  </button>
+  <nz-collapse nzAccordion>
+    <nz-table #expandTable [nzData]="nodes" nzTableLayout="fixed" [nzFrontPagination]="false"
+      [nzShowPagination]="false">
+      <thead>
+        <tr>
+          <th class="text-center" [nzWidth]="'120px'">{{g[_language.lang].title}}</th>
+          <th class="text-center" [nzWidth]="'20px'">{{g[_language.lang].weight}}</th>
+          <th class="text-center" [nzWidth]="'50px'">{{g[_language.lang].planedStartDate}}</th>
+          <th class="text-center" [nzWidth]="'50px'">{{g[_language.lang].planedEndDate}}</th>
+          <th class="text-center" [nzWidth]="'50px'">{{g[_language.lang].actualStartDate}}</th>
+          <th class="text-center" [nzWidth]="'50px'">{{g[_language.lang].actualEndDate}}</th>
+          <th class="text-center" [nzWidth]="'40px'">{{g[_language.lang].startDelay}}</th>
+          <th class="text-center" [nzWidth]="'40px'">{{g[_language.lang].endDelay}}</th>
+          <th class="text-center" [nzWidth]="'30px'">{{g[_language.lang].planedAdvancement}}</th>
+          <th class="text-center" [nzWidth]="'30px'">{{g[_language.lang].actualAdvancement}}</th>
+          <th class="text-center" [nzWidth]="'50px'">{{g[_language.lang].operation}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-template #recursiveList let-nodes>
+          <ng-container *ngFor="let item of nodes; trackBy: trackByKey">
+            <tr>
+              <td [nzIndentSize]="item.level! * 20" [nzShowExpand]="!!item.hasChild" [(nzExpand)]="item.expand"
+                (nzExpandChange)="collapse(nodes, item, $event)">
+                {{ item.title }}
+              </td>
+              <td class="text-center">
+                <nz-progress [nzStrokeWidth]="10" [nzStrokeColor]="{ '0%': '#520404' ,'100%': '#87d068' }"
+                  nzStrokeLinecap="round" nzType="circle" [nzPercent]="item.weight * 100 | toFixed: 1"
+                  [nzWidth]="40"></nz-progress>
+              </td>
+              <td>{{ item.planedStartDate | toJalali }}</td>
+              <td>{{ item.planedEndDate | toJalali }}</td>
+              <td>{{ item.actualStartDate | toJalali }}</td>
+              <td>{{ item.actualEndDate | toJalali }}</td>
+              <td>{{ item.startDelay | toJalali }}</td>
+              <td>{{ item.endDelay | toJalali }}</td>
+              <td class="text-center">
+                <nz-progress [nzStrokeWidth]="10" [nzStrokeColor]="{ '0%': '#520404' ,'100%': '#87d068' }"
+                  nzStrokeLinecap="round" nzType="circle" [nzPercent]="item.planedAdvancement | toFixed: 1"
+                  [nzWidth]="40"></nz-progress>
+              </td>
+              <td class="text-center">
+                <nz-progress [nzStrokeWidth]="10" [nzStrokeColor]="{ '0%': '#520404' ,'100%': '#87d068' }"
+                  nzStrokeLinecap="round" nzType="circle" [nzPercent]="item.actualAdvancement | toFixed: 1"
+                  [nzWidth]="40"></nz-progress>
+              </td>
+              <td>
+                <button nz-tooltip="{{g[_language.lang].showDetails}}" type="button" nz-button *ngIf="item.levelLink"
+                  class="view-btn m-1 px-2" nzTooltipOverlayClassName="numeric-input" (click)="openModal(item)"> 
+                   <icon-set iconKey="eye" iconClass="svg-custom2"></icon-set>
+                  </button>
+                <button nz-tooltip="{{g[_language.lang].edit}}" type="button" nz-button
+                  class="cancel-btn m-1 px-2 fa-edit" nzTooltipOverlayClassName="numeric-input" (click)="onEdit(item)">
+                   <icon-set iconKey="edit" iconClass="svg-custom2"></icon-set>
+                </button>
+                <button nz-tooltip="{{g[_language.lang].delete}}" type="button" nz-button class="cancel-btn m-1 px-2"
+                  nz-popconfirm nzTooltipOverlayClassName="numeric-input"
+                  nzPopconfirmTitle="{{g[_language.lang].sureDeleteRecordAndSubcategories}}"
+                  (nzOnConfirm)="onDelete(item)">
+                  <!-- <i class="fa-solid fa-trash-can"></i> -->
+                  <icon-set iconKey="delete" iconClass="svg-custom2h"></icon-set>
+                </button>
+              </td>
+            </tr>
+            <ng-container *ngIf="item.expand && item.children">
+              <ng-container *ngTemplateOutlet="recursiveList; context: {$implicit: item.children}"></ng-container>
+            </ng-container>
+          </ng-container>
+        </ng-template>
+        <ng-container *ngTemplateOutlet="recursiveList; context: {$implicit: nodes}"></ng-container>
+      </tbody>
+    </nz-table>
+  </nz-collapse>
+</section>

@@ -1,0 +1,99 @@
+<nz-tabset #tabProcess id="tabProcess" [(nzSelectedIndex)]="index">
+  <nz-tab [nzTitle]="g[_language.lang].process">
+    <div #ref class="diagram-container">
+      <div id="canvas_{{componentName || modalData.componentName}}"></div>
+      <div id="properties_{{componentName|| modalData.componentName}}" *ngIf="!isModal || isEditModal"></div>
+      <div
+        class="position-fixed bottom-7 z-99999 buttons-div d-flex justify-content-center d-flex col-12"
+        *ngIf="!isModal && !isEditModal"
+      >
+        <!-- <button
+          nz-popconfirm
+          nzPopconfirmTitle="{{
+            g[_language.lang].sureWorkflowStorageOnServer
+          }}"
+          (nzOnConfirm)="saveServer()"
+          class="btn btn-success mx-1"
+        >
+          Build Flow
+        </button> -->
+        <button
+          nz-popconfirm
+          nzPopconfirmTitle="{{
+            g[_language.lang].sureWorkflowStorageOnServer
+          }}"
+          (nzOnConfirm)="saveServerCammunda()"
+          class="btn btn-success mx-1"
+        >
+          Build Flow Cammunda
+        </button>
+        <button (click)="saveAsPNG()" class="btn btn-primary mx-1">
+          Save Picture
+        </button>
+        <button (click)="saveSvg()" class="btn text-bg-secondary mx-1">
+          Save Svg
+        </button>
+        <button (click)="saveXML()" class="btn btn-info">Save XML</button>
+        <button
+          nz-popconfirm
+          nzPopconfirmTitle="{{ g[_language.lang].sureDeleteDiagramCreateNew }}"
+          (nzOnConfirm)="clear()"
+          class="btn btn-warning mx-1"
+        >
+          Clear
+        </button>
+        <button (click)="zoomIn()" class="btn btn-dark mx-1">Zoomin</button>
+        <button (click)="zoomOut()" class="btn btn-dark mx-1">ZoomOut</button>
+        <button (click)="fit()" class="btn btn-success mx-1">Fit</button>
+        <input
+         class="btn btn-edit form-control-lg form-control-sm   mx-1"
+          type="file"
+          id="myFile"
+          name="filename"
+          (change)="UploadeXML()"
+        />
+      </div>
+      <div
+        class="position-fixed bottom-7 z-99999 buttons-div d-flex justify-content-center d-flex col-12"
+        *ngIf="isEditModal"
+      >
+        <button
+          nz-popconfirm
+          nzPopconfirmTitle="{{ g[_language.lang].edit }}"
+          (nzOnConfirm)="saveServer()"
+          class="btn btn-warning mx-1"
+        >
+          Edit WorkFlow
+        </button>
+
+        <button
+          nz-popconfirm
+          nzPopconfirmTitle="{{
+            g[_language.lang].sureWorkflowStorageOnServer
+          }}"
+          (nzOnConfirm)="saveServerCammunda()"
+          class="btn btn-success mx-1"
+        >
+          Edit Flow Cammunda
+        </button>
+        <button class="mx-1" (click)="saveXML()" class="btn btn-info">Save XML</button>
+        <input 
+       class="btn btn-edit form-control-lg form-control-sm   mx-1"
+          type="file"
+          id="myFile"
+          name="filename"
+          (change)="UploadeXML()"
+        />
+      </div>
+    </div>
+    <div class="page-spin" [ngClass]="{ 'full-screen': loading }">
+      <nz-spin [nzSpinning]="loading" class="h-100"> </nz-spin>
+    </div>
+  </nz-tab>
+  <nz-tab [nzTitle]="g[_language.lang].flow" *ngIf="!isEditModal">
+    <flow-history
+      [processId]="processId"
+      [referenceCode]="referenceCode"
+    ></flow-history>
+  </nz-tab>
+</nz-tabset>

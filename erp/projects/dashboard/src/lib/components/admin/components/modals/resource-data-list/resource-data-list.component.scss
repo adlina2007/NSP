@@ -1,0 +1,13 @@
+.table-scroll-container {
+  max-height: 70vh; 
+  overflow-y: auto;
+  padding-right: 8px; 
+}
+.fullsize-table {
+  width: 100%;
+  min-width: 600px; 
+}
+.cell-wrapper {
+  max-width: 300px;   
+  white-space: nowrap;
+}

@@ -1,0 +1,30 @@
+ <section *ngFor="let item of widgets; let i = index" class=" p-2">
+ <map-chart *ngIf="getWidgetActiveChartType(item) == 'SvgMap'" [config]="item" [data]="item.data"></map-chart>
+  <column-bar-chart *ngIf="getWidgetActiveChartType(item) == 'XY'" [config]="item" [data]="item.data"
+    (dataItemClick)="widgetDataItemClick($event)"></column-bar-chart>
+  <vertical-chart (dataItemClick)="widgetDataItemClick($event)" *ngIf="getWidgetActiveChartType(item) == 'XY_Vert'"
+    [config]="item" [data]="item.data"></vertical-chart>
+  <gantt-chart *ngIf="getWidgetActiveChartType(item) == 'Gantt'" [config]="item" [data]="item.data"></gantt-chart>
+  <pie-chart (dataItemClick)="widgetDataItemClick($event)" *ngIf="getWidgetActiveChartType(item) == 'Pie'"
+    [config]="item" [data]="item.data"></pie-chart>
+  <gauge-with-bands-chart *ngIf="getWidgetActiveChartType(item) == 'GaugeWithBands'" [config]="item"
+    [data]="item.data"></gauge-with-bands-chart>
+  <gauge-solid-chart *ngIf="getWidgetActiveChartType(item) == 'GaugeSolid'" [config]="item"
+    [data]="item.data"></gauge-solid-chart>
+  <gauge-with-two-axes-chart *ngIf="getWidgetActiveChartType(item) == 'GaugewithTwoAxes'" [config]="item"
+    [data]="item.data">
+  </gauge-with-two-axes-chart>
+  <donut-chart (dataItemClick)="widgetDataItemClick($event)" *ngIf="getWidgetActiveChartType(item) == 'Donut'"
+    [config]="item" [data]="item.data"></donut-chart>
+  <line-graph-chart (dataItemClick)="widgetDataItemClick($event)" *ngIf="getWidgetActiveChartType(item) == 'LineGraph'"
+    [config]="item" [data]="item.data"></line-graph-chart>
+  <simple-treemap-chart *ngIf="getWidgetActiveChartType(item) == 'SimpleTreemap'" [config]="item" (dataItemClick)="widgetDataItemClick($event)"
+    [data]="item.data"></simple-treemap-chart>
+
+  <funnel-chart (dataItemClick)="widgetDataItemClick($event)" *ngIf="getWidgetActiveChartType(item) == 'Funnel'"
+    [config]="item" [data]="item.data"></funnel-chart>
+  <bubble-chart *ngIf="getWidgetActiveChartType(item) == 'Bubble'" [config]="item" [data]="item.data"></bubble-chart>
+  <SCurve-chart [config]="item" [data]="item.data" *ngIf="getWidgetActiveChartType(item) == 'SCurve'"></SCurve-chart>
+  <clustered_column_chart [config]="item" [data]="item.data"
+    *ngIf="getWidgetActiveChartType(item) == 'Clustered_Column'"></clustered_column_chart>
+    </section>

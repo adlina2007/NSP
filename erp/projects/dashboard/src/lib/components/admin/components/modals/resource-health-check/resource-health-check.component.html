@@ -1,0 +1,37 @@
+<section>
+  <div class="modal-body">
+    <div class="status-section">
+      <div class="status-line">
+        <div *ngIf="sqlConnectionLoading" class="status-icon loading-spinner"></div>
+        <div *ngIf="!sqlConnectionLoading && connectionStatus === true" class="status-icon success-check"></div>
+        <div *ngIf="!sqlConnectionLoading && connectionStatus === false" class="status-icon failed-x"></div>
+        <span class="status-text">{{ g[_language.lang].connectionStatus}}</span>
+      </div>
+      <div class="status-line">
+        <div *ngIf="loadingTable" class="status-icon loading-spinner"></div>
+        <div *ngIf="!loadingTable && tableExistance === true" class="status-icon success-check"></div>
+        <div *ngIf="!loadingTable && tableExistance === false" class="status-icon failed-x"></div>
+        <span class="status-text">{{ g[_language.lang].tableExistance}}</span>
+      </div>
+      <div class="status-line">
+        <div *ngIf="loadingData" class="status-icon loading-spinner"></div>
+        <div *ngIf="!loadingData && resourceHasData === true" class="status-icon success-check"></div>
+        <div *ngIf="!loadingData && resourceHasData === false && tableExistance === true"
+          class="status-icon warning-icon"></div>
+        <div *ngIf="!loadingData && tableExistance === false" class="status-icon failed-x"></div>
+        <span class="status-text">{{ g[_language.lang].tableHasData}}</span>
+      </div>
+      <div class="status-line">
+        <div *ngIf="loadingCount" class="status-icon loading-spinner"></div>
+        <div *ngIf="!loadingCount && resourceCount > 0" class="status-icon success-check"></div>
+        <div *ngIf="!loadingCount && resourceCount === 0 && tableExistance === true" class="status-icon warning-icon">
+        </div>
+        <div *ngIf="!loadingCount && tableExistance === false" class="status-icon failed-x"></div>
+        <span class="status-text">
+          {{ g[_language.lang].dataCount}}:
+          <strong *ngIf="!loadingCount && resourceCount !== null">{{ resourceCount }}</strong>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>

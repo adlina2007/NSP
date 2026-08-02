@@ -1,0 +1,31 @@
+<div class="w-100 div-content">
+    <nz-table #nzTable [nzShowPagination]="false" [nzData]="historyData" [nzTotal]="historyData.length"
+        [nzPageSize]="historyData.length" class="rounded">
+        <thead>
+            <tr>
+                <th class="text-center" [nzWidth]="'10'">
+                    {{ g[_language.lang].row }}
+                </th>
+                <th *ngFor="let item of tableTitles" class="text-center" [nzWidth]="'15'">
+                    {{ g[_language.lang][item.displayName] }}
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let data of nzTable.data; let i = index">
+                <td>
+                    <div class="text-center">
+                        {{ i + 1 }}
+                    </div>
+                </td>
+                <td *ngFor="let item of tableTitles" [nzLeft]="item.type == 'action'">
+                    <div class="text-center" *ngIf="['string'].indexOf(item.type) > -1">
+                        {{ data[item.name] }}
+                    </div>
+                    <div class="text-center" *ngIf="['date'].indexOf(item.type) > -1">
+                        {{ data[item.name] }}
+                    </div>
+            </tr>
+        </tbody>
+    </nz-table>
+</div>

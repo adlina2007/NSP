@@ -1,0 +1,16 @@
+
+<nz-layout class="app-layout">
+  <!-- <div class="" style="padding-bottom: 0.86rem;"> -->
+    <div class="base-layer">
+      <app-headerNew style="position: fixed;" (onOpenMenu)="openMenu()" class="Header w-100" (tabTitleTopMenulayout)="ontabTitleTopMenulayoutReceived($event)" />
+      <app-menuNew (onMenuTrigger)="onMenuTrigger($event)" [menuTrigger]="menuTrigger" (tabTitleMenu)="onTabTitleMenuReceived($event)" style="z-index: 99999;"
+        class="bottom-0 left-0 position-fixed right-0 top-0" [ngClass]="{'w-0': menuCollapsed}" />
+    </div>
+    <div class="overlay-layer align-items-right" style="width: 100%!important;">
+      <app-mainNew style="height: 100vm; " (tabTitleW)="onTabTitleReceived($event)" #AppMain />
+    </div>
+  <!-- </div> -->
+  <div class="footer-fixed" aria-label="Fixed footer header">
+    <app-footer></app-footer>
+  </div>
+</nz-layout>

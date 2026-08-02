@@ -1,0 +1,108 @@
+
+<ng-template #filterIcons>
+    
+    <div style="justify-content: space-between;" class="d-flex">
+        <div style="text-align: center;">
+              <span
+    nz-dropdown
+    nzTrigger="click"
+    [nzDropdownMenu]="menu"
+    class="WidgetIcon font-18 pointer"
+  >
+ <icon-set iconKey="threeLine"></icon-set>
+  </span>
+   <nz-dropdown-menu #menu="nzDropdownMenu">
+    <ul nz-menu>
+        <li>
+       <span class="WidgetIcon font-18 pointer" (click)="openModal()"
+                [title]="g[_language.lang].chartOperations">
+                <icon-set iconKey="edit" *ngxPermissionsOnly="['Root']" />
+            </span>
+        </li>
+     <li>
+            <span class="WidgetIcon font-18 pointer mx-1" nz-popconfirm *ngxPermissionsOnly="['Root']"
+                nzPopconfirmTitle="{{g[_language.lang].sureDeleteChart}}" nzPopconfirmPlacement="bottom"
+                (nzOnConfirm)="deleteFilter()">
+                <icon-set iconKey="closeSquare"></icon-set>
+            </span>
+     </li>
+    </ul>
+  </nz-dropdown-menu>
+        </div>
+    </div>
+</ng-template>
+
+<div class="section " *ngIf="widgetItem.filterConfig[0].type=='text'">
+    <div [style]="'min-height:' + (50) + 'px'">
+        <div class="align-items-center d-flex flex-wrap">
+            <label class="flex-grow-1    textwarp-ellipsis " [ngStyle]="{width: (widgetItem.colSpan*80)+'px'}" [nz-tooltip]="widgetItem.title">{{widgetItem.title}}</label>
+            <ng-container *ngTemplateOutlet="filterIcons"></ng-container>
+            <input class="ant-input" type="text" [formControl]="filterValue" />
+        </div>
+
+    </div>
+</div>
+<div class="section" *ngIf="widgetItem.filterConfig[0].type=='number'">
+    <div [style]="'min-height:' + (50) + 'px'">
+        <div class="align-items-center d-flex flex-wrap">
+            <label class="flex-grow-1     textwarp-ellipsis" [ngStyle]="{width: (widgetItem.colSpan*80)+'px'}" [nz-tooltip]="widgetItem.title">{{widgetItem.title}}</label>
+            <ng-container *ngTemplateOutlet="filterIcons"></ng-container>
+            <div class="align-items-center d-flex" style="justify-content: space-between;">
+            <input [formControl]="filterValueFrom" class="ant-input " type="number"
+                placeholder="{{g[_language.lang].from}}" />
+            <input [formControl]="filterValueTo" class="ant-input " type="number"
+                placeholder="{{g[_language.lang].to}}" />
+            </div>
+        </div>
+    </div>
+</div>
+<div class="section" *ngIf="widgetItem.filterConfig[0].type=='Date'">
+    <div [style]="'min-height:' + (50) + 'px'">
+        <div class="align-items-center d-flex flex-wrap">
+            <label class="flex-grow-1     textwarp-ellipsis" [ngStyle]="{width: (widgetItem.colSpan*80)+'px'}" [nz-tooltip]="widgetItem.title">{{widgetItem.title}}</label>
+            <ng-container *ngTemplateOutlet="filterIcons"></ng-container>
+        
+        <div class="align-items-center d-flex" style="justify-content: space-between;">
+            <div style="    margin-right: 2px;">
+                <jalali-date-picker [inputClass]="
+              'ant-input'" placeholder="{{g[_language.lang].from}}" [formControl]="filterValueFrom"
+                    [timeEnable]="false">
+                </jalali-date-picker>
+            </div>
+            <div>
+                <jalali-date-picker [inputClass]="
+            'ant-input'" placeholder="{{g[_language.lang].to}}" [formControl]="filterValueTo"
+                    [timeEnable]="false">
+                </jalali-date-picker>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+<div class="section" *ngIf="widgetItem.filterConfig[0].type=='comboBox'">
+    <div [style]="'min-height:' + (50) + 'px'">
+        <div class="align-items-center d-flex flex-wrap">
+            <label class="flex-grow-1    textwarp-ellipsis " [ngStyle]="{width: (widgetItem.colSpan*80)+'px'}" [nz-tooltip]="widgetItem.title">{{widgetItem.title}}</label>
+            <ng-container *ngTemplateOutlet="filterIcons"></ng-container>
+            <nz-select nzShowSearch nzMode="multiple" nzPlaceHolder="{{g[_language.lang].choose}}" [nzMaxTagCount]="widgetItem.colSpan" 
+                [nzSize]="'default'" [formControl]="filterValue"
+                class="w-100 custom_input  bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+                <nz-option *ngFor="let item of selectData" [nzLabel]="item.Title" [nzValue]="item.value"></nz-option>
+            </nz-select>
+        </div>
+    </div>
+</div>
+<div class="section" *ngIf="widgetItem.filterConfig[0].type=='comboBoxSingle'">
+    <div [style]="'min-height:' + (50) + 'px'">
+        <div class="align-items-center d-flex flex-wrap">
+            <label class="flex-grow-1    textwarp-ellipsis " [ngStyle]="{width: (widgetItem.colSpan*80)+'px'}" [nz-tooltip]="widgetItem.title">{{widgetItem.title}}</label>
+            <ng-container *ngTemplateOutlet="filterIcons"></ng-container>
+            <nz-select nzShowSearch  nzPlaceHolder="{{g[_language.lang].choose}}" [nzMaxTagCount]="widgetItem.colSpan" 
+                [nzSize]="'default'" [formControl]="filterValue"
+                class="w-100 custom_input  bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+                 <nz-option  [nzLabel]="'---'" [nzValue]="''"></nz-option>
+                <nz-option *ngFor="let item of selectData" [nzLabel]="item.Title" [nzValue]="item.value"></nz-option>
+            </nz-select>
+        </div>
+    </div>
+</div>

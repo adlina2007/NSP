@@ -1,0 +1,63 @@
+<div class="w-100 div-content">
+    <br />
+    <h3><strong class="pageLayoutHeader">{{g[_language.lang].Archived}}</strong></h3>
+    <nz-table #nzTable [nzShowPagination]="false" [nzData]="outboxInfo" [nzTotal]="outboxInfo.length"
+        [nzPageSize]="outboxInfo.length" class="rounded">
+        <thead>
+            <tr>
+                <th class="text-center" [nzWidth]="'10'">{{g[_language.lang].row}}</th>
+                <th *ngFor="let item of tableTitles" class="text-center" [nzWidth]="'15'">
+                    {{ g[_language.lang][item.displayName] }}
+                    <nz-filter-trigger *ngIf="item.type != 'action'" [nzDropdownMenu]="userFilterMenu">
+                        <icon-set iconKey="search" iconClass="svg-custom2"></icon-set>
+                    </nz-filter-trigger>
+                    <nz-dropdown-menu #userFilterMenu="nzDropdownMenu">
+                        <div class="ant-table-filter-dropdown">
+                            <div [formGroup]="myForm" class="search-box">
+                                <input type="text" nz-input placeholder="{{ g[_language.lang][item.displayName] }}"
+                                    formControlName="phrase" />
+
+                                <div class="w-100 d-flex justify-content-between">
+                                    <button nz-button nzSize="small" nzType="primary" (click)="getOutbox ()"
+                                        class="search-button bg-base-btn radius-6-px">
+                                        {{g[_language.lang].search}}
+                                    </button>
+
+                                    <button nz-button nzSize="small" (click)="resetFilter()" class="radius-6-px">
+                                        {{g[_language.lang].cancellation}}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </nz-dropdown-menu>
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let data of nzTable.data;let i = index">
+                <td>
+                    <div class="text-center">
+                        {{ i + 1}}
+                    </div>
+                </td>
+                <td *ngFor="let item of tableTitles" [nzLeft]="item.type == 'action'">
+                    <div class="text-center" *ngIf="['string'].indexOf(item.type) > -1">
+                        {{ data[item.name] }}
+                    </div>
+                    <div class="text-center" *ngIf="['date'].indexOf(item.type) > -1">
+                        {{ data[item.name] | toJalali: 'hasTime'}}
+                    </div>
+                    <div class="text-center" *ngIf="item.type == 'action'">
+                        <button (click)="open(data)" nz-button class="m-1 px-2" nz-button nz-tooltip="{{g[_language.lang].open}}" nzTooltipOverlayClassName="numeric-input"
+                            *ngxPermissionsOnly="['Root', 'part.Forms.'+data.formName+'.Read', 'part.Forms.'+data.formName+'.Full']">
+                             <icon-set [iconKey]="'fromSquare'"></icon-set>
+                        </button>
+                        <button nz-button class="m-1 px-2" nz-tooltip="{{g[_language.lang].processHistory}}" nzTooltipOverlayClassName="numeric-input" (click)="openFlowHistory(data)">
+                             <icon-set [iconKey]="'refresh'"></icon-set>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </nz-table>
+</div>

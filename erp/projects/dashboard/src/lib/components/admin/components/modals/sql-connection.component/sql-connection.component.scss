@@ -1,0 +1,9 @@
+
+::ng-deep {
+    .sql-connection-modal {
+        .ant-modal {
+            min-width: 25rem;
+            width: 80% !important;
+        }
+    }
+}

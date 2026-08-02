@@ -1,0 +1,632 @@
+<div style="background-color: transparent;">
+  <div class=" align-items-center d-flex flex-wrap justify-content-between ng-star-inserted toolbox"
+    style="background-color: transparent;margin: 0px;height: auto;padding: 0px;position: sticky !important;top: 0;">
+    <div *ngIf="!fromFlow" class="d-flex d-flex align-items-center d-flex justify-content-start justify-items-center">
+      <button [hidden]="editId == 0  && (this.formMetadataInput?.hasEmail ?? false) == false" type="button"
+        class="  ant-btn-i " (click)="sendEmailModal()" nz-tooltip="{{ g[_language.lang].sendEmail}}"
+        nzTooltipOverlayClassName="numeric-input">
+        <icon-set iconKey="email" iconClass="svg-custom2GV"></icon-set>
+      </button>
+      <ng-container *ngIf="!fromFlow">
+        <ng-container *ngIf="!isSubForm">
+          <ng-container *ngIf="hasCleanForm">
+            <button *ngxPermissionsOnly="['Root','part.Forms.' + formKey + '.Write','part.Forms.' + formKey + '.Full']"
+              nz-button [nzLoading]="loading" type="button" (click)="resetForm()"
+              nz-tooltip="{{ g[_language.lang].newForm}}" nzTooltipOverlayClassName="numeric-input" class=" ant-btn-i">
+              <icon-set iconKey="plus" iconClassStroke="svg-custom2GV"
+                style=" border: 1px solid gray !important; border-radius: 6px; padding: 2px 2px 1px 4px;"></icon-set>
+              <!--  <span> {{g[this._language.lang].newForm}}</span> -->
+            </button>
+          </ng-container>
+
+        </ng-container>
+
+        <ng-container *ngIf="isSubForm">
+          <ng-container *ngIf="appSettings?.hasCleanForm">
+            <button *ngxPermissionsOnly="['Root','part.Forms.' + formKey + '.Write','part.Forms.' + formKey + '.Full']"
+              type="button" (click)="resetForm()" class="ant-btn-i" nz-button
+              nz-tooltip="{{ g[_language.lang].newForm}}" nzTooltipOverlayClassName="numeric-input">
+              <icon-set iconKey="plus" iconClassStroke="svg-custom2GV"
+                style=" border: 1px solid gray !important; border-radius: 6px; padding: 2px 2px 1px 4px;"></icon-set>
+              <!--  <span> {{g[this._language.lang].newForm}}</span> -->
+            </button>
+          </ng-container>
+        </ng-container>
+        <div *ngIf="!isSubForm" [hidden]="editId > 0">
+          <button type="button" (click)="save()" class=" ant-btn-i" nz-button [nzLoading]="loading"
+            *ngxPermissionsOnly="['Root','part.Forms.' + formKey + '.Write','part.Forms.' + formKey + '.Full']"
+            nz-tooltip="{{ g[_language.lang].save}}" nzTooltipOverlayClassName="numeric-input">
+            <icon-set iconKey="saveFlapi" iconClassStroke="svg-customBlueFill"></icon-set>
+            <!--  <span>{{g[this._language.lang].save}}</span> -->
+          </button>
+        </div>
+        <!-- <button type="button" class="  ant-btn-i " (click)="onManageAttachments()"
+          nz-tooltip="{{ g[_language.lang].attachments}}" nzTooltipOverlayClassName="numeric-input">
+          <icon-set iconKey="AttachFile" iconClassStroke="svg-custom2GV"></icon-set>
+        </button> -->
+        <div *ngIf="checkSpecialAccess('part.Forms.' + formKey + '.Write')" [hidden]="!editId">
+          <button *ngxPermissionsOnly="['Root','part.Forms.' + formKey + '.Write','part.Forms.' + formKey + '.Full']"
+            nz-button [nzLoading]="loading" type="button" nz-popconfirm
+            [nzPopconfirmTitle]="g[this._language.lang].sureSavingInformation" (nzOnConfirm)="edit()" class=" ant-btn-i"
+            nz-tooltip="{{ g[_language.lang].save}}" nzTooltipOverlayClassName="numeric-input">
+            <icon-set iconKey="saveFlapi" iconClassStroke="svg-customBlueFill"></icon-set>
+            <!--  <span>{{g[this._language.lang].save}}</span> -->
+          </button>
+        </div>
+        <ng-container *ngIf="!isSubForm">
+          <div *ngIf="hasCopyRecord&&!fromFlow" [hidden]="!editId">
+            <button nz-button [nzLoading]="loading" (click)="save()" type="button"
+              nzTooltipOverlayClassName="numeric-input" class=" ant-btn-i"
+              *ngxPermissionsOnly="['Root','part.Forms.' + formKey + '.Copy','part.Forms.' + formKey + '.Full']"
+              nz-tooltip="{{ g[_language.lang].saveNew}}" nzTooltipOverlayClassName="numeric-input">
+              <icon-set iconKey="saveNewFlapi" iconClass="svg-customBlueFill"></icon-set>
+              <!--  <span>{{g[this._language.lang].saveNew}} </span> -->
+            </button>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="isSubForm">
+
+          <button type="button" (click)="getFormTemplate()" class=" ant-btn-i  " [hidden]="editId == 0" nz-button
+            *ngxPermissionsOnly="['Root','part.Forms.' + formKey + '.Write', 'part.Forms.' + formKey + '.Full']"
+            nz-tooltip="{{ g[_language.lang].showFormPrinter}}" nzTooltipOverlayClassName="numeric-input">
+            <icon-set iconKey="print" iconClass="svg-custom2GV" />
+            <!-- <span> {{g[this._language.lang].showFormPrinter}}</span> -->
+          </button>
+          <button [hidden]="editId == 0" nzType="primary" type="button" nz-popconfirm
+            [nzPopconfirmTitle]="g[this._language.lang].sureSavingInformation" (nzOnConfirm)="edit()"
+            class=" ant-btn-i  " nz-button
+            *ngxPermissionsOnly="['Root','part.Forms.' + formKey + '.Write','part.Forms.' + formKey + '.Full']"
+            nz-tooltip="{{ g[_language.lang].edit}}" nzTooltipOverlayClassName="numeric-input">
+            <icon-set iconKey="editForm" iconClass="svg-custom2GV"></icon-set>
+            <!--  <span> {{g[this._language.lang].edit}}</span> -->
+          </button>
+          <ng-container *ngIf="appSettings?.hasCopyRecord">
+            <button [hidden]="editId == 0" nzType="primary" type="button" (click)="save()" class="ant-btn-i"
+              *ngxPermissionsOnly="['Root','part.Forms.' + formKey + '.Copy','part.Forms.' + formKey + '.Full' ]"
+              nz-tooltip="{{ g[_language.lang].saveNew}}" nzTooltipOverlayClassName="numeric-input" nz-button>
+              <icon-set iconKey="saveNewFlapi" iconClass="svg-customBlueFill"></icon-set>
+              <!--  <span> {{g[this._language.lang].saveNew}}</span> -->
+            </button>
+          </ng-container>
+          <button [hidden]="editId > 0" nzType="primary" type="button" (click)="save()" class="ant-btn-i"
+            *ngxPermissionsOnly="['Root','part.Forms.' + formKey + '.Write','part.Forms.' + formKey + '.Full']"
+            nz-tooltip="{{ g[_language.lang].save}}" nzTooltipOverlayClassName="numeric-input" nz-button>
+            <icon-set iconKey="saveFlapi" iconClass="svg-customBlueFill"></icon-set>
+            <!--  <span>{{g[this._language.lang].save}}</span> -->
+          </button>
+        </ng-container>
+      </ng-container>
+      <!-- //not crud -->
+      <div class="d-flex d-flex align-items-center d-flex justify-content-end justify-items-center">
+        <!-- form Link -->
+        <div *ngFor="let section of formSections | keyvalue" [ngStyle]="{ order: section.value[0].sectionPriority }"
+          class="d-flex">
+          <nz-form-item *ngFor="let item of getSectionLinks(section.value)"
+            [hidden]="item.showByFormControl && handelShowValue(item.showByValue,myForm.controls[item.showByFormControl]?.value, item)">
+            <button class="ant-btn-i" *ngIf="item.formControlType=='link'" nz-button (click)="formLinkClick(item)"
+              nz-tooltip="{{item.labelTitle}}" nzTooltipOverlayClassName="numeric-input">
+              <icon-set iconKey="{{item.icon}}" height="20px" width="20px"></icon-set>
+            </button>
+          </nz-form-item>
+        </div>
+        <!-- attachment -->
+        <button type="button" class="  ant-btn-i " (click)="onManageAttachments()"
+          nz-tooltip="{{ g[_language.lang].attachments}}" nzTooltipOverlayClassName="numeric-input">
+          <icon-set iconKey="AttachFile" iconClassStroke="svg-custom2GV"></icon-set>
+        </button>
+        <!-- print -->
+        <ng-container *ngIf="isSubForm">
+          <button type="button" (click)="getFormTemplate()" class=" ant-btn-i  " [hidden]="editId == 0" nz-button
+            *ngxPermissionsOnly="['Root','part.Forms.' + formKey + '.Write', 'part.Forms.' + formKey + '.Full']"
+            nz-tooltip="{{ g[_language.lang].showFormPrinter}}" nzTooltipOverlayClassName="numeric-input">
+            <icon-set iconKey="print" iconClass="svg-custom2GV" />
+            <!-- <span> {{g[this._language.lang].showFormPrinter}}</span> -->
+          </button>
+
+          <!-- <button *ngIf="editId == 0" type="button" class="  ant-btn-i " (click)="sendEmailModal()"
+          nz-tooltip="{{ g[_language.lang].sendEmail}}" nzTooltipOverlayClassName="numeric-input">
+          <icon-set iconKey="email" iconClass="svg-custom2GV"></icon-set>
+        </button> -->
+
+        </ng-container>
+        <nz-select *ngIf="flowProcessId?.length > 0 && selfRefFlow"
+          class="col-12 col-md-6 col-lg-3 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+          [(ngModel)]="selectedRoleName" [nzMode]="'multiple'">
+          <nz-option nzCustomContent [nzLabel]="item.roleName" [nzValue]="item.roleName" *ngFor="let item of roles"
+            class="direction-rtl text-start">
+            {{item.roleName}}</nz-option>
+        </nz-select>
+        <!-- send -->
+        <ng-container *ngIf="(flowProcessId?.length > 0||formMetadataInput?.workFlowCode)&&editId>0">
+          <button nzType="primary" type="button" nz-popconfirm nz-button
+            nzPopconfirmTitle="{{g[this._language.lang].sureStartingProcess}}"
+            (nzOnConfirm)="startFlow(formMetadataInput.workFlowCode?formMetadataInput.workFlowCode:null)"
+            class=" ant-btn-i  " nz-tooltip="{{ g[_language.lang].send}}" nzTooltipOverlayClassName="numeric-input">
+            <icon-set iconKey="send" iconClass="svg-custom2GV" heigth="20" width="20"></icon-set>
+            <!--  <span> {{g[this._language.lang].send}}</span> -->
+          </button>
+        </ng-container>
+        <ng-container *ngIf="fromFlow && !modalData.outbox">
+          <span class="d-none">
+            flowProcessId: {{flowProcessId}} ; {{flowProcessId?.toString().length > 0}}
+            selfRefFlow: {{selfRefFlow}}
+          </span>
+          <nz-select *ngIf="flowProcessId?.toString().length > 0 && selfRefFlow"
+            class="col-12 col-md-6 col-lg-3 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+            [(ngModel)]="selectedRoleName" [nzMode]="'multiple'">
+            <nz-option nzCustomContent [nzLabel]="item.roleName" [nzValue]="item.roleName" *ngFor="let item of roles"
+              class="direction-rtl text-start">
+              {{item.roleName}}</nz-option>
+          </nz-select>
+          <!-- RejectForEdit -->
+          <button *ngxPermissionsOnly="['Root','part.Forms.' + formKey + '.Write','part.Forms.' + formKey + '.Full' ]"
+            nzType="primary" type="button" nz-popconfirm [nzPopconfirmTitle]="commentTemp" nz-button
+            (nzOnConfirm)="rejectForEditFlow()" class="" nz-tooltip="{{ g[_language.lang].RejectForEdit}}"
+            nzTooltipOverlayClassName="numeric-input">
+            <icon-set *ngIf="!hasSignCheck" iconKey="redo" iconClass="svg-custom2GV"></icon-set>
+            <span class="mx-2">{{g[this._language.lang].RejectForEdit}}</span>
+            <span *ngIf="hasSignCheck">{{g[this._language.lang].finalSignature}}</span>
+            <ng-container [ngTemplateOutlet]="commentTemp" [ngTemplateOutletContext]="{}">
+              <ng-template #commentTemp>
+                <div class=" comment-container">
+                  <span>{{g[this._language.lang].sureRequestRejectForEdit}}</span>
+                  <input type="text" [(ngModel)]="flowComment" nz-input
+                    class=" custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  " />
+                </div>
+              </ng-template>
+            </ng-container>
+          </button>
+          <ng-container *ngIf="!hasSignCheck">
+            <button *ngxPermissionsOnly="['Root','part.Forms.' + formKey + '.Write','part.Forms.' + formKey + '.Full' ]"
+              nzType="primary" nzDanger type="button" nz-popconfirm [nzPopconfirmTitle]="commentTemp"
+              (nzOnConfirm)="rejectFlow()" class="" nz-button nz-tooltip="{{ g[_language.lang].requestRejection}}"
+              nzTooltipOverlayClassName="numeric-input">
+              <icon-set iconKey="DeleteAccess" iconClass="svg-custom2FillGV"></icon-set>
+              <span class="mx-2">{{g[this._language.lang].requestRejection}}</span>
+              <ng-container [ngTemplateOutlet]="commentTemp" [ngTemplateOutletContext]="{}">
+                <ng-template #commentTemp>
+                  <div class=" comment-container">
+                    <span>{{g[this._language.lang].sureRejectRequest}}</span>
+                    <input type="text" [(ngModel)]="flowComment" nz-input
+                      class="custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  " />
+                  </div>
+                </ng-template>
+              </ng-container>
+            </button>
+          </ng-container>
+          <button *ngxPermissionsOnly="['Root','part.Forms.' + formKey + '.Write','part.Forms.' + formKey + '.Full']"
+            nzType="primary" type="button" nz-popconfirm [nzPopconfirmTitle]="commentTemp" style=" width: auto;"
+            (nzOnConfirm)="approveFlow()" class="" nz-button nz-tooltip="{{ g[_language.lang].confirmation}}"
+            nzTooltipOverlayClassName="numeric-input">
+            <icon-set *ngIf="!hasSignCheck" iconKey="ConfirmAccess" iconClass="svg-custom2GV"></icon-set>
+            <span class="mx-2"> {{g[this._language.lang].confirmation}}</span>
+            <span *ngIf="hasSignCheck"> {{g[this._language.lang].finalSignature}}</span>
+            <ng-container [ngTemplateOutlet]="commentTemp" [ngTemplateOutletContext]="{}">
+              <ng-template #commentTemp>
+                <div class="w-100 comment-container">
+                  <span style="   width: 75px;">{{g[this._language.lang].sureRequestApproved}}</span>
+                  <input type="text" [(ngModel)]="flowComment" nz-input
+                    class=" custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  " />
+                </div>
+              </ng-template>
+            </ng-container>
+          </button>
+        </ng-container>
+      </div>
+    </div>
+
+    <div *ngIf="showValidationErrors" class="w-100 d-flex align-items-center justify-content-center text-danger">
+      {{g[this._language.lang].correctErrorsTryAgain}}
+    </div>
+
+    <nz-spin [nzSpinning]="loading">
+      <form [formGroup]="myForm" class="d-flex flex-column " style="background: transparent;">
+        <div
+          class="example justify-content-center align-items-center d-flex h-100-vh z-99999 top-0 right-0 left-0 position-fixed bg-spin"
+          *ngIf="showSpinner">
+          <nz-spin nzSimple [nzSize]="'large'"></nz-spin>
+        </div>
+        <nz-collapse nzAccordion *ngFor="let section of formSections | keyvalue"
+          [ngStyle]="{ order: section.value[0].sectionPriority }">
+          <nz-collapse-panel [nzHeader]="expandedIcon" [nzActive]="section.key? true : false">
+            <ng-template #expandedIcon>
+              <div class="d-flex justify-content-between w-100 ">
+                <div class="d-flex flex-grow-1">
+                  <icon-set
+                    iconKey="{{!section.value[0].sectionIcon || section.value[0].sectionIcon == 'null'? '': section.value[0].sectionIcon}}"
+                    iconClass="svg-custom4"></icon-set>&nbsp;
+                  <p class="  p-1" style="transform: translateY(-4px);">{{!section.key || section.key == 'null'? '':
+                    section.key}}</p>
+                </div>
+              </div>
+            </ng-template>
+            <nz-form-item *ngFor="let item of getSectionFields(section.value,false)"
+              class="mb-0 px-1 flex-column {{ item.cssClass }} "
+              [hidden]="item.showByFormControl && handelShowValue(item.showByValue,myForm.controls[item.showByFormControl]?.value, item)">
+              <span *ngIf="item.fieldDescription" class="mt-1 font-bold field-description text-center">{{
+                item.fieldDescription | bind : clearFieldFormats() }}</span>
+              <div class="d-flex align-items-center w-100">
+                <nz-form-control *ngIf="item.formControlType != 'bit'" class="text-center overflow-x-auto flex-grow-1"
+                  input-format [inputFormat]="getInputFormat(item)" [inputPattern]="getInputPatern(item)">
+                  <input formnovalidate="getInputFormat(item)" [pattern]="getInputPatern(item)"
+                    [style.direction]="item.cssClass.indexOf('ltr')>-1 ? 'ltr' : 'rtl'"
+                    (ngModelChange)="selectChange($event, item)" nz-input *ngIf=" 
+              (item.formControlType.startsWith('nvarchar')||
+                item.formControlType == 'varchar' ||
+                getInputFormat(item) == 'Money') && 
+                item.formControlType != 'autocomplete'&&
+                !item.dependentTo&&
+              item.columnLength >= 0 &&
+              item.columnLength <= 801
+            " nz-input type="text" formControlName="{{ item.formControlName }}"
+                    class="w-100 test custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                    [ngClass]="{
+              'invalid-control':
+                myForm.controls[item.formControlName]?.invalid &&
+                showValidationErrors
+            }" [maxlength]="
+             item.formControlType.startsWith('nvarchar')
+                ? item.columnLength / 2
+                : item.formControlType == 'varchar'
+                ? item.columnLength
+                : null
+            " (change)="toggle($event, item)" />
+                  <textarea (change)="toggle($event, item)"
+                    [style.direction]="item.cssClass.indexOf('ltr')>-1 ? 'ltr' : 'rtl'"
+                    class="custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-start IRANSansWebFaNumBold IRANSansFaNum-placeholder    "
+                    (ngModelChange)="selectChange($event, item)" *ngIf="
+              (item.formControlType.startsWith('nvarchar') ||
+                item.formControlType == 'varchar') &&
+              (item.columnLength > 801 || item.columnLength == -1)&&( getInputFormat(item) != 'Signecher')
+            " nz-input formControlName="{{ item.formControlName }}" [ngClass]="{
+              'invalid-control':
+                myForm.controls[item.formControlName]?.invalid &&
+                showValidationErrors
+            }" [maxlength]="
+              item.columnLength > -1
+                ?item.formControlType.startsWith('nvarchar')
+                  ? item.columnLength / 2
+                  : item.columnLength
+                : 99999999
+            ">
+              </textarea>
+                  <ck-editor formControlName="{{ item.formControlName }}" [FormData]="getValueForEditor(myForm)"
+                    [FormName]="item.formControlName"
+                    *ngIf="(['editor'].indexOf(item.formControlType) > -1)"></ck-editor>
+                  <input [pattern]="getInputPatern(item)"
+                    [style.direction]="item.cssClass.indexOf('ltr')>-1 ? 'ltr' : 'rtl'" nz-input *ngIf="
+              [
+                'int',
+                'bigint',
+                'smallint',
+                'tinyint',
+                'float',
+                'decimal'
+              ].indexOf(item.formControlType) > -1 &&
+              item.dependentTo == null &&
+              getInputFormat(item) != 'Money'
+            " nz-input type="number" formControlName="{{ item.formControlName }}"
+                    class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                    [ngClass]="{
+              'invalid-control':
+                myForm.controls[item.formControlName]?.invalid &&
+                showValidationErrors
+            }" (change)="toggle($event, item)" />
+                  <div class="w-100 d-flex" *ngIf="item.formControlType == 'list'">
+                    <input formControlName="{{ item.formControlName }}" class="d-none">
+                    <app-grid-select class="w-100" [options]="dependents[item.formControlName]"
+                      [isReadOnly]="item.isReadOnly" [displayValue]="item.dependentField"
+                      [displayProperty]="item.dependentDisplay" [placeholder]="''"
+                      [gridValue]="myForm.controls[item.formControlName].value" [multiple]="false"
+                      (selectionChange)="onSelectTable($event,item)"></app-grid-select>
+                  </div>
+                  <div class="w-100 d-flex" *ngIf="item.formControlType == 'listMultiple'">
+                    <input formControlName="{{ item.formControlName }}" class="d-none">
+                    <app-grid-select class="w-100" [options]="dependents[item.formControlName]"
+                      [isReadOnly]="item.isReadOnly" [displayValue]="item.dependentField"
+                      [displayProperty]="item.dependentDisplay" [placeholder]="'Select multiple fromTable '"
+                      [gridValue]="myForm.controls[item.formControlName].value" [multiple]="true"
+                      (selectionChange)="onSelectTableMultiple($event,item)"></app-grid-select>
+                  </div>
+                  <div class="w-100 d-flex" *ngIf="item.formControlType == 'autocomplete'">
+                    <input placeholder="input here" nz-input formControlName="{{ item.formControlName }}"
+                      [style.direction]="item.cssClass.indexOf('ltr')>-1 ? 'ltr' : 'rtl'" [nzAutocomplete]="auto"
+                      placeholder="{{ g[_language.lang].search}}" #autocompleteInput
+                      class="w-100 test custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                      (input)="autocompleteInput.value && filterAutocompleteOptions(item.formControlName, autocompleteInput.value)" />
+                    <nz-autocomplete #auto>
+                      <nz-auto-option
+                        *ngFor="let x of getFilteredOptions(item.formControlName, autocompleteInput?.value)"
+                        [nzValue]="x[item.dependentField]" [nzLabel]="x[item.dependentDisplay]">
+                        {{x[item.dependentDisplay]}}
+                      </nz-auto-option>
+                    </nz-autocomplete>
+                  </div>
+                  <div class="w-100 d-flex" *ngIf="item.formControlType == 'radio'">
+                    <nz-radio-group formControlName="{{ item.formControlName }}"
+                      (ngModelChange)="selectChange($event, item)">
+                      <label *ngFor="let x of dependents[item.formControlName]" nz-radio
+                        [nzValue]="x[item.dependentField] + '***' + x[item.dependentDisplay]" [ngClass]="{
+                  disabled:
+                    myForm.controls[item.formControlName].status == 'DISABLED',
+                  'ant-radio-checked':
+                    myForm.controls[item.formControlName].value ==
+                    x[item.dependentField]
+                }" [ngModel]="
+                  myForm.controls[item.formControlName].value ==
+                  x[item.dependentField]
+                " [ngModelOptions]="{ standalone: true }">{{ x[item.dependentDisplay] }}</label>
+                    </nz-radio-group>
+                  </div>
+                  <div class="w-100 d-flex" *ngIf="
+              item.formControlType == 'gis' || item.formControlType == 'polygan'
+            ">
+                    <nz-input-group class="radius-12-px flex-grow-1">
+                      <input [style.direction]="item.cssClass.indexOf('ltr')>-1 ? 'ltr' : 'rtl'"
+                        [pattern]="getInputPatern(item)" formControlName="{{ item.formControlName }}" value=""
+                        class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                        [ngClass]="{
+                  'invalid-control':
+                    myForm.controls[item.formControlName]?.invalid &&
+                    showValidationErrors
+                }" type="text" nz-input readonly (click)="showModalMap(item.formControlName, item.formControlType)" />
+                    </nz-input-group>
+                    <button class="btn btn-danger" (click)="emptyMap(item.formControlName)" style="margin-right: 5px;">
+                      <icon-set iconKey="close" />
+                    </button>
+                  </div>
+                  <div class="w-100 d-flex flex-wrap" (ngModelChange)="selectChange($event, item)" *ngIf="
+          ((item.formControlType.startsWith('nvarchar') || item.formControlType == 'varchar')&&( getInputFormat(item) == 'Signecher')&&(item.columnLength > 801 || item.columnLength == -1))
+        ">
+                    <div class="d-flex flex-column">
+                      <img width="100px" height="100px"
+                        [ngClass]="{ 'invalid-control': myForm.controls[item.formControlName]?.invalid && showValidationErrors}"
+                        [src]="getSignecher(myForm.controls[item.formControlName].value)|| '../../../../../assets/icons/sign-1.png'"
+                        alt="" />
+
+                      <button *ngIf="!getSignecher(myForm.controls[item.formControlName].value)" class="btn btn-primary"
+                        (click)="signecher(item.formControlName)">{{g[this._language.lang].signecher}}</button>
+                      <button *ngIf="getSignecher(myForm.controls[item.formControlName].value)" class="btn btn-danger"
+                        (click)="removeSignecher(item.formControlName)">{{g[this._language.lang].signecherRemove}}</button>
+                    </div>
+                  </div>
+                  <nz-input-group class="radius-12-px d-flex flex-column align-items-center"
+                    *ngIf="item.formControlType == 'percent'">
+                    <input [style.direction]="item.cssClass.indexOf('ltr')>-1 ? 'ltr' : 'rtl'"
+                      (input)="handelProgress($event, item.formControlName)" value="{{
+              myForm.controls[item.formControlName].value * 100 | toFixed : 1
+            }}" class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                      [ngClass]="{
+              'invalid-control':
+                myForm.controls[item.formControlName]?.invalid &&
+                showValidationErrors
+            }" type="range" min="0" step="0.1" max="100" [value]="0" />
+                    <input nz-input [style.direction]="item.cssClass.indexOf('ltr')>-1 ? 'ltr' : 'rtl'"
+                      class=" w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                      type="number" [value]="myForm.controls[item.formControlName].value * 100 | toFixed : 1"
+                      (change)="handelProgress($event, item.formControlName)" step="0.1"
+                      [ngClass]="{'invalid-control': myForm.controls[item.formControlName]?.invalid && showValidationErrors}" />
+                    <input class="d-none" type="text" formControlName="{{ item.formControlName }}" />
+                  </nz-input-group>
+                  <nz-select nzShowSearch (nzOpenChange)="overlayOpen()" (ngModelChange)="selectChange($event, item)"
+                    *ngIf="
+            item.dependentTo != null &&
+            [
+              'int',
+              'bigint',
+              'smallint',
+              'tinyint',
+              'nvarchar',
+              'uniqueidentifier'
+            ].indexOf(item.formControlType) > -1 &&
+            !item.dependentGroup
+          " formControlName="{{ item.formControlName }}"
+                    class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                    [ngClass]="{
+            'invalid-control':
+              myForm.controls[item.formControlName]?.invalid &&
+              showValidationErrors
+          }">
+                    <nz-option nzValue="{{null}}" nzLabel="------" aria-selected="true"></nz-option>
+                    <nz-option *ngFor="let x of dependents[item.formControlName]" nzValue="{{
+              x[item.dependentField] + '***' + x[item.dependentDisplay]
+            }}" nzLabel="{{ x[item.dependentDisplay] }}"></nz-option>
+                  </nz-select>
+                  <nz-select nzShowSearch (nzOpenChange)="overlayOpen()" (ngModelChange)="selectChange($event, item)"
+                    *ngIf="
+            item.dependentTo != null &&
+            [
+              'int',
+              'bigint',
+              'smallint',
+              'tinyint',
+              'uniqueidentifier'
+            ].indexOf(item.formControlType) > -1 &&
+            item.dependentGroup
+          " formControlName="{{ item.formControlName }}"
+                    class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                    [ngClass]="{
+            'invalid-control':
+              myForm.controls[item.formControlName]?.invalid &&
+              showValidationErrors
+          }">
+                    <nz-option [nzValue]="null" nzLabel="------" aria-selected="true"></nz-option>
+                    <nz-option-group *ngFor="let group of dependents[item.formControlName]"
+                      nzLabel="{{group.key == 'undefined' ? g[this._language.lang].other : group.key }}">
+                      <nz-option *ngFor="let x of group.value" nzValue="{{
+                x[item.dependentField] + '***' + x[item.dependentDisplay]
+              }}" nzLabel="{{ x[item.dependentDisplay] }}"></nz-option>
+                    </nz-option-group>
+                  </nz-select>
+                  <div class="d-flex" *ngIf="item.formControlType == 'json'">
+                    <ng-container *ngFor="let value of dependentsData">
+                      <div class="d-flex flex-column flex-grow-1">
+                        <span class="ms-2 mt-2 mb-0 text-start"> {{ value.EntityTitle }}</span>
+                        <nz-select nzShowSearch (nzOpenChange)="overlayOpen()"
+                          (ngModelChange)="selectChange($event, item)" [(ngModel)]="ngModelBindings[value.EntityName]"
+                          [ngModelOptions]="{standalone: true}"
+                          class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder font-14">
+                          <nz-option [nzValue]="null" nzLabel="------" aria-selected="true"></nz-option>
+                          <nz-option *ngFor="let x of value.JsonResult "
+                            nzValue="{{x.Id + '***' + value.TypeId + '***' + value.EntityName+'***'+x.Title}}"
+                            nzLabel="{{ x.Title }}"></nz-option>
+                        </nz-select>
+                      </div>
+                    </ng-container>
+                  </div>
+                  <nz-select [nzMode]="'multiple'" (nzOpenChange)="overlayOpen()" *ngIf="
+              item.dependentTo != null && item.formControlType == 'multiselect' && item.formControlName != 'SelfId'
+            " formControlName="{{ item.formControlName }}"
+                    class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                    [ngClass]="{
+              'invalid-control':
+                myForm.controls[item.formControlName]?.invalid &&
+                showValidationErrors
+            }">
+                    <nz-option *ngFor="let x of dependents[item.formControlName]" nzValue="{{ x[item.dependentField] }}"
+                      nzLabel="{{ x[item.dependentDisplay] }}"></nz-option>
+                  </nz-select>
+                  <matrix *ngIf="item.formControlType == 'matrix'" [matrixName]="item.dependentTo" [parentId]="editId"
+                    [saveHandler]="saveMatrixCommand" [refresh]="refreshMatrixCommand"
+                    (matrixFormula)="matrixFormula()">
+                  </matrix>
+                  <div class="w-100 d-flex" *ngIf="item.formControlType == 'file'">
+                    <label [nz-tooltip]="getUploaderTitle(item).allowedTypes" for="{{ item.formControlName }}"
+                      nzTooltipOverlayClassName="numeric-input" class="pointer btn btn-1 text-white   flex-grow-1"
+                      [ngClass]="{
+                'invalid-control':
+                  myForm.controls[item.formControlName]?.invalid &&
+                  showValidationErrors,
+                disabled:
+                  myForm.controls[item.formControlName].status == 'DISABLED'
+              }">
+                      <span>{{ getUploaderTitle(item).title }}</span>
+                      <input type="file" id="{{ item.formControlName }}" formControlName="{{ item.formControlName }}"
+                        class="d-none" (change)="uploadChange($event, item)" />
+                    </label>
+                    <span *ngxPermissionsOnly="[
+                'Root',
+                'part.Forms.' + formKey + '.Write',
+                'part.Forms.' + formKey + '.Full'
+              ]">
+                      <button *ngIf="
+                  getUploaderTitle(item).hasFile &&
+                  myForm.controls[item.formControlName].status != 'DISABLED' 
+                " class="btn btn-outline-danger mx-2 h-100" nz-popconfirm
+                        nzPopconfirmTitle="{{g[this._language.lang].SureDeleteFile}}" (nzOnConfirm)="removeFile(item)"
+                        nz-tooltip="{{g[this._language.lang].deleteFile}}" nzTooltipOverlayClassName="numeric-input">
+                        <icon-set iconKey="delete" iconClass="svg-customFillRed" [width]="'20px'" [height]="'20px'" />
+                      </button>
+                    </span>
+
+                    <button *ngIf="getUploaderTitle(item).hasFile" class="btn btn-outline-secondary"
+                      (click)="viewFile(item)" nz-tooltip="{{g[this._language.lang].displayFile}}"
+                      nzTooltipOverlayClassName="numeric-input">
+                      <icon-set iconKey="Eye" iconClass="svg-custom2GV" />
+                    </button>
+                  </div>
+                  <div *ngIf="['date'].indexOf(item.formControlType) > -1 && getInputFormat(item) == 'Gregorian'">
+                    <!-- <span>date Gregorian</span> -->
+                    <input (dateTimeChange)="dateChanged(item)" [min]="minDateValue(item,true)"
+                      [max]="maxDateValue(item,true)" [owlDateTime]="dt" [owlDateTimeTrigger]="dt"
+                      formControlName="{{ item.formControlName }}"
+                      class="ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  " />
+                    <owl-date-time #dt [pickerType]="'calendar'"></owl-date-time>
+                  </div>
+                  <div *ngIf="[ 'datetime'].indexOf(item.formControlType) > -1&& getInputFormat(item) == 'Gregorian'">
+                    <input (dateTimeChange)="dateChanged(item)" [min]="minDateValue(item,true)"
+                      [max]="maxDateValue(item,true)" [owlDateTime]="dt1" [owlDateTimeTrigger]="dt1"
+                      formControlName="{{ item.formControlName }}"
+                      class="ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  " />
+                    <owl-date-time #dt1></owl-date-time>
+                  </div>
+                  <jalali-date-picker
+                    *ngIf="(['date', 'datetime'].indexOf(item.formControlType) > -1)&& getInputFormat(item) == 'Jalali'"
+                    (ngModelChange)="dateSelect($event, item)" (afterChange)="dateChanged(item)"
+                    [timeEnable]="['datetime'].indexOf(item.formControlType) > -1" [dateMax]="maxDateValue(item,false)"
+                    [dateMin]="minDateValue(item,false)"
+                    [inputClass]="( myForm.controls[item.formControlName]?.invalid &&
+              showValidationErrors)? 'ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder   invalid-control':
+              'ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder   '"
+                    formControlName="{{ item.formControlName }}">
+                  </jalali-date-picker>
+                  <!-- [tempStatus]="formTempStatus" -->
+                  <sub-form *ngIf="item.formControlType == 'grid'" [specialAccesses]="specialAccesses"
+                    [formKey]="item.dependentTo" [parentId]="editId" (closeSubForm)="closeSubForm($event)"
+                    (openSubForm)="openSubForm($event)" [readonly]="this.modalData?.outbox"
+                    [parentEntityName]="formKey"></sub-form>
+
+                  <nz-mention *ngIf="item.formControlType == 'mention'" (nzOnSelect)="suggestionChanged($event, item)"
+                    [nzSuggestions]="getSuggesions(item.formControlName)" id="mention_{{item.formControlName}}" nz-input
+                    class="custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-start IRANSansWebFaNumBold IRANSansFaNum-placeholder"
+                    nzOverlayClassName="mention-overlay">
+                    <textarea rows="1" nzMentionTrigger formControlName="{{ item.formControlName }}"
+                      [style.direction]="item.cssClass.indexOf('ltr')>-1 ? 'ltr' : 'rtl'">
+                  </textarea>
+                  </nz-mention>
+
+                  <nz-form-label *ngIf="item.formControlType!='link' && item.labelTitle?.trim()?.length > 0"
+                    class="m-0 pb-0 text-start" [ngClass]="{'floated': !!myForm.controls[item.formControlName]?.value 
+                    || item.formControlType == 'radio' || item.formControlType == 'file'
+                    || item.formControlType == 'editor' || item.formControlType == 'json'
+                     || item.formControlType == 'grid' || item.formControlType == 'percent'}">
+                    <icon-set [iconKey]="item.icon" *ngIf="item.icon"></icon-set>
+                    <span class="mt-2 mb-0" [ngClass]="{'is-required': isRequired(item)}"> {{ item.labelTitle }}</span>
+                  </nz-form-label>
+                </nz-form-control>
+                <button class="btn btn-sm btn-outline-primery ms-2" *ngIf="checkIsSubForm(item.formula)"
+                  (click)="prepareFormulaFields(true)">
+                  <icon-set iconKey="refresh" iconClass="svg-custom2GV" [width]="'18px'" [height]="'18px'"></icon-set>
+                  {{g[_language.lang].refresh}}
+                </button>
+              </div>
+              <div class="" *ngIf="item.formControlType == 'bit'">
+                <div class="d-flex align-items-center">
+                  <nz-form-label class="m-0 pb-0 text-start me-1">
+                    <icon-set [iconKey]="item.icon" *ngIf="item.icon"></icon-set>
+                    <span class="mt-2 mb-0"> {{ item.labelTitle }}</span>
+                  </nz-form-label>
+                  <nz-switch [nzCheckedChildren]="g[_language.lang].yes" [nzUnCheckedChildren]="g[_language.lang].no"
+                    [title] formControlName="{{ item.formControlName }}" [nzSize]="'small'" [ngClass]="{
+                  'invalid-control':
+                    myForm.controls[item.formControlName]?.invalid &&
+                    showValidationErrors
+                }"></nz-switch>
+                </div>
+              </div>
+
+            </nz-form-item>
+            <h6 class="col-12 font-12 mt-3 pt-3 px-3" *ngIf="section.value[0]?.sectionDescription?.length > 0">
+              {{ section.value[0].sectionDescription }}
+            </h6>
+            <nz-tabset *ngIf="formMetadataInput?.subFormInTab">
+              <nz-tab *ngFor="let item of getSectionFields(section.value,true)" [nzTitle]="item.labelTitle"
+                class="{{item.cssClass}}"
+                [nzDisabled]="item.showByFormControl && handelShowValue(item.showByValue,myForm.controls[item.showByFormControl].value, item)">
+                <!-- [tempStatus]="formTempStatus" -->
+                <sub-form *ngIf="item.formControlType == 'grid'" [specialAccesses]="specialAccesses"
+                  [formKey]="item.dependentTo" [parentId]="editId" (closeSubForm)="closeSubForm($event)"
+                  (openSubForm)="openSubForm($event)" [readonly]="this.modalData?.outbox"
+                  [parentEntityName]="formKey"></sub-form>
+              </nz-tab>
+            </nz-tabset>
+          </nz-collapse-panel>
+        </nz-collapse>
+      </form>
+    </nz-spin>
+
+    <nz-modal [(nzVisible)]="uploading" nzTitle="uploading..." [nzFooter]="null" (nzOnCancel)="modalClose()">
+      <ng-container *nzModalContent>
+        <upload-progress-form [fileName]="currentUploadingFileName"
+          [percent]="currentUploadingPercent"></upload-progress-form>
+      </ng-container>
+    </nz-modal>
+    <nz-modal nzWidth="90vw" nzTitle="{{g[this._language.lang].map}}" [(nzVisible)]="showMap" (nzOnCancel)="mapCancel()"
+      (nzOnOk)="mapOk()">
+      <div>
+        <ng-container *nzModalContent>
+          <gis-map [initialState]="inputLocation" [mood]="mapMood" [strPoly]="inputPolygan"></gis-map>
+        </ng-container>
+      </div>
+    </nz-modal>
+  </div>

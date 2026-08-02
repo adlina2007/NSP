@@ -1,0 +1,11 @@
+::ng-deep {
+.childAccess{
+    margin: 0px !important;
+    padding: 0px !important;
+    font-size: 11px;}
+    .role_users_crud_modal_page {
+        .ant-modal {
+            min-width: 80vw;
+        }
+    }
+}

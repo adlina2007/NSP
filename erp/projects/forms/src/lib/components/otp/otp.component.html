@@ -1,0 +1,38 @@
+<p>otp works!</p>
+<div class="w-100">
+    <form class="d-flex flex-wrap direction" [formGroup]="myForm">
+        <div class="row w-100" style="padding: 0px 10px 0px 10px;">
+            <div class="row w-100" style="padding-right: 10px;">
+                <div class=" col-md-12 p-1">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                            <span>{{g[_language.lang].code}}</span>
+                        </nz-form-label>
+                        <nz-form-control [nzSpan]="24" class="text-center">
+                            <input id="title" formControlName="code"
+                                class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                                [ngClass]="{'invalid-control': myForm.controls['code'].invalid}" />
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+            </div>
+        </div>
+    </form>
+    <!-- *nzModalFooter -->
+    <div class="w-100 d-flex align-items-center mt-5 div-footer">
+        <button nz-button nzType="primary" type="submit" (click)="save(false)" *ngIf="!isEdit" [nzLoading]="loading"
+            class="btn btn-1Main   btn-primary mx-2 radius-10-px color1">
+             <icon-set iconKey="SaveMain" iconClass="svg-custom2BTNMain"></icon-set>&nbsp;
+            <span class="  text-white"> {{g[_language.lang].save}} </span>
+        </button>
+        <button type="button" class="btn btn-1Main btn-primary mx-2 radius-10-px" (click)="save(true)" *ngIf="isEdit">
+            <icon-set iconKey="edit"></icon-set>&nbsp;
+            {{g[_language.lang].edit}}
+        </button>
+        <button nz-button nzType="link" type="button" (click)="destroyModal(true)"
+            class="btn btn-1   btn-primary mx-2 radius-10-px color1">
+            <icon-set iconKey="cancel"></icon-set>&nbsp;
+            <span class=""> {{g[_language.lang].cancellation}} </span>
+        </button>
+    </div>
+</div>

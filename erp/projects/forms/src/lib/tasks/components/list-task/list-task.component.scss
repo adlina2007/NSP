@@ -1,0 +1,33 @@
+::ng-deep {
+  .task_crud_modal_page {
+    .ant-modal {
+       width: 100%;
+      min-width: 75rem;
+    }
+  }
+
+  .ant-modal .ant-modal-footer button {
+    display: none;
+  }
+}
+
+thead.ant-table-thead {
+  font-size: 0.8rem !important;
+}
+
+// .ant-table-thead {
+//   font-size: 11px;
+// }
+//**********************
+th.resizable {
+  position: relative;
+}
+th.resizable .resizer {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+  user-select: none;
+}

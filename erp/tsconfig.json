@@ -1,0 +1,74 @@
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "paths": {
+      "administration": [
+        "./dist/administration"
+      ],
+      "archive": [
+        "./dist/archive"
+      ],
+      "auth": [
+        "./dist/auth"
+      ],
+      "chat": [
+        "./dist/chat"
+      ],
+      "common-modules": [
+        "./dist/common-modules"
+      ],
+      "common-services": [
+        "./dist/common-services"
+      ],
+      "dashboard": [
+        "./dist/dashboard"
+      ],
+      "financial": [
+        "./dist/financial"
+      ],
+      "forms": [
+        "./dist/forms"
+      ],
+      "layout": [
+        "./dist/layout"
+      ],
+      "shareAdminAuthDashboard": [
+        "./dist/share-admin-auth-dashboard"
+      ],
+      "shareFormsArchive": [
+        "./dist/share-forms-archive"
+      ],
+      "shareFormsFinancial": [
+        "./dist/share-forms-financial"
+      ],
+      "workflows": [
+        "./dist/workflows"
+      ]
+    },
+    "outDir": "./dist/out-tsc",
+    "strict": true,
+    "strictNullChecks": false,
+    "strictPropertyInitialization": false,
+    "noImplicitAny": false,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "experimentalDecorators": true,
+    "moduleResolution": "bundler",
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "ES2022"
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  }
+}

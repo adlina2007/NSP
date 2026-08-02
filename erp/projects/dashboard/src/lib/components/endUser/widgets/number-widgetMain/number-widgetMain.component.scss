@@ -1,0 +1,10 @@
+::ng-deep {
+    .h-1{
+        height: 100px !important;
+    }
+    .textwarp-num{
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+    }
+}

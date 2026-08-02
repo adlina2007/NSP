@@ -1,0 +1,20 @@
+<nz-steps [nzCurrent]="index" (nzIndexChange)="onIndexChange($event)">
+  <nz-step nzTitle="{{g[_language.lang].createTable}}"></nz-step>
+  <nz-step nzTitle="{{g[_language.lang].setting}}"></nz-step>
+  <nz-step nzTitle="{{g[_language.lang].uploader}}" [nzDisabled]="disable"></nz-step>
+  <nz-step nzTitle="{{g[_language.lang].chart}}" [nzDisabled]="disable"></nz-step>
+</nz-steps>
+<br />
+<div class="steps-content p-4 div-content" *ngIf="index==0">
+  <createUdt (IndexItemEvent)="onIndexChange($event)" (TableNameEvent)="onTableNameChange($event)"
+    [tableName]="tableName"  [parentEntityName]="nzModalData?.parentEntityName"></createUdt>
+</div>
+<div class="steps-content p-4 " *ngIf="index==1">
+  <fieldConfigSetting [entityName]="tableName" (fieldInfo)="field($event)"></fieldConfigSetting>
+</div>
+<div class="steps-content p-4  div-content" *ngIf="index==2">
+  <uploder [entityName]="tableName" [fieldInfo]="fieldInfo"></uploder>
+</div>
+<div class="steps-content p-4  div-content" *ngIf="index==3">
+  <form-chart [entityName]="tableName"></form-chart>
+</div>

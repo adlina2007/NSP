@@ -1,0 +1,155 @@
+<!-- <div *ngIf="events.length>0" class="eventsPanel col-4"
+    style="width: 400px;height: auto;margin: 0px;top: 5px;margin-top: 0px;">
+    <div class="justify-content-center align-items-center d-flex  flex-wrap" style="    padding-bottom: 10px;">
+        <div class="col-3 justify-content-center" style="direction: ltr; padding-left: 5px;">
+            <img [src]="eventsFiles[0]?.eventId== events[0]?.CFG_event_Id? eventsFiles[0]?.fileUrl : '../../../../../../../src/assets/image/white-patina2.jpg'"
+                alt="image preview" class="w-auto" style="max-width: 100%;"
+                *ngIf="['jpg', 'png', 'tiff', 'gif', 'jpeg'].indexOf(fileType.toLowerCase()) > -1">
+        </div>
+        <div class="col-9  justify-content-end" style="margin-bottom: 5px;">
+            <div class="col-12  justify-content-center align-items-center">
+                <span style="color: #6d7280; font-size: 1rem; cursor: pointer;"
+                    (click)="openModal(events.length>0 ?  events[0] : '0')">
+                    <span style="font-weight: bold;">{{events[0]?.title}}</span>
+                    {{events[0]?.eventText| slice:0:60}}</span>
+            </div>
+            <div class="col-12" style="font-size: 0.7rem; color: #6f7280;">{{events[0]?.eventTime | relativeTime}}
+            </div>
+        </div>
+    </div>
+    <div class="justify-content-center align-items-center d-flex  flex-wrap" style="    padding-bottom: 10px;">
+        <div class="col-3 justify-content-center" style="direction: ltr; padding-left: 5px;">
+            <img [src]="eventsFiles[1]?.eventId== events[1]?.CFG_event_Id ? eventsFiles[1]?.fileUrl : ''"
+                alt="image preview" class="w-auto" style="max-width: 100%;"
+                *ngIf="['jpg', 'png', 'tiff', 'gif', 'jpeg'].indexOf(fileType.toLowerCase()) > -1">
+        </div>
+        <div class="col-9  justify-content-end" style="margin-bottom: 5px;">
+            <div class="col-12  justify-content-center align-items-center">
+                <span style="color: #6d7280; font-size: 1rem; cursor: pointer;"
+                    (click)="events.length>0 ?  events[1] : '0'">
+                    <span style="font-weight: bold;">{{events[1]?.title}}</span>
+                    {{events[1]?.eventText| slice:0:60}}</span>
+            </div>
+            <div class="col-12" style="font-size: 0.7rem; color: #6f7280;">{{events[1]?.eventTime | relativeTime}}
+            </div>
+        </div>
+    </div>
+    <div class="justify-content-center align-items-center d-flex  flex-wrap" style="    padding-bottom: 10px;">
+        <div class="col-3 justify-content-center" style="direction: ltr; padding-left: 5px;">
+            <img [src]="eventsFiles[2]?.eventId== events[2]?.CFG_event_Id? eventsFiles[2]?.fileUrl : ''"
+                alt="image preview" class="w-auto" style="max-width: 100%;"
+                *ngIf="['jpg', 'png', 'tiff', 'gif', 'jpeg'].indexOf(fileType.toLowerCase()) > -1">
+        </div>
+        <div class="col-9  justify-content-end" style="margin-bottom: 5px;">
+            <div class="col-12  justify-content-center align-items-center">
+                <span style="color: #6d7280; font-size: 1rem; cursor: pointer;"
+                    (click)="events.length>0 ?  events[2] : '0'">
+                    <span style="font-weight: bold;">{{events[2]?.title}}</span>
+                    {{events[2]?.eventText| slice:0:60}}</span>
+            </div>
+            <div class="col-12" style="font-size: 0.7rem; color: #6f7280;">{{events[2]?.eventTime | relativeTime}}
+            </div>
+        </div>
+    </div>
+    <div *ngIf="events.length>3" class="pointer" style="padding: 10px;" (click)="openListModal()"> ...</div>
+</div> -->
+<div *ngIf="eventsWithFile.length>0" class="eventsPanel col-4"
+    style="width: 400px;height: auto;margin: 0px;top: 5px;margin-top: 0px;">
+    <div class="justify-content-center align-items-center d-flex  flex-wrap" style="    padding-bottom: 10px;">
+        <div class="col-3 justify-content-center" style="direction: ltr; padding-left: 5px;">
+            <img [src]="eventsWithFile[0]?.fileUrl"
+                alt="image preview" class="w-auto" style="max-width: 100%;"
+                *ngIf="['jpg', 'png', 'tiff', 'gif', 'jpeg'].indexOf(fileType.toLowerCase()) > -1">
+        </div>
+        <div class="col-9  justify-content-end" style="margin-bottom: 5px;">
+            <div class="col-12  justify-content-center align-items-center">
+                <span style="color: #6d7280; font-size: 1rem; cursor: pointer;"
+                    (click)="openModal(eventsWithFile.length>0 ?  eventsWithFile[0] : '0')">
+                    <span style="font-weight: bold;">{{eventsWithFile[0]?.title}}</span>
+                    {{eventsWithFile[0]?.eventText| slice:0:60}}</span>
+            </div>
+            <div class="col-12" style="font-size: 0.7rem; color: #6f7280;">{{eventsWithFile[0]?.eventTime | relativeTime}}
+            </div>
+        </div>
+    </div>
+    <div class="justify-content-center align-items-center d-flex  flex-wrap" style="    padding-bottom: 10px;">
+        <div class="col-3 justify-content-center" style="direction: ltr; padding-left: 5px;">
+            <img [src]="eventsWithFile[1].fileUrl"
+                alt="image preview" class="w-auto" style="max-width: 100%;"
+                *ngIf="['jpg', 'png', 'tiff', 'gif', 'jpeg'].indexOf(fileType.toLowerCase()) > -1">
+        </div>
+        <div class="col-9  justify-content-end" style="margin-bottom: 5px;">
+            <div class="col-12  justify-content-center align-items-center">
+                <span style="color: #6d7280; font-size: 1rem; cursor: pointer;"
+                    (click)="eventsWithFile.length>0 ?  eventsWithFile[1] : '0'">
+                    <span style="font-weight: bold;">{{eventsWithFile[1]?.title}}</span>
+                    {{eventsWithFile[1]?.eventText| slice:0:60}}</span>
+            </div>
+            <div class="col-12" style="font-size: 0.7rem; color: #6f7280;">{{eventsWithFile[1]?.eventTime | relativeTime}}
+            </div>
+        </div>
+    </div>
+    <div class="justify-content-center align-items-center d-flex  flex-wrap" style="    padding-bottom: 10px;">
+        <div class="col-3 justify-content-center" style="direction: ltr; padding-left: 5px;">
+            <img [src]="eventsWithFile[2]?.fileUrl"
+                alt="image preview" class="w-auto" style="max-width: 100%;"
+                *ngIf="['jpg', 'png', 'tiff', 'gif', 'jpeg'].indexOf(fileType.toLowerCase()) > -1">
+        </div>
+        <div class="col-9  justify-content-end" style="margin-bottom: 5px;">
+            <div class="col-12  justify-content-center align-items-center">
+                <span style="color: #6d7280; font-size: 1rem; cursor: pointer;"
+                    (click)="eventsWithFile.length>0 ?  eventsWithFile[2] : '0'">
+                    <span style="font-weight: bold;">{{events[2]?.title}}</span>
+                    {{eventsWithFile[2]?.eventText| slice:0:60}}</span>
+            </div>
+            <div class="col-12" style="font-size: 0.7rem; color: #6f7280;">{{eventsWithFile[2]?.eventTime | relativeTime}}
+            </div>
+        </div>
+    </div>
+    <div *ngIf="eventsWithFile.length>3" class="pointer" style="padding: 10px;" (click)="openListModal()"> ...</div>
+</div>
+<nz-modal [(nzVisible)]="ListEventModalVisible" nzTitle="{{g[_language.lang].event}}"
+    (nzOnCancel)="ListModalLoockupClose()" [nzFooter]="'    '">
+    <ng-container *nzModalContent>
+        <div *ngFor="let widgetItem of eventsWithFile; let i = index" style="padding: 10px; margin: 5px;">
+            <div class="justify-content-center align-items-center d-flex  flex-wrap">
+                <div class="col-3 justify-content-center" style="direction: ltr; padding-left: 5px;">
+                    <img [src]="widgetItem.fileUrl"
+                        alt="image preview" class="w-auto" style="max-width: 100%;"
+                        *ngIf="['jpg', 'png', 'tiff', 'gif', 'jpeg'].indexOf(fileType.toLowerCase()) > -1">
+                </div>
+                <div class="col-9  justify-content-end" style="margin-bottom: 5px;">
+                    <div class="col-12  justify-content-center align-items-center">
+                        <span style="color: #6d7280; font-size: 1rem; cursor: pointer;" (click)="openModal(widgetItem)">
+                            <span style="font-weight: bold;">{{widgetItem.title}}</span>
+                            {{widgetItem.eventText| slice:0:60}}</span>
+                    </div>
+                    <div class="col-12" style="font-size: 0.7rem; color: #6f7280;">{{widgetItem.eventTime |
+                        relativeTime}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+</nz-modal>
+<nz-modal [(nzVisible)]="EventModalVisible" nzTitle="{{g[_language.lang].event}}" (nzOnCancel)="modalLoockupClose()"
+    [nzFooter]="'    '">
+    <ng-container *nzModalContent>
+        <div class="col-12  justify-content-between flex-row flex-wrap">
+            <div class="col-md-12 col-sm-12 col-12 d-flex">
+                <div class="col-6 justify-content-center" style="direction: ltr; padding-left: 5px;">
+                    <img [src]="WidgetfileUrl" alt="image preview" class="w-auto" style="max-width: 100%;"
+                        *ngIf="['jpg', 'png', 'tiff', 'gif', 'jpeg'].indexOf(fileType.toLowerCase()) > -1">
+                </div>
+                <div class="col-6">
+                    <span style="font-size: large;">{{title}}</span>
+                </div>
+            </div>
+            <div class="col-md-12 col-sm-12 col-12">
+                <div class="col-11">
+                    <span>{{eventText}} </span>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+</nz-modal>

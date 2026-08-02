@@ -1,0 +1,67 @@
+<div class="Footer d-flex flex-wrap justify-content-between">
+    <div class="justify-content-end d-flex">
+       <!-- for test -->
+       
+       
+       
+        <div>
+            <div class="align-items-center d-flex">
+                <span style="padding-left: 5px;padding-right: 5px;">
+                    <!-- <span class="lableColor">{{g[_Language.lang].company}}</span> : -->
+                    <span class="dataColor">{{companyName}}</span>
+                </span>
+                <a nz-dropdown [nzDropdownMenu]="company"
+                    style="border-right: 1px solid #E5E7EB; border-left: 1px solid #E5E7EB;    height: 22px;padding: 2px 4px 2px 4px;">
+                    <icon-set iconKey="upflash" iconClass="svg-customHeader"></icon-set>
+                </a>
+            </div>
+            <nz-dropdown-menu #company="nzDropdownMenu" class=" mx-2">
+                <ul nz-menu>
+                    <li nz-menu-item [ngClass]="c.ORG_Company_Id==selectedCompanyId? 'bg-info':''"
+                        *ngFor="let c of companyListAll">
+                        <i (click)="companyClick(c.ORG_Company_Id)"><span>{{c.Title}}</span></i>
+                    </li>
+                </ul>
+            </nz-dropdown-menu>
+        </div>
+        <div>
+            <div class="align-items-center d-flex">
+                <span style="padding-left: 5px;padding-right: 5px;">
+                    <span class="lableColor">{{g[_Language.lang].fiscalYear}}</span> :
+                    <span class="dataColor">{{fiscalYearName}}</span>
+                </span>
+                <a nz-dropdown [nzDropdownMenu]="FiscalYear" style="
+    border-right: 1px solid #E5E7EB;
+    border-left: 1px solid #E5E7EB;    height: 22px;padding: 2px 4px 2px 4px;
+">
+                    <icon-set iconKey="upflash" iconClass="svg-customHeader"></icon-set>
+                </a>
+            </div>
+            <nz-dropdown-menu #FiscalYear="nzDropdownMenu" class=" mx-2">
+                <ul nz-menu>
+                    <li nz-menu-item *ngFor="let item of fiscalYearList"
+                        [ngClass]="item.CFG_CodeStractureYear_Id==selectedYearId? 'bg-info':''"><i
+                            (click)="FiscalYearClick(item.CFG_CodeStractureYear_Id)"><span>{{item.FiscalYear}}</span></i>
+                    </li>
+                </ul>
+            </nz-dropdown-menu>
+        </div>
+    </div>
+    <div class="align-content-center align-items-center">
+        <versionNew class="" />
+    </div>
+    <div class="d-flex align-items-center">
+        <span class="me-2">
+            <icon-set iconKey="dateFooter" iconClass="svg-customHeader"></icon-set>
+            <span class="lableColor"> {{g[_Language.lang].date}}</span>: <span class="dataColor">{{ persianDate
+                }}</span>
+
+        </span><span style="width: 5px;"></span>
+        <span class="me-2">
+            <icon-set iconKey="clockFooter" iconClass="svg-customHeader"></icon-set>
+            <span class="lableColor"> {{g[_Language.lang].clock}}</span>: <span class="dataColor">{{persianTime}}</span>
+        </span>
+        <!-- <app-analog-clockNew [size]="26"></app-analog-clockNew> -->
+    </div>
+
+</div>

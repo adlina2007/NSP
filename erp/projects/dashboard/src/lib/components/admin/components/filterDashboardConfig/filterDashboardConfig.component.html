@@ -1,0 +1,33 @@
+<div class="col-md-3 col-12 d-flex align-items-end justify-content-start">
+  <div class="col-11">
+    <label>{{g[_language.lang].connectToFilter}}</label>
+    <nz-select nzShowSearch class="w-100" nzPlaceHolder="{{g[_language.lang].choose}}" [formControl]="filterNameControl"
+      (ngModelChange)="setFilterLName($event)">
+      <nz-option *ngFor="let item of filter"
+        [nzLabel]="item.filterConfig[0].widgetType? item.filterConfig[0].name +' (' +g[_language.lang].privateFilter +')':item.filterConfig[0].name"
+        [nzValue]="item.filterConfig[0].id"></nz-option>
+    </nz-select>
+  </div>
+</div>
+<div class="col-md-3 col-12">
+  <div class="col-11">
+    <label>{{g[_language.lang].relatedFilterField}}</label>
+    <nz-select nzShowSearch class="w-100" nzPlaceHolder="{{g[_language.lang].choose}}" *ngIf="field!=null"
+      [formControl]="filterFieldControl" (ngModelChange)="setFilterField($event)">
+      <nz-option *ngFor="let item of field" [nzLabel]=" item.columnDescription" [nzValue]="item.columnName">
+      </nz-option>
+    </nz-select>
+    <input nz-input class="w-100" placeholder="{{g[_language.lang].choose}}" *ngIf="field==null"
+      [formControl]="filterFieldControl" (ngModelChange)="setFilterField($event)">
+    
+    
+  </div>
+</div>
+<div class="col-12 col-md-3 flex-column">
+  <label class="w-100">{{g[_language.lang].shamsi}}</label>
+  <nz-switch [nzCheckedChildren]="g[_language.lang].yes" [nzUnCheckedChildren]="g[_language.lang].no"
+    [formControl]="filterCultureControl" [nzSize]="'small'" (ngModelChange)="setFilterCulture($event)"></nz-switch>
+</div>
+<div class="col-md-2">
+  <button class="btn btn-danger" (click)="remove()">{{g[_language.lang].removeTheFilter}} </button>
+</div>

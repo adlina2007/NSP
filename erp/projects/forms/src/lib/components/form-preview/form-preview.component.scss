@@ -1,0 +1,8 @@
+::ng-deep {
+    .comment-container {
+        display: none;
+    }
+    .ant-popover-message .comment-container {
+        display: block;
+    }
+}

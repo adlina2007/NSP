@@ -1,0 +1,35 @@
+<!-- <section class="d-flex flex-wrap overflow-x-auto">
+    <input [disabled]="loading" type="file" (change)="fileUploaded($event)">
+    <button nz-button type="button" [nzLoading]="loading" class="btn btn-1   btn-primary mx-2 radius-10-px color1" (click)="downloadTemplFile()">download temp excel</button>
+    <button nz-button type="button" [nzLoading]="loading" class="btn btn-1   btn-primary mx-2 radius-10-px color1" (click)="send()">send</button>
+
+    <table *ngIf="columns.length > 0" class="mt-2">
+        <thead>
+            <tr class="border-top border-bottom">
+                <td *ngFor="let c of columns; let i = index" class="border-end border-start p-2">
+                    <select [(ngModel)]="columnMaps[i]">
+                        <option [value]="'---'">---</option>
+                        <option *ngFor="let t of formFields" [value]="t.key">{{t.value}}</option>
+                    </select>
+                </td>
+            </tr>
+            <tr class="border-top border-bottom">
+                <th class="border-end border-start p-2" *ngFor="let col of columns">{{col}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="border-top border-bottom">
+                <td *ngFor="let c of columns; let i = index" class="border-end border-start p-2">
+                    <select [(ngModel)]="dataTypes[i]">
+                        <option *ngFor="let t of systemTypes" [value]="t">{{t}}</option>
+                    </select>
+                </td>
+            </tr>
+            <tr *ngFor="let item of dataValues" class="border-top border-bottom p-2">
+                <td *ngFor="let c of item" class="border-end border-start">
+                    <span>{{c}}</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section> -->

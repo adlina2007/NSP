@@ -1,0 +1,154 @@
+::ng-deep {
+    .role_users_crud_modal_page {
+        .ant-modal {
+            min-width: 80vw;
+        }
+    }
+.direction-rtl {
+    direction: rtl;
+    text-align: right;
+}
+
+.search-container {
+    margin-bottom: 1.43rem;
+    
+    .form-control {
+        max-width: 21.43rem;
+        border-radius: 0.42rem;
+    }
+}
+
+.grouped-view {
+    .resource-group {
+        margin-bottom: 2.14rem;
+        
+        .resource-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 0.86rem 1.43rem;
+            border-radius: 0.57rem;
+            margin-bottom: 1.07rem;
+            
+            h6 {
+                margin: 0;
+                font-weight: 600;
+                color: #ffffff;
+                font-size: 1.15rem;
+            }
+            
+            .resource-count {
+                font-size: 0.86rem;
+                color: rgba(255, 255, 255, 0.9);
+                background: rgba(255, 255, 255, 0.2);
+                padding: 3.5rem 0.7rem;
+                border-radius: 1.43rem;
+            }
+        }
+        
+        // Table styling with  font size
+        .ant-table {
+            font-size: 1.15rem;
+            border-radius: 0.57rem;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            
+            th, td {
+                font-size: 1.15rem;
+                padding: 0.86rem 1.15rem;
+            }
+            
+            th {
+                font-weight: 600;
+                background-color: #fafafa;
+                border-bottom: 2px solid #e8e8e8;
+            }
+            
+            td {
+                vertical-align: middle;
+            }
+            
+            code {
+                background-color: #f5f5f5;
+                padding: 3.5rem 0.7rem;
+                border-radius: 3.5rem;
+                font-size: 1rem;
+                color: #d63384;
+                font-weight: 500;
+            }
+        }
+        
+        // Pagination styling
+        .ant-pagination {
+            font-size: 1rem;
+            margin-top: 1.15rem;
+            
+            li, a, .ant-pagination-item-link {
+                font-size: 1rem;
+            }
+            
+            .ant-pagination-item-active {
+                background-color: #007B77;
+                border-color: #007B77;
+                
+                a {
+                    color: white;
+                }
+            }
+        }
+    }
+}
+
+// Switch styling
+.ant-switch {
+    &.ant-switch-checked {
+        background-color: #007B77;
+    }
+}
+
+// Loading spinner
+.text-center {
+    text-align: center;
+}
+
+// Spacing utilities
+.mt-2 { margin-top: 0.57rem; }
+.mt-4 { margin-top: 23.5rem; }
+.mt-5 { margin-top: 32px; }
+.mb-0 { margin-bottom: 0; }
+.mb-4 { margin-bottom: 23.5rem; }
+.m-2 { margin: 0.57rem; }
+.mx-2 { margin-left: 0.57rem; margin-right: 0.57rem; }
+.p-5 { padding: 40px; }
+
+// Border radius utilities
+.radius-6-px { border-radius: 0.42rem; }
+.radius-10-px { border-radius: 0.7rem; }
+.radius-100-px { border-radius: 100px; }
+
+// Other utilities
+.no-shadow {
+    box-shadow: none;
+}
+
+.text-007B77 {
+    color: #007B77;
+}
+
+.d-flex {
+    display: flex;
+}
+
+.align-items-center {
+    align-items: center;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.w-50 {
+    width: 50%;
+}
+}

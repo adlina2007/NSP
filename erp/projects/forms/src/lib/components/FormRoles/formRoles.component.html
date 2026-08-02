@@ -1,0 +1,29 @@
+<div class="layout-container d-flex">
+    <!-- Sidebar -->
+    <div class="sidebar" [ngStyle]="{
+      width: isCollapsed ? '60px' : '200px',
+      transition: 'width 0.3s'
+    }">
+        <button nz-button nzType="primary" (click)="toggleCollapsed()">
+            <i [ngClass]="isCollapsed ? 'fa fa-indent' : 'fa fa-dedent'"></i>
+             <!-- <ng-container *ngIf="isCollapsed"><icon-set iconKey="table" iconClass="svg-custom2h"></icon-set></ng-container>
+             <ng-container *ngIf="!isCollapsed"><icon-set iconKey="table" iconClass="svg-custom2h"></icon-set></ng-container> -->
+            
+        </button>
+
+        <ul nz-menu nzMode="inline" nzTheme="light" [nzInlineCollapsed]="isCollapsed">
+            <li *ngFor="let item of entityNameList" nz-menu-item nz-tooltip nzTooltipPlacement="right" (click)="changeEntity(item.entityName)"
+                [nzTooltipTitle]="isCollapsed ? '{{item.entityName}}' : ''">
+                <span *ngIf="!isCollapsed">{{item.entityName}}</span>
+                <!-- <i *ngIf="isCollapsed" class="fa fa-folder"></i> -->
+                <icon-set *ngIf="isCollapsed" iconKey="folder" iconClass="svg-custom2h"></icon-set>
+            </li>
+
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content flex-grow-1 p-3 ms-3">
+       <app-renderer [formKey]="entityName" *ngIf="entityName"></app-renderer>
+    </div>
+</div>

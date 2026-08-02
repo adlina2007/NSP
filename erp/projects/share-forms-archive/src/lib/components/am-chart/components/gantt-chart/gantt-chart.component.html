@@ -1,0 +1,10 @@
+<!-- <div id="chartdiv-{{config.id}}" style="width: 100%; height: 500px;"></div> -->
+
+<nz-card class="radius-bottom-12- bg-color2 shadow rounded-2 text-center" [nzCover]="chartTemplate">
+    <nz-card-meta nzTitle="{{config.title || config.title}}" nzDescription="{{config.caption}}"></nz-card-meta>
+</nz-card>
+<ng-template #chartTemplate>
+    <section dir="ltr">            
+        <div [style]="'min-height:' + (config.rowSpan * 90) + 'px'+'; '+ 'background-color:'+configLevelBackGroundColor" class="chart-div rounded-2"  id="chartdiv-{{config.id}}"></div>
+    </section>
+</ng-template>

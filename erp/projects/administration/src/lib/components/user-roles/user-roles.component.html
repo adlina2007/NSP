@@ -1,0 +1,93 @@
+<div class="w-100">
+    <h4 class="text-start mt-2 direction-rtl">{{g[_language.lang].RolesMrMs}} {{nzModalData.user.firstname}}
+        {{nzModalData.user.lastname}}</h4>
+
+    <form [formGroup]="myForm">
+        <!-- Add search input -->
+        <div class="search-container mb-3">
+            <input type="text" 
+                   class="role-search-input" 
+                   placeholder="{{g[_language.lang].role}}"
+                   [(ngModel)]="searchText"
+                   [ngModelOptions]="{standalone: true}"
+                   (input)="filterRoles()"
+                   autocomplete="off">
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <div class="table-container">
+            <nz-table #basicTable [nzData]="filteredDataSource" [nzFrontPagination]="false" [nzScroll]="{ y: '400px' }" class="mt-3">
+                <thead>
+                    <tr>
+                        <th class="text-center" style="width: 80px">{{g[_language.lang].select}}</th>
+                        <th class="text-center" style="width: auto">{{g[_language.lang].role}}</th>
+                        <th class="text-center" style="width: 100px">{{g[_language.lang].default}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of filteredDataSource">
+                        <td class="text-center" style="width: 80px">
+                            <input type="checkbox" id="role_{{item.id}}" class="bg-F8F7F3"
+                                (change)="selectRoleChange(item, $event)" [checked]="item.checked" />
+                        </td>
+                        <td class="text-start" style="width: auto">
+                            <label class="m-0 pb-0 pointer" for="role_{{item.id}}" (click)="roleClick(item, $event)">
+                                {{item.localizedName}} ({{item.roleName}})
+                            </label>
+                        </td>
+                        <td class="text-center" style="width: 100px">
+                            <label class="radio-container">
+                                <input type="radio" name="defaultRole" [value]="item.id" [checked]="selectedRole==item.id?true:false"
+                                    (change)="onDefaultRoleChange(item)" [disabled]="!item.checked">
+                                <span class="radio-mark"></span>
+                            </label>
+                        </td>
+                    </tr>
+                </tbody>
+            </nz-table>
+        </div>
+
+        <!-- بخش شعبه -->
+        <nz-form-item *ngIf="this.isBranch" class="mb-0 mt-3 mx-1 pl-2 pr-2 align-items-center">
+            <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                <span>{{g[_language.lang].userActivityBranch}}</span>
+            </nz-form-label>
+            <nz-form-control [nzSpan]="24" class="text-center">
+                <select formControlName="branch" nz-input placeholder="g[_language.lang].userActivityBranch"
+                    class="w-100 ant-input custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder">
+                    <option [value]="0">{{g[_language.lang].selectAnItem}}</option>
+                    <option *ngFor="let item of branches" [value]="item.id">{{item.name}}</option>
+                </select>
+            </nz-form-control>
+        </nz-form-item>
+
+        <!-- بخش پروژه -->
+        <nz-form-item *ngIf="this.isProject" class="w-100 mb-0 mt-3 mx-1 pl-2 pr-2 align-items-center">
+            <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                <span>{{g[_language.lang].userActivityProject}}</span>
+            </nz-form-label>
+            <nz-form-control [nzSpan]="24" class="text-center">
+                <nz-select nzMode="multiple" #project formControlName="project">
+                    <nz-option *ngFor="let item of projects" [nzValue]="item" [nzLabel]="item.projectName"
+                        class="direction-rtl text-start">
+                    </nz-option>
+                </nz-select>
+            </nz-form-control>
+        </nz-form-item>
+    </form>
+
+    <!-- فوتر مودال -->
+    <div class="w-100 d-flex align-items-center mt-5" *nzModalFooter>
+        <button nz-button nzType="link" type="button" (click)="destroyModal(true)"
+            class="no-shadow radius-100-px d-flex align-items-center m-2 btn-1">
+            <icon-set iconKey="cancel"></icon-set>&nbsp;
+            <span class="text-007B77">{{g[_language.lang].cancellation}}</span>
+        </button>
+
+        <button nz-button nzType="primary" type="submit" (click)="save()"
+            class="btn btn-1Main btn-primary mx-2 radius-10-px color1">
+            <icon-set iconKey="SaveMain" iconClass="svg-custom2BTNMain"></icon-set>&nbsp;
+            <span>{{g[_language.lang].confirmation}}</span>
+        </button>
+    </div>
+</div>

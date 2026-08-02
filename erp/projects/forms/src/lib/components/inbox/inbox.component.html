@@ -1,0 +1,161 @@
+<div class="w-100">   
+   <!-- [nzNoResult]="'داده‌ای برای نمایش وجود ندارد'" [nzNoResult]="emptyTemplate"-->
+  <nz-table
+    #nzTableRef="nzTable"
+    nzBordered
+    #nzTable
+    nzTableLayout="fixed"
+    [nzShowPagination]="true"
+    [nzData]="inboxInfo"
+    nzFrontPagination="false"
+    [nzTotal]="totalRecords"
+    [nzPaginationPosition]="'bottom'"
+    [nzShowSizeChanger]="'false'"
+    [nzPageSize]="15"
+    [nzPageSize]="pageSize"
+    [nzPageIndex]="pageIndex"
+    (nzPageIndexChange)="changeIndex($event)"
+    class="w-100 mt-2 ant-table-custom rounded"
+    [nzLoading]="loading"
+
+    
+    
+  >
+    <thead>
+      <tr>
+        <th class="text-center" style="width: 10px">
+          {{ g[_language.lang].row }}
+        </th>
+        <th
+          style="width: 30px"
+          class="resizable text-center"
+          (mousedown)="initResize($event, item.name)"
+          *ngFor="let item of tableTitles"
+        >
+          {{ g[_language.lang][item.displayName] }}
+          <nz-filter-trigger
+            *ngIf="item.type != 'action'"
+            [nzDropdownMenu]="userFilterMenu"
+          >
+            <icon-set
+              [iconKey]="iconKeys.filterWithSearch"
+              iconClass="svg-custom4"
+            />
+          </nz-filter-trigger>
+          <nz-dropdown-menu #userFilterMenu="nzDropdownMenu">
+            <div class="ant-table-filter-dropdown">
+              <div [formGroup]="myForm" class="search-box">
+                <input
+                  type="text"
+                  nz-input
+                  placeholder="{{ item.displayName }}"
+                  formControlName="phrase"
+                />
+                <div class="w-100 d-flex justify-content-between">
+                  <button
+                    nz-button
+                    nzSize="small"
+                    nzType="primary"
+                    (click)="getInbox(10, 1)"
+                    class="search-button bg-base-btn radius-6-px"
+                  >
+                    {{ g[_language.lang].search }}
+                  </button>
+                  <button
+                    nz-button
+                    nzSize="small"
+                    (click)="resetFilter()"
+                    class="radius-6-px"
+                  >
+                    {{ g[_language.lang].cancellation }}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </nz-dropdown-menu>
+          <span
+            class="resizer"
+            (mousedown)="initResize($event, item.name)"
+          ></span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr
+        *ngFor="let data of nzTable.data; let i = index"
+        [ngClass]="{ 'seen-class': !data.isSeen }"
+      >
+        <td>
+          <div class="text-center">
+            {{ pageSize * (pageIndex - 1) + i + 1 }}
+          </div>
+        </td>
+        <td *ngFor="let item of tableTitles" [nzLeft]="item.type == 'action'">
+          <div class="text-center" *ngIf="['string'].indexOf(item.type) > -1">
+            {{ data[item.name] }}
+          </div>
+          <div class="text-center" *ngIf="['date'].indexOf(item.type) > -1">
+            {{ data[item.name] | toJalali: "hasTime" }}
+          </div>
+          <div class="text-center" *ngIf="item.type == 'action'">
+            <button
+              (click)="open(data)"
+              nz-button
+              class="m-1 px-2"
+              nz-button
+              nz-tooltip="{{ g[_language.lang].open }}"
+              nzTooltipOverlayClassName="numeric-input"
+              nzPopconfirmOverlayClassName="PopconfirmOverlay"
+              nzPopconfirmOverlayStyle="color:white"
+              *ngxPermissionsOnly="[
+                'Root',
+                'part.Forms.' + data.formName + '.Write',
+                'part.Forms.' + data.formName + '.Full',
+              ]"
+            >
+              <icon-set [iconKey]="'fromSquare'"></icon-set>
+            </button>
+            <button nz-button class="m-1 px-2" *ngIf="data.description?.length > 0"
+              nz-tooltip="{{ data.description }}" nzTooltipOverlayClassName="numeric-input"
+              nzPopconfirmOverlayClassName="PopconfirmOverlay">
+              <icon-set
+                [iconKey]="iconKeys.comments"
+                iconClass="svg-custom2"
+              ></icon-set>
+            </button>
+            <button
+              nz-button
+              class="m-1 px-2"
+              nz-tooltip="{{ g[_language.lang].processHistory }}"
+              (click)="openFlowHistory(data)"
+              nzTooltipOverlayClassName="numeric-input"
+            >
+              <icon-set
+                [iconKey]="'refresh'"
+                iconClass="svg-custom2h"
+              ></icon-set>
+            </button>
+            <button
+              *ngIf="previewTemplates[data.formName]?.fileName?.length > 0"
+              type="button"
+              nz-button
+              class="m-1 px-2"
+              nz-tooltip="{{ g[_language.lang].show }}"
+              nzTooltipOverlayClassName="numeric-input"
+              (click)="openPreview(data)"
+            >
+              <icon-set [iconKey]="'Eye'"></icon-set>
+            </button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+  <ng-template #emptyTemplate>
+  <div class="empty-state">
+    <i nz-icon nzType="inbox" nzTheme="outline" class="empty-icon"></i>
+    <p class="empty-text">this.g[this._language.lang].emptyText</p>
+    <!-- <span class="empty-hint">هنوز هیچ داده‌ای ثبت نشده است</span> -->
+  </div>
+</ng-template>
+</div>

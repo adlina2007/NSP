@@ -1,0 +1,49 @@
+<section>
+  <form [formGroup]="filterForm">
+    <div class="form-group">
+      <label for="id">{{g[_language.lang].ID}}</label>
+      <input id="id" formControlName="id" class="form-control" type="text" />
+    </div>
+    <div class="form-group">
+      <label for="name">{{g[_language.lang].name}}</label>
+      <input id="name" formControlName="name" class="form-control" type="text" />
+    </div>
+    <div class="form-group">
+      <label for="resourceTypeId">{{g[_language.lang].type}} {{g[_language.lang].source}} </label>
+      <select id="resourceTypeId" formControlName="resourceTypeId" class="form-control">
+        <option [value]="null">{{g[_language.lang].choose}}</option>
+        <option *ngFor="let type of resourceTypes" [value]="type.id">{{type.title}}</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="dataTransferType">{{g[_language.lang].dataTransferType}}</label>
+      <select id="dataTransferType" formControlName="dataTransferType" class="form-control">
+        <option [value]="null">{{g[_language.lang].choose}}</option>
+        <option *ngFor="let type of dataTransferTypes" [value]="type.id">{{type.title}}</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="generatedTableName">{{g[_language.lang].generatedTable}}</label>
+      <input id="generatedTableName" formControlName="generatedTableName" class="form-control" type="text" />
+    </div>
+    <div class="form-group">
+      <label for="categoryId">{{g[_language.lang].categoryID}}</label>
+      <input id="categoryId" formControlName="categoryId" class="form-control" type="text" />
+    </div>
+    <div class="form-group">
+      <label for="resourceTypeItemId">{{g[_language.lang].sourceItemType}}</label>
+      <select id="resourceTypeItemId" formControlName="resourceTypeItemId" class="form-control">
+        <option [value]="null">{{g[_language.lang].choose}}</option>
+        <option *ngFor="let type of resourceTypeItems" [value]="type.id">{{type.title}}</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="originResourceName">{{g[_language.lang].originalSourceName}}</label>
+      <input id="originResourceName" formControlName="originResourceName" class="form-control" type="text" />
+    </div>
+    <div class="form-actions">
+      <button type="button" (click)="handleCancel()">{{g[_language.lang].cancellation}}</button>
+      <button type="button" (click)="handleOk()">{{g[_language.lang].confirmation}}</button>
+    </div>
+  </form>
+</section>

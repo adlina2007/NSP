@@ -1,0 +1,15 @@
+<!-- <div id="chartdiv-{{config.id}}" style="width: 100%; height: 500px;"></div>
+<h3 class="text-center" *ngIf="title">{{title}}</h3> -->
+
+<nz-card class="radius-bottom-12- bg-color2 shadow rounded-2 text-center" [nzCover]="chartTemplate">
+    <!-- <nz-card-meta nzTitle="{{title}}" nzDescription="{{config.caption}}"></nz-card-meta> -->
+</nz-card>
+
+
+<ng-template #chartTemplate>
+    <section dir="ltr">            
+        <div [style]="'min-height:' + (config.rowSpan * 90) + 'px'+'; '+ 'background-color:'+configLevelBackGroundColor" class="chart-div rounded-2"  id="chartdiv-{{config.id}}" (click)="getSubDashboad()"></div>
+        <span *ngIf="showErr" class="text-danger">this chart not render becuse the value is more than 100</span>
+        <input class="d-none" id="{{config.chartConfigId}}-gauge" value="{{gaugeValue}}">
+    </section>
+</ng-template>

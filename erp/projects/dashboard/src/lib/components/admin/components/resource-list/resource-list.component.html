@@ -1,0 +1,71 @@
+<section>
+  <h3>
+    <icon-set iconKey="database" [height]="'20px'" [width]="'20px'"></icon-set>
+    <span class="mx-2">{{ g[_language.lang].ResourceList}}</span>
+    <button class="btn btn-success float-right" style="margin-right: 1rem" (click)="openFilterModal()">
+      {{ g[_language.lang].filter}}
+    </button>
+    <button class="btn btn-primary float-right" style="margin-right: 1rem" (click)="onRsourceManagment()">
+      {{ g[_language.lang].AddNewResouce}}
+    </button>
+  </h3>
+  <hr />
+  <section class="d-flex flex-wrap">
+    <nz-table [nzData]="resources" [nzFrontPagination]="false" [nzTotal]="totalRecords" [nzPageIndex]="pageIndex"
+      [nzPageSize]="pageSize" (nzPageIndexChange)="onPageChange($event)" (nzPageSizeChange)="onPageSizeChange($event)"
+      class="fullsize-table">
+      <thead>
+        <tr>
+          <th nzWidth="50px">{{ g[_language.lang].row}}</th>
+          <th nzWidth="100px">{{ g[_language.lang].ID}}</th>
+          <th>{{ g[_language.lang].name}}</th>
+          <th>
+            {{ g[_language.lang].source}}
+            {{ g[_language.lang].type}}
+          </th>
+          <th>{{ g[_language.lang].dataTransferType}}</th>
+          <th>{{ g[_language.lang].generatedTable}}</th>
+          <th>{{ g[_language.lang].connection}} SQL</th>
+          <th>{{ g[_language.lang].createDate}}</th>
+          <th>{{ g[_language.lang].operation}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let resource of resources; let i = index">
+          <td>{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+          <td>{{ resource.id }}</td>
+          <td>{{ resource.name }}</td>
+          <td>{{ resource.resourceTypeName }}</td>
+          <td>
+            {{resource.dataTransferType == 1 ? g[_language.lang].instantly
+            : resource.dataTransferType == 2 ? g[_language.lang].scheduled
+            : resource.dataTransferType == 3 ? g[_language.lang].online
+            : "-"}}
+          </td>
+          <td>{{ resource.generatedTableName }}</td>
+          <td>{{ resource.sqlDbConnectionString }}</td>
+          <td>{{ resource.createDate | toJalali }}</td>
+          <td nzLeft>
+            <button nz-button (click)="openHealthCheckModal(resource)" class="m-1">
+              <span style="color: green;">✔️</span>
+            </button>
+            <button [nzLoading]="loading" nz-button (click)="showRemoveConfirmationDialog(resource.id)" class="m-1">
+              <icon-set iconKey="RedDeleteFile"></icon-set>
+            </button>
+            <button [nzLoading]="loading" nz-button (click)="showRefreshConfirmationDialog(resource.id)" class="m-1"
+              *ngIf="resource.dataTransferType != 3 && resource.resourceTypeId != 2">
+              <icon-set iconKey="sync"></icon-set>
+            </button>
+            <button nz-button (click)="openResourceTopTenModal(resource)" class="m-1">
+              <icon-set iconKey="showInformation" class="transformSVGoperation"></icon-set>
+            </button>
+            <button *ngIf="resource.resourceTypeId == 3" nz-button
+              (click)="openEditQueryModal(resource)" class="m-1">
+              <icon-set iconKey="Pen"></icon-set>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </section>
+</section>

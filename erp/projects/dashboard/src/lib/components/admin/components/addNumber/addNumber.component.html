@@ -1,0 +1,410 @@
+<div class="container flex-wrap">
+  <form [formGroup]="myForm" class="row g-3">
+    <h3>{{ g[_language.lang].generalSetting}}</h3>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{g[_language.lang].category}}</label>
+      <nz-select formControlName="categoryId" nzShowSearch nzAllowClear class="w-100">
+        <nz-option nzCustomContent [nzLabel]="item.name" [nzValue]="item.id.toString()" *ngFor="let item of categories">
+          {{item.name}}
+        </nz-option>
+      </nz-select>
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label for="colSpan">{{ g[_language.lang].horizontalValue}}</label>
+      <input [ngClass]="
+          myForm.get('colSpan')?.invalid && myForm.get('colSpan')?.dirty
+            ? 'invalid-control'
+            : ''
+        " id="colSpan" placeholder="{{ g[_language.lang].horizontalValue}}" type="number" formControlName="colSpan"
+        nz-input />
+
+      <div *ngIf="
+          myForm.get('colSpan')?.invalid &&
+          (myForm.get('colSpan')?.dirty || myForm.get('colSpan')?.touched)
+        " class="text-danger">
+        <small *ngIf="myForm.get('colSpan')?.errors?.['required']">{{g[_language.lang].enterHorizontalValue}}</small>
+      </div>
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label for="rowSpan">{{ g[_language.lang].verticalValue}}</label>
+      <input [ngClass]="
+          myForm.get('rowSpan')?.invalid && myForm.get('rowSpan')?.dirty
+            ? 'invalid-control'
+            : ''
+        " id="rowSpan" placeholder="{{ g[_language.lang].verticalValue}}" type="number" formControlName="rowSpan"
+        nz-input />
+
+      <div *ngIf="
+          myForm.get('rowSpan')?.invalid &&
+          (myForm.get('rowSpan')?.dirty || myForm.get('rowSpan')?.touched)
+        " class="text-danger">
+        <small *ngIf="myForm.get('rowSpan')?.errors?.['required']">{{
+          g[_language.lang].enterVerticalValue
+          }}</small>
+      </div>
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label for="priority">{{ g[_language.lang].displayPriority}}</label>
+      <input [ngClass]="
+          myForm.get('priority')?.invalid && myForm.get('priority')?.dirty
+            ? 'invalid-control'
+            : ''
+        " id="priority" placeholder="{{ g[_language.lang].displayPriority}}" type="number" formControlName="priority"
+        nz-input />
+      <div *ngIf="
+          myForm.get('priority')?.invalid &&
+          (myForm.get('priority')?.dirty || myForm.get('priority')?.touched)
+        " class="text-danger">
+        <small *ngIf="myForm.get('priority')?.errors?.['required']">{{
+          g[_language.lang].enterDisplayPriority
+          }}</small>
+      </div>
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label for="title">{{ g[_language.lang].displayTitle}}</label>
+      <input [ngClass]="
+          myForm.get('title')?.invalid && myForm.get('title')?.dirty
+            ? 'invalid-control'
+            : ''
+        " id="title" placeholder="{{ g[_language.lang].displayTitle}}" type="text" formControlName="title" nz-input />
+      <div *ngIf="
+          myForm.get('title')?.invalid &&
+          (myForm.get('title')?.dirty || myForm.get('title')?.touched)
+        " class="text-danger">
+        <small *ngIf="myForm.get('title')?.errors?.['required']">{{
+          g[_language.lang].enterTitle
+          }}</small>
+      </div>
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label for="icon">{{ g[_language.lang].icon}}</label>
+
+      <nz-select formControlName="icon" nzShowSearch nzAllowClear nzPlaceHolder="{{ g[_language.lang].icon}}"
+        class="w-100">
+        <nz-option [nzLabel]="'---'" [nzValue]="null">
+        </nz-option>
+        <nz-option nzCustomContent [nzLabel]="item" [nzValue]="item" *ngFor="let item of icon">
+          <icon-set [iconKey]="item" iconClass="SelectIcon" iconClassStroke="svg-custom2" iconAlt="item" width="20px"
+            height="20px"></icon-set>
+          {{ item }}
+        </nz-option>
+      </nz-select>
+    </div>
+    <div class="col-lg-8 col-md-3 col-sm-6 col-12">
+      <label for="description">{{g[_language.lang].description}}</label>
+      <textarea id="description" type="textarea" formControlName="description" nz-input></textarea>
+    </div>
+    <hr />
+    <h3>{{ g[_language.lang].exclusiveSetting}}</h3>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label for="format">{{ g[_language.lang].format}}</label>
+      <nz-select class="w-100" nzPlaceHolder="{{ g[_language.lang].choose}}" formControlName="format">
+        <nz-option [nzLabel]="g[_language.lang].none" [nzValue]="' '"></nz-option>
+        <nz-option nzLabel="{{ g[_language.lang].numberShorthand}}" [nzValue]="'numberShorthand'"></nz-option>
+      </nz-select>
+    </div>
+
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label for="formula">{{ g[_language.lang].formula}}</label>
+      <input style="direction: ltr" id="formula" placeholder="{{ g[_language.lang].formula}}" type="text"
+        formControlName="formula" nz-input />
+    </div>
+
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label for="postFix">{{ g[_language.lang].postFix}}</label>
+      <input id="postFix" placeholder="{{ g[_language.lang].postFix}}" type="text" formControlName="postFix" nz-input />
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label for="postFix">{{ g[_language.lang].floatingPoint}}</label>
+      <input id="floatingPoint" placeholder="{{ g[_language.lang].floatingPoint}}" type="number"
+        formControlName="floatingPoint" nz-input />
+    </div>
+
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].source}}</label>
+      <nz-select [ngClass]="
+          myForm.get('resourceId')?.invalid && myForm.get('resourceId')?.dirty
+            ? 'invalid-control'
+            : ''
+        " class="w-100" nzPlaceHolder="{{ g[_language.lang].choose}}" (ngModelChange)="getResourceField($event)"
+        formControlName="resourceId" nzShowSearch>
+        <nz-option *ngFor="let item of resourceData" [nzLabel]="item.name + '(' + item.resourceAlias + ')'"
+          [nzValue]="item.id"></nz-option>
+      </nz-select>
+      <div *ngIf="
+          myForm.get('resourceId')?.invalid &&
+          (myForm.get('resourceId')?.dirty || myForm.get('resourceId')?.touched)
+        " class="text-danger">
+        <small *ngIf="myForm.get('resourceId')?.errors?.['required']">{{
+          g[_language.lang].enterResource
+          }}</small>
+      </div>
+    </div>
+
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].fieldName}}</label>
+      <nz-select [ngClass]="
+          myForm.get('field')?.invalid && myForm.get('field')?.dirty
+            ? 'invalid-control'
+            : ''
+        " class="w-100" nzPlaceHolder="{{ g[_language.lang].choose}}" formControlName="field" nzShowSearch>
+        <nz-option *ngFor="let item of fields" [nzLabel]="item.columnName" [nzValue]="item.columnName"></nz-option>
+      </nz-select>
+      <div *ngIf="
+          myForm.get('field')?.invalid &&
+          (myForm.get('field')?.dirty || myForm.get('field')?.touched)
+        " class="text-danger">
+        <small *ngIf="myForm.get('field')?.errors?.['required']">{{
+          g[_language.lang].enterFieldName
+          }}</small>
+      </div>
+    </div>
+
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>ActionName</label>
+      <nz-select class="w-100" nzPlaceHolder="{{ g[_language.lang].choose}}" formControlName="actionName">
+        <nz-option [nzLabel]="g[_language.lang].none" [nzValue]="null"></nz-option>
+        <nz-option [nzLabel]="'count'" [nzValue]="'count'"></nz-option>
+        <nz-option [nzLabel]="'sum'" [nzValue]="'sum'"></nz-option>
+        <nz-option [nzLabel]="'max'" [nzValue]="'max'"></nz-option>
+        <nz-option [nzLabel]="'min'" [nzValue]="'min'"></nz-option>
+        <nz-option [nzLabel]="'Avg'" [nzValue]="'Avg'"></nz-option>
+      </nz-select>
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].backGroundColor}}</label>
+      <input placeholder="{{ g[_language.lang].backGroundColor}}" type="color" [formControl]="backGroundColor"
+        nz-input />
+    </div>
+
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].fontSize}}</label>
+      <nz-select class="w-100" nzPlaceHolder="{{ g[_language.lang].choose}}" formControlName="fontSize">
+        <nz-option [nzLabel]="'1'" [nzValue]="1"></nz-option>
+        <nz-option [nzLabel]="'2'" [nzValue]="2"></nz-option>
+        <nz-option [nzLabel]="'3'" [nzValue]="3"></nz-option>
+        <nz-option [nzLabel]="'4'" [nzValue]="4"></nz-option>
+        <nz-option [nzLabel]="'5'" [nzValue]="5"></nz-option>
+        <nz-option [nzLabel]="'6'" [nzValue]="6"></nz-option>
+        <nz-option [nzLabel]="'7'" [nzValue]="7"></nz-option>
+        <nz-option [nzLabel]="'8'" [nzValue]="8"></nz-option>
+        <nz-option [nzLabel]="'9'" [nzValue]="9"></nz-option>
+        <nz-option [nzLabel]="'10'" [nzValue]="10"></nz-option>
+        <nz-option [nzLabel]="'11'" [nzValue]="11"></nz-option>
+        <nz-option [nzLabel]="'12'" [nzValue]="12"></nz-option>
+        <nz-option [nzLabel]="'13'" [nzValue]="13"></nz-option>
+        <nz-option [nzLabel]="'14'" [nzValue]="14"></nz-option>
+        <nz-option [nzLabel]="'15'" [nzValue]="15"></nz-option>
+        <nz-option [nzLabel]="'16'" [nzValue]="16"></nz-option>
+        <nz-option [nzLabel]="'17'" [nzValue]="17"></nz-option>
+        <nz-option [nzLabel]="'18'" [nzValue]="18"></nz-option>
+        <nz-option [nzLabel]="'19'" [nzValue]="19"></nz-option>
+        <nz-option [nzLabel]="'20'" [nzValue]="20"></nz-option>
+        <nz-option [nzLabel]="'21'" [nzValue]="21"></nz-option>
+        <nz-option [nzLabel]="'22'" [nzValue]="22"></nz-option>
+        <nz-option [nzLabel]="'23'" [nzValue]="23"></nz-option>
+        <nz-option [nzLabel]="'24'" [nzValue]="24"></nz-option>
+      </nz-select>
+      <small *ngIf="myForm.get('rowSpan')?.errors?.['required']">{{
+        g[_language.lang].enterVerticalValue
+        }}</small>
+    </div>
+
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>ActionType</label>
+      <nz-select class="w-100" nzPlaceHolder="{{ g[_language.lang].choose}}" formControlName="actionType">
+        <nz-option [nzLabel]="g[_language.lang].none" [nzValue]="null"></nz-option>
+        <nz-option [nzLabel]="'aggregation'" [nzValue]="'agg'"></nz-option>
+      </nz-select>
+    </div>
+
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>LocalFormula</label>
+      <input style="direction: ltr" id="" placeholder="LocalFormula" type="text" formControlName="localFormula"
+        nz-input />
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].hiddenNumber}}?</label>
+      <nz-switch [nzCheckedChildren]="g[_language.lang].yes" [nzUnCheckedChildren]="g[_language.lang].no" [title]
+        formControlName="hidden" [nzSize]="'small'"></nz-switch>
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].ID}}</label>
+      <input style="direction: ltr" id="" placeholder="{{ g[_language.lang].ID}}" type="text" readonly
+        formControlName="id" nz-input />
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{g[_language.lang].subCategory}}</label>
+      <nz-select formControlName="subCategoryId" nzShowSearch nzAllowClear class="w-100" (ngModelChange)="getFilterCategory($event)">
+        <nz-option nzCustomContent [nzLabel]="item.name" [nzValue]="item.id.toString()" *ngFor="let item of categories">
+          {{item.name}}
+        </nz-option>
+      </nz-select>
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{g[_language.lang].subFilter}}</label>
+      <nz-select formControlName="subFilterId" nzShowSearch nzAllowClear class="w-100">
+        <nz-option nzCustomContent [nzLabel]="item.title" [nzValue]="item.id.toString()" *ngFor="let item of widgetFilter">
+          {{item.title}}
+        </nz-option>
+      </nz-select>
+    </div>
+
+    <hr />
+    <h3>{{ g[_language.lang].treshold}}</h3>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].from}}</label>
+      <input placeholder="{{ g[_language.lang].from}}" [formControl]="from1" type="number" id="from1" nz-input />
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].to}}</label>
+      <input placeholder="{{ g[_language.lang].to}}" type="number" [formControl]="to1" nz-input />
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].color}}</label>
+      <input placeholder="{{ g[_language.lang].color}}" type="color" [formControl]="color1" nz-input />
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].from}}</label>
+      <input placeholder="{{ g[_language.lang].from}}" type="number" [formControl]="from2" nz-input />
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].to}}</label>
+      <input placeholder="{{ g[_language.lang].to}}" type="number" [formControl]="to2" nz-input />
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].color}}</label>
+      <input placeholder="{{ g[_language.lang].color}}" type="color" [formControl]="color2" nz-input />
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].from}}</label>
+      <input placeholder="{{ g[_language.lang].from}}" [formControl]="from3" type="number" nz-input />
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].to}}</label>
+      <input placeholder="{{ g[_language.lang].to}}" type="number" [formControl]="to3" nz-input />
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].color}}</label>
+      <input placeholder="{{ g[_language.lang].color}}" type="color" [formControl]="color3" nz-input />
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].from}}</label>
+      <input placeholder="{{ g[_language.lang].from}}" [formControl]="from4" type="number" nz-input />
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].to}}</label>
+      <input placeholder="{{ g[_language.lang].to}}" type="number" [formControl]="to4" nz-input />
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].color}}</label>
+      <input placeholder="{{ g[_language.lang].color}}" type="color" [formControl]="color4" nz-input />
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].from}}</label>
+      <input placeholder="{{ g[_language.lang].from}}" [formControl]="from5" type="number" nz-input />
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].to}}</label>
+      <input placeholder="{{ g[_language.lang].to}}" type="number" [formControl]="to5" nz-input />
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].color}}</label>
+      <input placeholder="{{ g[_language.lang].color}}" type="color" [formControl]="color5" nz-input />
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].from}}</label>
+      <input placeholder="{{ g[_language.lang].from}}" [formControl]="from6" type="number" nz-input />
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].to}}</label>
+      <input placeholder="{{ g[_language.lang].to}}" type="number" [formControl]="to6" nz-input />
+    </div>
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{ g[_language.lang].color}}</label>
+      <input placeholder="{{ g[_language.lang].color}}" type="color" [formControl]="color6" nz-input />
+    </div>
+    <div class="col-12">
+      <hr />
+      <h3>{{ g[_language.lang].accesses}}</h3>
+      <div>
+        <span>{{ g[_language.lang].roles}}:</span>
+      </div>
+      <div>
+        <nz-select
+          class="col-12 col-md-6 fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+          [nzMaxMultipleCount]="100" nzMode="multiple" formControlName="roleName">
+          <nz-option nzCustomContent [nzLabel]="item.roleName" [nzValue]="item.id" *ngFor="let item of dataSource"
+            class="direction-rtl text-start">
+            {{ item.roleName }}</nz-option>
+        </nz-select>
+      </div>
+      <div>
+        <span>{{ g[_language.lang].groups}}:</span>
+      </div>
+      <div>
+        <nz-select
+          class="col-12 col-md-6 fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+          [nzMaxMultipleCount]="100" nzMode="multiple" formControlName="groupName">
+          <nz-option nzCustomContent [nzLabel]="item.name" [nzValue]="item.id" *ngFor="let item of dataSourceGroups"
+            class="direction-rtl text-start">
+            {{ item.name }}</nz-option>
+        </nz-select>
+      </div>
+    </div>
+    <hr />
+    <h3>{{ g[_language.lang].filter}}</h3>
+    <nz-tabset [nzType]="'card'" *ngIf="isEdit">
+      <nz-tab *ngFor="let tab of tabs" [nzTitle]="titleTemplate">
+        <ng-template #titleTemplate (click)="changeTab(tab)">
+          <div (click)="changeTab(tab)">{{ tab.name }}</div>
+        </ng-template>
+        <div *ngIf="tab.index == 1">
+          <div class="col-12">
+            <div *ngFor="let item of filterList; let i = index" [ngStyle]="{ order: i }">
+              <filterDashboardConfig [index]="i" (removeIndex)="removeIndexFilter($event)" [fieldIndex]="item.field"
+                (filterCulture)="filterCultureChange($event)" [cultureIndex]="item.shamsi" [NameIndex]="item.name"
+                (filterName)="filterNameChange($event)" (filterFiled)="filterFiledChange($event)" [filter]="filter"
+                [field]="fields" class="w-100 col-md-6 d-flex justify-content-start align-items-end">
+              </filterDashboardConfig>
+            </div>
+          </div>
+          <div class="mt-4 w-100 d-flex justify-content-end">
+            <button nz-button class="btn btn-1   btn-primary mx-2 radius-10-px me-3" [nzType]="'primary'"
+              (click)="addFilter()">
+              {{ g[_language.lang].addFilter}}
+            </button>
+          </div>
+        </div>
+        <div *ngIf="tab.index ==2">
+          <div *ngFor="let item of privateFilter">
+            <AddFilter [WidgetType]="'Number'" [Data]="item" [ConfigIdFilter]="myForm.controls['configId'].value">
+            </AddFilter>
+          </div>
+          <div class="mt-4 w-100 d-flex justify-content-end">
+            <button nz-button class="btn btn-1   btn-primary mx-2 radius-10-px me-3" [nzType]="'primary'"
+              (click)="addFilterPrivate()">
+              {{ g[_language.lang].addFilter}}
+            </button>
+          </div>
+        </div>
+      </nz-tab>
+    </nz-tabset>
+    <div class="col-12 d-flex directionEnFa" *ngIf="tabIndex ==1">
+      <button type="button" class="btn btn-1Main   btn-primary mx-2 radius-10-px" (click)="saveOrEdit(false)"
+        *ngIf="!isEdit">
+        <icon-set iconKey="SaveMain" iconClass="svg-custom2BTNMain"></icon-set>&nbsp;
+        {{ g[_language.lang].save}}
+      </button>
+      <button type="button" class="btn btn-1   btn-primary mx-2 radius-10-px" (click)="saveOrEdit(false,true)"
+        *ngIf="isEdit">
+        <icon-set iconKey="save"></icon-set>&nbsp;
+        {{ g[_language.lang].saveNew}}
+      </button>
+      <button type="button" class="btn btn-1   btn-primary mx-2 radius-10-px" (click)="saveOrEdit(true)" *ngIf="isEdit">
+        <icon-set iconKey="edit"></icon-set>&nbsp;
+        {{ g[_language.lang].edit}}
+      </button>
+    </div>
+  </form>
+</div>

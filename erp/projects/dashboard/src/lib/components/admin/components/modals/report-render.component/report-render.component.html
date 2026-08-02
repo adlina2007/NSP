@@ -1,0 +1,8 @@
+<section class="d-flex justify-content-end">
+    <button type="button" nz-button class="" nz-tooltip="{{g[_language.lang].printReport}}" (click)="printReport()">
+        <icon-set iconKey="print" iconClass="svg-custom2" />
+    </button>
+</section>
+<hr>
+<p *ngIf="reportRendering" class="text-center">{{g[_language.lang].pleaseWait}}...</p>
+<section id="report-container"></section>

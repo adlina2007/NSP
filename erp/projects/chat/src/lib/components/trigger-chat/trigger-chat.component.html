@@ -1,0 +1,8 @@
+<!-- <div class="chat-container-handler"> -->
+    <icon-set [iconKey]="'comments'" [height]="'20px'" [width]="'20px'"  iconClass="svg-customHeader"
+        (click)="openBox()"></icon-set>
+<!-- </div> -->
+<box-chat class="rounded-3" [ngClass]="{active: boxActive}"> </box-chat>
+<span [ngClass]="{active: boxActive}" (click)="closeBox()" class="close-btn">
+    <icon-set [iconKey]="'close'" style="cursor: pointer;" iconClass="svg-customHeader"></icon-set>
+</span>

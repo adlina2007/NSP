@@ -1,0 +1,80 @@
+<section *ngFor="let item of widgets; let i = index" class="{{ widgetSizeClasses['colSpan_' + item.colSpan] }} p-2">
+  <div style="justify-content: space-between" class="d-flex">
+    <div class="mb-2">
+      <strong class=" font-size:1.5rem textwarp-ellipsis" [ngStyle]="{width: (item.colSpan*100)+'px'}"
+        [nz-tooltip]="item.title">{{ item.title }}</strong>
+    </div>
+    <div>
+      <span nz-dropdown nzTrigger="click" [nzDropdownMenu]="menu" class="WidgetIcon font-18 pointer">
+         <icon-set iconKey="threeLine"></icon-set>
+      </span>
+      <nz-dropdown-menu #menu="nzDropdownMenu">
+        <ul nz-menu>
+          <li>
+            <span class="WidgetIcon font-18 pointer mx-1" [title]="g[_language.lang].filter">
+              <icon-set [iconKey]="'filter'" [iconClass]="
+            hasPrivateFilter(item).length>0 ? 'svg-custom2' : 'text-secondary'
+          " (click)="filterModal(item)"></icon-set>
+            </span>
+          </li>
+          <li>
+            <ng-container *ngxPermissionsOnly="['Root', 'part.Widget.Form']">
+              <icon-set iconKey="edit" iconClass="pointer mx-1 WidgetIcon" [title]="g[_language.lang].chartOperations"
+                (click)="openModal(item)" />
+            </ng-container>
+          </li>
+          <li>
+            <icon-set iconKey="chatbot" iconClass="WidgetIcon mx-1 pointer" (click)="openChatbotModal(item)"
+              *ngxPermissionsOnly="['Root', 'part.Widget.Form']" />
+          </li>
+          <li>
+            <icon-set iconKey="undo" iconClass="pointer mx-1 WidgetIcon" (click)="backChartConfig(item)" />
+          </li>
+          <li>
+            <icon-set iconKey="maximaize" iconClass="pointer mx-1 WidgetIcon" (click)="openMaximizeModal(item)" />
+          </li>
+          <li>
+            <ng-container *ngxPermissionsOnly="['Root', 'part.Widget.Form']">
+              <icon-set iconKey="closeSquare" iconClass="pointer mx-1 WidgetIcon" nz-popconfirm
+                nzPopconfirmTitle="{{ g[_language.lang].sureDeleteChart}}" nzPopconfirmPlacement="bottom"
+                (nzOnConfirm)="deleteChart(item.id)" />
+            </ng-container>
+          </li>
+        </ul>
+      </nz-dropdown-menu>
+
+
+    </div>
+  </div>
+  <map-chart *ngIf="getWidgetActiveChartType(item) == 'SvgMap'" [config]="item" [data]="item.data"></map-chart>
+  <column-bar-chart (openCategurieByChart)="getSubCategory($event)" *ngIf="getWidgetActiveChartType(item) == 'XY'" [config]="item" [data]="item.data"
+    (dataItemClick)="widgetDataItemClick($event)"></column-bar-chart>
+  <vertical-chart (openCategurieByChart)="getSubCategory($event)" (dataItemClick)="widgetDataItemClick($event)" *ngIf="getWidgetActiveChartType(item) == 'XY_Vert'"
+    [config]="item" [data]="item.data"></vertical-chart>
+  <gantt-chart *ngIf="getWidgetActiveChartType(item) == 'Gantt'" [config]="item" [data]="item.data"></gantt-chart>
+  <pie-chart (openCategurieByChart)="getSubCategory($event)" (dataItemClick)="widgetDataItemClick($event)" *ngIf="getWidgetActiveChartType(item) == 'Pie'"
+    [config]="item" [data]="item.data"></pie-chart>
+  <micro-charts-sparklines  (dataItemClick)="widgetDataItemClick($event)" *ngIf="getWidgetActiveChartType(item) == 'microChartsSparklines'" [config]="item" [data]="item.data"></micro-charts-sparklines>
+  <gauge-with-bands-chart (openCategurieByChart)="getSubCategory($event)" *ngIf="getWidgetActiveChartType(item) == 'GaugeWithBands'" [config]="item"
+    [data]="item.data"></gauge-with-bands-chart>
+  <gauge-solid-chart *ngIf="getWidgetActiveChartType(item) == 'GaugeSolid'" [config]="item"
+    [data]="item.data"></gauge-solid-chart>
+  <gauge-with-two-axes-chart *ngIf="getWidgetActiveChartType(item) == 'GaugewithTwoAxes'" [config]="item"
+    [data]="item.data">
+  </gauge-with-two-axes-chart>
+  <donut-chart (openCategurieByChart)="getSubCategory($event)" (dataItemClick)="widgetDataItemClick($event)" *ngIf="getWidgetActiveChartType(item) == 'Donut'"
+    [config]="item" [data]="item.data"></donut-chart>
+  <line-graph-chart (openCategurieByChart)="getSubCategory($event)" (dataItemClick)="widgetDataItemClick($event)" *ngIf="getWidgetActiveChartType(item) == 'LineGraph'"
+    [config]="item" [data]="item.data"></line-graph-chart>
+  <simple-treemap-chart (openCategurieByChart)="getSubCategory($event)" *ngIf="getWidgetActiveChartType(item) == 'SimpleTreemap'" [config]="item" (dataItemClick)="widgetDataItemClick($event)"
+    [data]="item.data"></simple-treemap-chart>
+
+  <funnel-chart (openCategurieByChart)="getSubCategory($event)" (dataItemClick)="widgetDataItemClick($event)" *ngIf="getWidgetActiveChartType(item) == 'Funnel'"
+    [config]="item" [data]="item.data"></funnel-chart>
+  <bubble-chart *ngIf="getWidgetActiveChartType(item) == 'Bubble'" [config]="item" [data]="item.data"></bubble-chart>
+  <SCurve-chart  [config]="item" [data]="item.data" *ngIf="getWidgetActiveChartType(item) == 'SCurve'"></SCurve-chart>
+  <clustered_column_chart (openCategurieByChart)="getSubCategory($event)" [config]="item" [data]="item.data"
+    *ngIf="getWidgetActiveChartType(item) == 'Clustered_Column'"></clustered_column_chart>
+
+  <div class="w-100 border-bottom d-flex mb-3"></div>
+</section>

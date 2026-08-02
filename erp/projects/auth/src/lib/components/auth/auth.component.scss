@@ -1,0 +1,224 @@
+$color-light-2-3: #0067FF; //#592E92; // $color-light-2-3; //link desktopIcon & bg btn hover
+$color-light-1-1: #fcfcfe; //fefefe
+$color-light-1-2: #b7b7b7; //border svg layout  b7b7b7
+$color-light-1-3: #fff; //
+$color-light-3-2: #6B6B6B;
+
+::ng-deep {
+    body[theme="light"] {
+        .LoginInput {
+            padding: 0px 5px 0px 5px;
+        }
+
+        .applogin {
+            background-image: url('/assets/image/wp1OLD.jpg');
+            height: 100vh !important;
+            background-size: cover;
+            /* <------ */
+            background-repeat: no-repeat;
+            background-position: center center;
+            padding: 1rem 8rem;
+        }
+
+        .login_register__page {
+            min-width: 100%;
+            min-height: 100vh !important;
+
+        }
+
+        .title {
+            font-size: 18px;
+            padding-top: 15px;
+        }
+
+        .subTitle {
+            color: #6D7280;
+            font-size: 16px;
+            padding-top: 10px;
+        }
+
+        .Loginlbl {
+            font-size: large;
+            color: #3B3B3B;
+        }
+
+        .LoginBTNBG {
+            background: linear-gradient(89.79deg, #353092 8.2%, #A8228F 57.5%, #E6038D 98.66%);
+            color: #fff !important;
+            /* fill: #fff !important; */
+            border: 0px;
+            transition: none !important;
+            width: 100%;
+            height: 48px !important;
+            border-radius: 8px !important;
+
+            svg {
+                stroke: $color-light-1-3 !important;
+            }
+
+            &:hover {
+                //background-color: $color-light-1-3 !important;
+                //color: $color-light-2-3 !important;
+                //border: 1px solid $color-light-2-3 !important;
+
+                svg {
+                    stroke: $color-light-2-3 !important;
+                }
+            }
+
+            &:first-child {
+                // border-radius: 0 30px 30px 0 !important;
+                border-top-right-radius: 30px;
+                border-bottom-right-radius: 30px;
+                // border-left-color: $color-light-1-3;
+            }
+
+            &:last-child {
+                // border-right-color: $color-light-1-3;
+                // border-radius: 30px 0 0 30px !important;
+                border-top-left-radius: 30px;
+                border-bottom-left-radius: 30px;
+            }
+
+            &.has-signup:first-child {
+                border-top-left-radius: 0px !important;
+                border-bottom-left-radius: 0px !important;
+            }
+
+            &.has-signup:last-child {
+                border-top-right-radius: 0px !important;
+                border-bottom-right-radius: 0px !important;
+            }
+
+            span {
+                color: inherit !important;
+            }
+        }
+
+        .login_register__page .login_register_header .logo_section .logo_icon {
+            /* margin-top: 24px; */
+            width: 50px;
+            min-width: 50px;
+            height: 50px !important;
+            min-height: 50px !important;
+        }
+
+        .login_register__page .login_register_box {
+            max-width: 545px;
+            background-color: #fff !important;
+        }
+
+        .login_register__page .login_register_box.selected-index-1 {
+            max-width: 475px;
+            max-height: 720px !important;
+            min-height: 511px !important;
+            min-width: 409px !important;
+        }
+
+        nz-tabs-nav {
+            display: none !important;
+        }
+
+        .login_register_box_top {
+            padding: 36px;
+        }
+
+        .login_register_box_top>img {
+            height: 59px;
+            width: 337px;
+        }
+
+        .login_register_box_bottom {
+            padding: 0px 40px 32px;
+        }
+
+        .close_btn {
+            padding: 32px;
+        }
+
+        .submit_btn {
+            min-width: 173px;
+        }
+
+        .loginBtn {
+            /* border: none !important; */
+            background-color: #ffffff !important;
+            // border: 1px solid #bcB8b8 !important;
+            border-radius: 5px !important;
+            height: 48px;
+            padding-left: 5px;
+            color: #000 !important;
+            padding-right: 5px;
+            // width: 337px;
+        }
+
+        label {
+            position: relative;
+        }
+
+        .login_register_otp_box .otp_input {
+            width: 66px !important;
+
+        }
+
+        .login_register_otp_box .otp_input .countdown-box {
+            font-size: 0.8rem;
+            font-family: "IRANSansFaNum" !important;
+        }
+
+        .login_register_otp_box .otp_input .countdown-box .ant-statistic-title {
+            display: none;
+        }
+
+        @media (max-width: 620px) {
+            .login_register_otp_box .otp_input {
+                width: 40px !important;
+                height: 50px !important;
+                min-height: 50px !important;
+            }
+
+            .applogin {
+                padding: 2px !important;
+            }
+        }
+    }
+
+    /********/
+    .styleInput {
+        border: 1px solid #bcB8b8 !important;
+        border-radius: 10px;
+        background: #fff;
+        margin-top: 10px;
+    }
+
+    .float-wrapper {
+        position: relative;
+        max-width: 400px;
+    }
+
+    .float-wrapper nz-input-group {
+        display: flex;
+        align-items: center;
+    }
+
+    .float-label {
+        position: absolute !important;
+        left: 42px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #bbb;
+        font-size: 1rem !important;
+        pointer-events: none;
+        transition: all 0.2s ease-out;
+        z-index: 2;
+        font-weight: 300;
+        opacity: 1;
+    }
+
+    .float-wrapper input:focus~.float-label,
+    .float-wrapper input.filled~.float-label {
+        opacity: 0;
+        transform: translateY(-20px);
+        visibility: hidden;
+    }
+}

@@ -1,0 +1,67 @@
+<!-- <div class="d-flex flex-row justify-content-center"> col-4 -->
+
+<div class="applogin w-100 d-flex flex align-items-center login_register__page overflow-auto h-100-vh pb-4" dir="rtl">
+    <div class="login_register_box w-100 radius-32-px position-relative mt-4 shadow selected-index-1">
+        <div class="d-flex flex-column">
+            <div class=" login_register_box_top d-flex flex-column w-100">
+                <img src="../../../assets/image/logo.png" alt="logo" class="mb-2 mx-auto shadow-base">
+                <p class="IRANSansFaNum font-18 text-001314 font-bold text-center m-0">
+                    {{appTitle}}
+                </p>
+                <p *ngIf="appSubTitle" class="IRANSansFaNum   font-bold text-001314  text-center">
+                    {{appSubTitle}}
+                </p>
+                <form nz-form [formGroup]="loginForm" class="mt-1">
+                    <nz-form-item>
+                        <nz-form-control [nzSpan]="24" [nzErrorTip]="emailError" class="text-center">
+                            <nz-input-group [nzPrefix]="prefixTemplateUser" class="LoginInput">
+                                <input #email nz-input type="email" placeholder="{{g[_language.lang].email}}"
+                                    class="loginBtn" formControlName="email" name="email" dir="ltr"
+                                    (keydown)="checkKey($event)"></nz-input-group>
+                        </nz-form-control>
+                        <ng-template #prefixTemplateUser>
+                             <icon-set iconKey="signupUser"></icon-set>
+                        </ng-template>
+                        <ng-template #emailError let-control>
+                            <ng-container *ngIf="control.hasError('required')">
+                                <p class="w-100 text-center color-DC5151 mt-2 mb-0" dir="rtl">
+                                    {{g[_language.lang].emailRequired}}
+                                </p>
+                            </ng-container>
+                        </ng-template>
+                    </nz-form-item>
+                    <nz-form-item>
+                        <nz-form-control [nzSpan]="24" [nzErrorTip]="captchaError">
+                            <dnt-captcha formControlName="captchaText" [refresh]="refreshCaptcha"
+                                (captchaRecieved)="captchaRecieved($event)" (enterTriggered)="signup()"></dnt-captcha>
+                        </nz-form-control>
+                        <ng-template #captchaError>
+                            <p class="w-100 text-center color-DC5151 mt-2 mb-0" dir="rtl">
+                                {{g[_language.lang].securityPhraseNotCorrectly}}
+                            </p>
+                        </ng-template>
+                    </nz-form-item>
+                </form>
+                <div class="w-100 d-flex justify-content-center bg-color-6 ">
+                    <!-- <button (click)="login()" nzType="primary" type="button"  class="pl-5 pr-5 fk-h-52 btn-1"> btn-1 -->
+                    <button (click)="signup()" type="button" nz-button class="LoginBTNBG" [nzLoading]="loading"
+                        [disabled]="!signupEnabled">
+                        <span class="text-white">{{g[_language.lang].registeration}}
+                        </span>
+                    </button>
+                    <a href="#" [routerLink]="'/login'" nz-button
+                        class="LoginBTNBG d-flex align-items-center justify-content-center">
+                        <span class="text-white">{{g[_language.lang].login}}
+                             <icon-set iconKey="signupLogin"></icon-set>
+                        </span>
+                    </a>
+                    <!-- </button> -->
+                </div>
+            </div>
+
+            <hr class="border-F8F7F3 login_register_divider">
+            <p class="text-7b9497 text-center" [innerHTML]="this.appCopyright"></p>
+
+        </div>
+    </div>
+</div>

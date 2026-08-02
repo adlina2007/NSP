@@ -1,0 +1,19 @@
+  app-company-admin>.ant-tabs>.ant-tabs-nav {
+    position: sticky !important;
+    z-index: 99;
+    top: 0;
+    padding-right: 100px;
+    padding-left: 125px;
+    height: 3rem;
+    background: transparent; //linear-gradient(270.06deg, #FCFDFE 0.05%, #CDDFFC 50.32%, #ECD5F8 94.02%) !important;    
+  }
+  app-company-admin>.ant-tabs-tab-btn {
+    font-size: .9rem;
+    /* border-left: 1px solid #e5e7eb; */
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer !important;
+    padding-top: 10px;
+    padding-right: 10px;
+}

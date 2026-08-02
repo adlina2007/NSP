@@ -1,0 +1,129 @@
+.form-chart-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  .form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f0f0f0;
+
+    h2 {
+      margin: 0;
+      color: #1890ff;
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+    }
+  }
+
+  .chart-item {
+    margin-bottom: 24px;
+
+    .form-row {
+      margin-bottom: 20px;
+    }
+
+    .filters-section {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px dashed #d9d9d9;
+
+      .filters-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+
+        .filters-title {
+          font-weight: 500;
+          color: #595959;
+          font-size: 14px;
+        }
+      }
+
+      .filter-item {
+        background: #fafafa;
+        padding: 16px;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        transition: all 0.3s;
+
+        &:hover {
+          background: #f5f5f5;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .filter-row {
+          display: grid;
+          grid-template-columns: 1fr 1fr 1fr auto;
+          gap: 16px;
+          align-items: center;
+
+          @media (max-width: 768px) {
+            grid-template-columns: 1fr;
+            gap: 12px;
+          }
+
+          .filter-field {
+            min-width: 0;
+          }
+
+          .filter-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+          }
+        }
+      }
+
+      .empty-filters {
+        text-align: center;
+        padding: 24px;
+        background: #fafafa;
+        border-radius: 8px;
+      }
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #f0f0f0;
+
+    button {
+      min-width: 120px;
+    }
+  }
+}
+
+// استایل‌های اضافی برای فرم‌های Ant Design
+::ng-deep {
+  .ant-card {
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    
+    .ant-card-head {
+      border-bottom: 1px solid #f0f0f0;
+      background-color: #fafafa;
+      border-radius: 8px 8px 0 0;
+    }
+  }
+
+  .ant-form-item {
+    margin-bottom: 0;
+  }
+  
+  .ant-select {
+    width: 100%;
+  }
+}

@@ -1,0 +1,80 @@
+<div class="d-flex flex-wrap col-12 justify-content-start">
+    <div class="col-12 mb-2">
+        <button nz-button class="btn btn-1   btn-success mx-2 radius-10-px" [nzLoading]="loading"
+            (click)="saveForm()">
+            <icon-set iconKey="add" iconClass="svg-custom2"></icon-set>
+            <span class="mx-2">{{g[_language.lang].save}}</span>
+        </button>
+        <button nz-button class="btn btn-1   btn-primary mx-2 radius-10-px" (click)="clearForm()">
+            <icon-set iconKey="newForm" iconClass="svg-custom2"></icon-set>
+            <span class="mx-2">{{g[_language.lang].new}}</span>
+        </button>
+        <button nz-button class="btn btn-1   btn-primary mx-2 radius-10-px" (click)="getTblTableRoles()">
+            <icon-set iconKey="filter" iconClass="svg-custom2"></icon-set>
+            <span class="mx-2">{{g[_language.lang].search}}</span>
+        </button>
+    </div>
+    <hr class="w-100" />
+    <div class="col-12 mb-2">
+        <form class="col-12 d-flex flex-wrap" [formGroup]="myForm">
+            <nz-input-group class="radius-12-px px-2 col-lg-3 col-md-4 col-sm-6 col-12">
+                <label for="">{{g[_language.lang].formTitle}}</label>
+                <nz-select nzShowSearch
+                    class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                    formControlName="cfG_TblTables_Id">
+                    <nz-option *ngFor="let item of forms" [nzValue]="item.formMetadataId" 
+                        [nzLabel]="item.description || item.schemaName + '.' + item.tableName">
+                        {{item.description || item.schemaName + '.' + item.tableName}}
+                    </nz-option>
+                </nz-select>
+            </nz-input-group>
+            <nz-input-group class="radius-12-px px-2 col-lg-3 col-md-4 col-sm-6 col-12">
+                <label for="">{{g[_language.lang].formRole}}</label>
+                <nz-select nzShowSearch
+                    class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                    formControlName="cfG_TablesRole_Id">
+                    <nz-option *ngFor="let item of tableRoles" [nzValue]="item.cfG_TablesRole_Id"
+                        [nzLabel]="item.title">
+                        {{item.title}}
+                    </nz-option>
+                </nz-select>
+            </nz-input-group>
+        </form>
+    </div>
+    <hr class="w-100" />
+    <div class="d-flex col-12">
+        <nz-spin [nzSpinning]="loading" class="w-100">
+            <nz-table [nzData]="tblTableRoles" #nzTable class="w-100">
+                <thead class="div-header">
+                    <tr>
+                        <th>#</th>
+                        <th>{{g[_language.lang].formTitle}}</th>
+                        <th>{{g[_language.lang].formRole}}</th>
+                        <th>{{g[_language.lang].operation}}</th>
+                    </tr>
+                </thead>
+                <tbody class="div-body">
+                    <tr *ngFor="let data of nzTable.data; let i = index">
+                        <td>{{i+1}}</td>
+                        <td>{{getFormTitle(data.cfG_TblTables_Id)}}</td>
+                        <td>{{getRoleTitle(data.cfG_TablesRole_Id)}}</td>                        
+                        <td>
+                            <button nz-button class="btn btn-1   btn-success mx-2 radius-10-px"
+                                (click)="selectRecord(data)">
+                                <icon-set iconKey="Pen" iconClass="svg-custom2"></icon-set>
+                             
+                            </button>
+                            <button nz-button
+                                class="btn btn-1   btn-success mx-2 radius-10-px" nz-popconfirm
+                                nzPopconfirmTitle="{{g[_language.lang].sureDeleteRecord}}"
+                                (nzOnConfirm)="deleteRow(data.cfG_TblTablesRole_Id)">
+                                <icon-set iconKey="RedDeleteFile"></icon-set>
+                               
+                            </button>                            
+                        </td>
+                    </tr>
+                </tbody>
+            </nz-table>
+        </nz-spin>
+    </div>
+</div>

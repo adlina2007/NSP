@@ -1,0 +1,839 @@
+<div class="w-100 px-3 pb-3 div-content">
+  <div class="mat-elevation-z8">
+    <div class="w-100 d-flex flex-wrap align-items-center justify-content-between mb-2">
+      <!-- // start toolbox -->
+      <div class="align-items-center d-flex justify-content-start p-0 flex-wrap w-100">
+        <!-- <div class="app-header-item d-flex align-items-center">
+          <icon-set iconKey="threeLine" iconClass="svg-custom2GV" (click)="toggleMenu()"></icon-set>
+        </div>
+        <ng-container *ngIf="isCollapsed"> -->
+        <div class="w-100 align-items-center d-flex flex-wrap justify-content-between toolbox"
+          style=" width: auto; background-color: transparent;margin: 1px; border-radius: 10px;padding: 0px;position: sticky !important; top: 0;">
+          <!-- crud -->
+          <div class="d-flex align-items-center d-flex justify-content-start justify-items-center">
+            <ng-container *ngIf="formMetadataInput?.editebleGrid">
+              <button *ngIf="!!selectedRowId" class="mx-1 my-2 ant-btn-i align-items-center" (click)="editMod(false)"
+                nz-tooltip="{{ g[_language.lang].edit}} {{ g[_language.lang].row}}"
+                nzTooltipOverlayClassName="numeric-input">
+                <icon-set [iconKey]="'edit'" iconClassStroke="svg-custom2GV"></icon-set></button>
+            </ng-container>
+            <ng-container
+              *ngxPermissionsOnly="['Root','part.Forms.' + formKey + '.Write','part.Forms.' + formKey + '.Full']">
+              <button nz-tooltip="{{ g[_language.lang].AddRecord }}" *ngIf="parentEntityName?.length > 0 && !readonly"
+                class="  ant-btn-i" (click)="openSubForm()" nzTooltipOverlayClassName="numeric-input">
+                <icon-set iconKey="add" iconClass="svg-custom2GV"></icon-set>
+              </button>
+            </ng-container>
+            <ng-container *ngIf="!IsSys">
+              <span *ngIf="!!selectedRowId">
+                <button type="button" nzDanger class="  ant-btn-i " nz-popconfirm
+                  nzPopconfirmTitle="{{ g[_language.lang].sureDeleteRecord }}" (nzOnConfirm)="deleteRow()"
+                  nz-tooltip="{{ g[_language.lang].delete }}" nzTooltipOverlayClassName="numeric-input"
+                  *ngxPermissionsOnly="['Root','part.Forms.' + formKey + '.Delete','part.Forms.' + formKey + '.Full']">
+                  <icon-set iconKey="RedDeleteFile" width="20" height="20" iconClass="svg-customRed"></icon-set>
+                </button></span>
+            </ng-container>
+            <ng-container *ngIf="!!selectedRowId">
+              <button *ngIf="checkSpecialAccess('part.Forms.' + formKey + '.Read')" type="button" class="  ant-btn-i"
+                (click)="view()" nz-tooltip="{{ g[_language.lang].edit }} {{ g[_language.lang].form }}"
+                nzTooltipOverlayClassName="numeric-input">
+                <icon-set iconKey="editForm" iconClass="svg-customBlue"></icon-set>
+              </button>
+            </ng-container>
+
+            <button *ngIf="isEditMode" nz-button class="ant-btn-i" (click)="saveRow()"
+              nz-tooltip="{{ g[_language.lang].save}}" nzTooltipOverlayClassName="numeric-input">
+              <icon-set iconKey="saveFlapi" iconClass="svg-custom2FillGV"></icon-set>
+            </button>
+            <button *ngFor="let item of formWidgetData" nz-tooltip="{{ g[_language.lang].chart}}" class="ant-btn-i">
+              <icon-set iconKey="chartReport" iconClass="svg-custom2GV" (click)="openChart(item)"></icon-set>
+            </button>
+
+            <button class="ant-btn-i" (click)="queryOnUdt()" nz-tooltip="{{ g[_language.lang].loadAgain }}"
+              nzTooltipOverlayClassName="numeric-input">
+              <icon-set iconKey="refresh" iconClass="svg-custom2GV"></icon-set>
+            </button>
+          </div>
+          <!-- not crud -->
+          <div class="d-flex d-flex align-items-center d-flex justify-content-end justify-items-center">
+            <button nz-tooltip="{{ g[_language.lang].tableColumns}}" nzTooltipOverlayClassName="numeric-input"
+              nz-popconfirm nzPopconfirmPlacement="bottom" [nzPopconfirmTitle]="columns" class="  ant-btn-i"
+              [nzPopconfirmOverlayClassName]="'columns-list'">
+              <icon-set iconKey="ManageWork" iconClass="svg-custom2GV"></icon-set>
+              <ng-template #columns>
+                <div *ngFor="let item of queryColumns" class="pb-1 column-item">
+                  <input class="pointer" id="column-check-{{ item.formControlName }}" type="checkbox"
+                    [(ngModel)]="item.checked" />
+                  <label for="column-check-{{ item.formControlName }}" class="mx-2 pointer">{{
+                    item.labelTitle}}</label>
+                </div>
+              </ng-template>
+            </button>
+            <button *ngIf="!!selectedRowId" type="button" class="ant-btn-i" (click)="onManageAttachments()"
+              nz-tooltip="{{ g[_language.lang].attachments}}" nzTooltipOverlayClassName="numeric-input">
+              <icon-set iconKey="AttachFile" iconClassStroke="svg-custom2GV"></icon-set>
+            </button>
+            <button *ngIf="!!selectedRowId" type="button" class="ant-btn-i" (click)="flowHistory()"
+              nz-tooltip="{{ g[_language.lang].processHistory}}" nzTooltipOverlayClassName="numeric-input">
+              <icon-set iconKey="processHistory" iconClass="svg-custom2FillGV"></icon-set>
+            </button>
+
+            <div class=" mb-0 ant-row-rtl   p-1 flex-column">
+              <button class="m-1 px-2 success-btn ant-btn-i pointer "
+                *ngIf="formMetadataInput?.editebleGrid&&!this.isEditMode" (click)="addOnTable()">
+                <icon-set iconKey="add" iconClass="svg-custom2GV"></icon-set></button>
+              <button class="m-1 px-2 success-btn ant-btn-i pointer "
+                *ngIf="formMetadataInput?.editebleGrid&&this.isEditMode" (click)="addOnTable()">
+                <icon-set iconKey="mines" iconClass="svg-custom2GV"></icon-set></button>
+            </div>
+            <div class="mb-0 ant-row-rtl p-1 flex-column">
+              <button type="button" class="  ant-btn-i " (click)="recordHistoryModal()"
+                nz-tooltip="{{ g[_language.lang].recordHistory}}" nzTooltipOverlayClassName="numeric-input">
+                <icon-set iconKey="log" iconClassStroke="svg-custom2FillGV"></icon-set>
+              </button>
+            </div>
+            <div *ngIf="!!selectedRowId" class="mb-0 ant-row-rtl p-1 flex-column">
+              <button class="  ant-btn-i px-1" nz-button nz-dropdown [nzDropdownMenu]="printMenu"
+                nz-tooltip="{{ g[_language.lang].printReport}}" nzTooltipOverlayClassName="numeric-input">
+                <icon-set iconKey="print" iconClass="svg-custom2GV"></icon-set>
+              </button>
+              <nz-dropdown-menu #printMenu="nzDropdownMenu">
+                <ul nz-menu *ngIf="printTemplates.length == 0">
+                  <li nz-menu-item>
+                    <span>{{ g[_language.lang].pleaseAddPrintTemplateFile }}</span>
+                  </li>
+                </ul>
+                <ul nz-menu *ngIf="printTemplates.length>0">
+                  <li nz-menu-item *ngFor="let template of printTemplates" nz-tooltip="{{template.templateName}}"
+                    (click)="showReportViewerModal(template)">
+                    <icon-set iconKey="print" iconClass="svg-custom2GV"></icon-set>
+                    <span>{{ template.templateName }}</span>
+                  </li>
+                </ul>
+              </nz-dropdown-menu>
+            </div>
+            <div class=" mb-0 ant-row-rtl p-1 flex-column">
+              <button nz-popconfirm nzPopconfirmTitle="{{ g[_language.lang].getExcelOutput}}"
+                *ngIf="checkSpecialAccess('part.Forms.' + formKey + '.Read')" (nzOnConfirm)="exportExcel()"
+                nz-tooltip="{{ g[_language.lang].getExcelOutput}}" nzTooltipOverlayClassName="numeric-input"
+                nzPopconfirmOverlayClassName="color2" class="  ant-btn-i">
+                <icon-set iconKey="excellFile" iconClass="svg-custom2GV"></icon-set>
+              </button>
+            </div>
+            <!-- <div  *ngxPermissionsOnly="['Root','part.Forms.' + formKey + '.Write','part.Forms.' + formKey + '.Full']" class="d-none mb-0 ant-row-rtl   p-1 flex-column">
+          <button nz-tooltip="{{ g[_language.lang].dataEntryFromExcel }}" (click)="importExcelClick()"
+            nzTooltipOverlayClassName="numeric-input" class="  ant-btn-i">
+            <icon-set iconKey="DownloadFile" iconClass="svg-custom2GV"></icon-set>
+          </button>
+        </div> -->
+            <div class=" mb-0 ant-row-rtl p-1 flex-column">
+              <button *ngIf="needToSynch" (click)="synchByServer()" type="button"
+                nz-tooltip="{{ g[_language.lang].saveOnServer }}" nzTooltipOverlayClassName="numeric-input"
+                nzPopconfirmOverlayClassName="bg-color6 color2" class="m-1 px-2 success-btn ant-btn-i">
+                <icon-set iconKey="sync" iconClass="svg-custom2GV"></icon-set>
+              </button>
+            </div>
+            <div *ngIf="this.formMetadataInput?.hasEmail ?? false" class=" mb-0 ant-row-rtl   p-1 flex-column">
+              <button [disabled]="!selectedRowId" type="button" class="  ant-btn-i " (click)="sendEmailModal()"
+                nz-tooltip="{{ g[_language.lang].sendEmail}}" nzTooltipOverlayClassName="numeric-input">
+                <icon-set iconKey="email" iconClass="svg-custom2GV"></icon-set>
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- </ng-container> -->
+      </div>
+      <!--resize // -->
+      <div class="w-100 overflow-auto">
+        <nz-table #nzTableRef="nzTable" #rowSelectionTable #udtData [nzData]="queryResult"
+          [nzFrontPagination]="frontPagination" [nzTotal]="totalRecords" [nzPageSize]="!frontPagination ? pageSize : 20"
+          [nzPageIndex]="pageIndex + 1" (nzPageIndexChange)="pageChange($event)" nzTableLayout="fixed"
+          (nzQueryParams)="onQueryChange($event)" [nzLoading]="loading" nzSize="small"
+          class="w-100 mt-2 ant-table-custom-odd" [nzShowQuickJumper]="true"
+          class="ant-table-wrapper w-100 mt-2 ant-table-custom ant-table-wrapper-rtl">
+          <!-- [nzScroll]="{ x: columnsLenght < 7 ? '50vw' : '95vw', y: '540px' }"  -->
+          <thead>
+            <tr>
+              <th nzLabel="#" style="width: 30px;">#</th>
+              <th style="width: 80px;" *ngIf="!formMetadataInput?.hierarchyKey"
+                class="text-center  align-content-center ">
+                {{ g[_language.lang].row }}
+              </th>
+              <ng-container *ngFor="let item of columnsGrid; index as i">
+                <th class="text-center resizable" style="width: 140px;" [nzColumnKey]="item.formControlName"
+                  (mousedown)="initResize($event, item.formControlName)" [hidden]="!item.checked">
+                  <div class="d-flex justify-content-center">
+                    <div class="flex-grow-1  align-content-center">
+                      <span *ngIf="item.formControlType!='link'">{{ item.labelTitle }}</span>
+                      <span *ngIf="item.formControlType=='link'">{{ g[_language.lang].FormLink }}</span>
+                    </div>
+                    <div class="d-flex">
+                      <icon-set iconKey="filter" [iconClass]="findFilter(item.formControlName)" class="pointer"
+                        nz-popover nzPopoverTrigger="click" [nzPopoverContent]="menu"
+                        [nzPopoverOverlayClickable]="false" width="16" height="16" [nzPopoverVisible]="item.showFilter"
+                        (click)="visibleChange(i)"></icon-set>
+                      <ng-template #menu>
+                        <ng-container>
+                          <div [formGroup]="filterForm" class="ant-table-filter-dropdown">
+                            <label for="filter-text-{{ item.formControlName }}" class="mx-2 mb-1 pointer">{{
+                              item.labelTitle
+                              }}</label>
+                            <input *ngIf="['date', 'datetime'].indexOf(item.formControlType) < 0 &&
+                item.formControlType != 'bit' " type="text" nz-input id="filter-text-{{ item.formControlName }}"
+                              formControlName="{{ item.formControlName }}" />
+                            <jalali-date-picker *ngIf="['date', 'datetime'].indexOf(item.formControlType) > -1"
+                              [timeEnable]="false"
+                              [inputClass]="'ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder '"
+                              placeholder="{{ g[_language.lang].dateFrom}}"
+                              formControlName="{{ 'Ɵ' + item.formControlName }}">
+                            </jalali-date-picker>
+                            <jalali-date-picker *ngIf="['date', 'datetime'].indexOf(item.formControlType) > -1"
+                              [timeEnable]="false"
+                              [inputClass]="'ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder'"
+                              placeholder="{{ g[_language.lang].dateTo}}"
+                              formControlName="{{ 'λ' + item.formControlName }}">
+                            </jalali-date-picker>
+                            <div class="" *ngIf="item.formControlType == 'bit'">
+                              <nz-switch [nzCheckedChildren]="g[_language.lang].yes"
+                                [nzUnCheckedChildren]="g[_language.lang].no" [title]
+                                id="filter-text-{{ item.formControlName }}" formControlName="{{ item.formControlName }}"
+                                [nzSize]="'small'"></nz-switch>
+                            </div>
+                          </div>
+                          <button class="btn btn-primary mx-1 mt-2"
+                            (click)="handleOkFilter(i)">{{g[_language.lang].search}}</button>
+                          <button class="btn btn-danger mt-2"
+                            (click)="handleCancelFilter(i)">{{g[_language.lang].cancellation}}</button>
+                        </ng-container>
+                      </ng-template>
+                      <div class="d-flex flex-column">
+                        <icon-set (click)="sortAsc(item.formControlName)" iconKey="sortTop"
+                          iconClass="svg-custom4 d-block" width="1rem" height="1rem" style="width: 1rem;height: 1rem;"
+                          class="pointer" />
+                        <icon-set (click)="sortDesc(item.formControlName)" iconKey="sortBottom"
+                          iconClass="svg-custom4 d-block" width="1rem" height="1rem" style="width: 1rem;height: 1rem;"
+                          class="pointer" />
+                      </div>
+                    </div>
+                  </div>
+                  <span class="resizer" (mousedown)="initResize($event, item.formControlName)"></span>
+                </th>
+              </ng-container>
+              <th class="text-center" [nzColumnKey]="'CreateDate'" style="width: 140px;">
+                <div class="d-flex justify-content-center">
+                  <div class="flex-grow-1 align-content-center">{{ g[_language.lang].registrar}}</div>
+                  <div class="d-flex">
+                    <icon-set iconKey="filter" iconClass="svg-custom4" class="pointer" nz-popover
+                      nzPopoverTrigger="click" [nzPopoverContent]="menu2" [nzPopoverOverlayClickable]="false"
+                      [nzPopoverVisible]="filterVisible" (click)="visibleChange(-1)"></icon-set>
+                    <ng-template #menu2>
+                      <ng-container>
+                        <div [formGroup]="filterForm" class="ant-table-filter-dropdown">
+                          <label class="mx-2 mb-1 pointer">{{ g[_language.lang].registrationDate
+                            }}</label>
+                          <jalali-date-picker [timeEnable]="false" [inputClass]="
+              'ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  '
+            " placeholder="{{ g[_language.lang].dateFrom}}" formControlName="{{ 'Ɵ' + 'CreateDate' }}">
+                          </jalali-date-picker>
+                          <jalali-date-picker [timeEnable]="false" [inputClass]="
+              'ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  '
+            " placeholder="{{ g[_language.lang].dateTo}}" formControlName="{{ 'λ' + 'CreateDate' }}">
+                          </jalali-date-picker>
+                        </div>
+                        <button class="btn btn-primary mx-1 mt-2"
+                          (click)="handleOkFilter(-1)">{{g[_language.lang].search}}</button>
+                        <button class="btn btn-danger mt-2"
+                          (click)="handleCancelFilter(-1)">{{g[_language.lang].cancellation}}</button>
+                      </ng-container>
+                    </ng-template>
+                    <div class="d-flex flex-column">
+                      <icon-set (click)="sortAsc('CreateDate')" iconKey="sortTop" iconClass="svg-custom4 d-block"
+                        width="1rem" height="1rem" style="width: 1rem;height: 1rem;" class="pointer" />
+                      <icon-set (click)="sortDesc('CreateDate')" iconKey="sortBottom" iconClass="svg-custom4 d-block"
+                        width="1rem" height="1rem" style="width: 1rem;height: 1rem;" class="pointer" />
+                    </div>
+                  </div>
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-template #recursiveList let-nodes>
+              <ng-container *ngFor="let item of nodes; index as index">
+                <!-- (click)="onItemChecked(item, true,index)" -->
+                <tr [attr.temp-status]="item.tempStatus" class="editable-row" [formGroup]="myForm"
+                  [style]="{'background-color':checkColorConfig(item) }">
+                  <td
+                    [nzChecked]="item[item.tempStatus == 0 ? 'Id':formKey.toString().split('.')[1]+'_Id'] === selectedRowId"
+                    (nzCheckedChange)="onItemChecked(item, $event,index)"></td>
+                  <td class="text-center" *ngIf="!formMetadataInput?.hierarchyKey"
+                    (click)="onItemChecked(item, true,index)">
+                    <span>{{ index + 1 + (!frontPagination ? pageSize : 20) * pageIndex }}</span>
+                  </td>
+                  <ng-container *ngFor="let head of columnsGrid">
+                    <td (click)="onItemChecked(item, true,index)" class="text-start"
+                      *ngIf="head.formControlName == 'Title' && formMetadataInput?.hierarchyKey"
+                      [nzIndentSize]="(item.LevelNo) * 20" [nz-tooltip]="(item[head.formControlName + '_Name'] 
+                ?? item[head.formControlName + '_' + head.dependentDisplay] 
+                ?? item[head.formControlName])" [nzShowExpand]="formMetadataInput?.hierarchyKey && !item.IsLastLevel"
+                      [(nzExpand)]="item.expand" (nzExpandChange)="collapse(udtData.data, item, $event)"
+                      [hidden]="!head.checked">
+                      <span>{{item[head.formControlName]}}</span>
+                    </td>
+                    <td (click)="onItemChecked(item, true,index)" class="text-center editable-cell"
+                      [ngClass]="{'text-end px-2': head.formControlName == 'TotalCode' , 'text-center': head.formControlName != 'TotalCode'}"
+                      *ngIf="!(head.formControlName == 'Title' && formMetadataInput?.hierarchyKey)" [nz-tooltip]="(item[head.formControlName + '_Name'] 
+                    ?? item[head.formControlName + '_' + head.dependentDisplay] 
+                    ?? item[head.formControlName])" [hidden]="!head.checked">
+
+                      <!-- حالت غیر ویرایشی -->
+                      <span *ngIf="!item.isEditing">
+                        <!-- فیلدهای وابسته -->
+                        <span *ngIf="head.dependentTo && head.formControlType!='multiselect'">
+                          {{
+                          item[head.formControlName + "_" + head.dependentDisplay]
+                          ? item[head.formControlName + "_" + head.dependentDisplay]
+                          : item[head.formControlName + "_Name"]
+                          }}
+                        </span>
+                        <span *ngIf="head.formControlType == 'json'">
+                          {{ extractTitles(item[head.formControlName]) }}
+                        </span>
+                        <!-- فیلدهای bit -->
+                        <span *ngIf="!head.dependentTo && head.formControlType == 'bit'">
+                          {{
+                          head.formControlType == "bit"
+                          ? item[head.formControlName] == true
+                          ? g[_language.lang].yes
+                          : item[head.formControlName] == false
+                          ? g[_language.lang].no
+                          : ""
+                          : item[head.formControlName]
+                          }}
+                        </span>
+
+                        <!-- فیلدهای Money -->
+                        <span *ngIf="!head.dependentTo && head.formatTypes && head.formatTypes.indexOf('Money') > -1">
+                          {{ item[head.formControlName]?.toString() | money }}
+                        </span>
+
+                        <!-- فیلدهای Gregorian -->
+                        <span
+                          *ngIf="!head.dependentTo && head.formatTypes && head.formatTypes.indexOf('Gregorian') > -1">
+                          {{ item[head.formControlName]?.toString() }}
+                        </span>
+
+                        <!-- فیلدهای Jalali -->
+                        <span *ngIf="!head.dependentTo && head.formatTypes && head.formatTypes.indexOf('Jalali') > -1">
+                          {{
+                          item[head.formControlName]?.toString()
+                          | toJalali : (head.formControlType == "datetime" ? "hasTime" : "")
+                          }}
+                        </span>
+
+                        <!-- فیلدهای Number -->
+                        <span *ngIf="!head.dependentTo && head.formatTypes && head.formatTypes.indexOf('Number') > -1">
+                          {{ item[head.formControlName] }}
+                        </span>
+
+                        <!-- mention -->
+                        <span *ngIf="head.formControlType == 'mention'">
+                          {{ item[head.formControlName] }}
+                        </span>
+
+                        <!-- سایر فیلدها -->
+                        <span
+                          *ngIf="!head.dependentTo && !head.formatTypes && head.formControlType != 'bit' && head.formControlType != 'percent'&& head.formControlType != 'json'">
+                          {{ item[head.formControlName] }}
+                        </span>
+
+                        <!-- لینک -->
+                        <!-- <button nz-button class="btn btn-1Main btn-primary m-0 radius-10-px color1 w-100"
+                          *ngIf="head.formControlType=='link'"
+                          (click)="formLinkClick(head)">{{g[this._language.lang].open}}</button> -->
+                        <!-- new style for link -->
+                        <button class="ant-btn-i" *ngIf="head.formControlType=='link'" nz-button
+                          (click)="formLinkClick(head)" nz-tooltip="{{head.labelTitle}}"
+                          nzTooltipOverlayClassName="numeric-input">
+                          <icon-set iconKey="{{head.icon}}" height="20px" width="20px"></icon-set>
+                        </button>
+                        <!-- درصد -->
+                        <span *ngIf="head.formControlType && head.formControlType.indexOf('percent') > -1">
+                          <nz-progress *ngIf="item && item[head.formControlName]" [nzStrokeWidth]="10"
+                            [nzStrokeColor]="{ '0%': '#520404', '100%': '#87d068' }" nzStrokeLinecap="round"
+                            nzType="circle" [nzPercent]="item[head.formControlName] * 100 | toFixed : 3"
+                            style="width: 30px;"></nz-progress>
+                        </span>
+                      </span>
+
+                      <!-- حالت ویرایشی -->
+                      <ng-container *ngIf="item.isEditing">
+                        <!-- select معمولی وابسته -->
+                        <nz-select
+                          *ngIf="head.dependentTo && head.formControlType!='multiselect' && head.formControlType!='list' && head.isSys!=true"
+                          nzShowSearch formControlName="{{ head.formControlName }}"
+                          (ngModelChange)="selectChange($event, head)"
+                          class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder enter-as-tab"
+                          (keydown.enter)="onEnterKey($event, index, head.formControlName, head, item)">
+                          <nz-option [nzValue]="" [nzLabel]="'------'"></nz-option>
+                          <nz-option *ngFor="let x of dependentBatchGrid[head.formControlName]"
+                            [nzValue]="x[head.dependentField].toString()" [nzLabel]="x[head.dependentDisplay]">
+                          </nz-option>
+                        </nz-select>
+                        <div *ngIf="head.formControlType == 'json'" class="">
+                          <input class="d-none" formControlName="{{ head.formControlName }}">
+                          <ng-container *ngFor="let value of dependentsData">
+                            <div class="d-flex flex-column flex-grow-1">
+                              <span class="ms-2 mt-2 mb-0 text-start"> {{ value.EntityTitle }}</span>
+                              <nz-select nzShowSearch (ngModelChange)="selectChange($event,head)"
+                                (keydown.enter)="onEnterKey($event, index, head.formControlName, head, item)"
+                                [(ngModel)]="ngModelBindings[value.EntityName]" [ngModelOptions]="{standalone: true}"
+                                class="w-100 custom_input fk-h-39 bg-F8F7F3 enter-as-tab placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder font-14">
+                                <nz-option [nzValue]="null" nzLabel="------" aria-selected="true"></nz-option>
+                                <nz-option *ngFor="let x of value.JsonResult "
+                                  nzValue="{{x.Id + ',' + value.TypeId + ',' + value.EntityName+','+x.Title}}"
+                                  nzLabel="{{ x.Title }}"></nz-option>
+                              </nz-select>
+                            </div>
+                          </ng-container>
+                        </div>
+
+                        <!-- select grid وابسته -->
+                        <div *ngIf="head.dependentTo && head.formControlType=='list' && head.isSys!=true">
+                          <input formControlName="{{ head.formControlName }}" class="d-none">
+                          <app-grid-select class="w-100 enter-as-tab" [isReadOnly]="head.isReadOnly"
+                            [options]="dependentBatchGrid[head.formControlName]" [displayValue]="head.dependentField"
+                            [displayProperty]="head.dependentDisplay" [placeholder]="''"
+                            [gridValue]="item[head.formControlName]" [multiple]="false"
+                            (selectionChange)="onSelectTable($event,head)"
+                            (keydown.enter)="onEnterKey($event, index, head.formControlName, head, item)">
+                          </app-grid-select>
+                        </div>
+
+                        <!-- multiselect وابسته -->
+                        <nz-select *ngIf="head.dependentTo && head.formControlType=='multiselect' && head.isSys!=true"
+                          nzShowSearch formControlName="{{ head.formControlName }}" [nzMode]="'multiple'"
+                          (ngModelChange)="dateChanged(head.formControlName)"
+                          class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder enter-as-tab"
+                          (keydown.enter)="onEnterKey($event, index, head.formControlName, head, item)">
+                          <nz-option *ngFor="let x of dependentBatchGrid[head.formControlName]"
+                            [nzValue]="x[head.dependentField]" [nzLabel]="x[head.dependentDisplay]">
+                          </nz-option>
+                        </nz-select>
+
+                        <!-- switch برای bit -->
+                        <div class=""
+                          *ngIf="!head.dependentTo && !head.formatTypes && head.formControlType == 'bit' && item.isEditing && head.isSys!=true">
+                          <nz-switch formControlName="{{ head.formControlName }}"
+                            [nzCheckedChildren]="g[_language.lang].yes" [nzUnCheckedChildren]="g[_language.lang].no"
+                            [title] [nzSize]="'small'"
+                            (keydown.enter)="onEnterKey($event, index, head.formControlName, head, item)"
+                            class="enter-as-tab">
+                          </nz-switch>
+                        </div>
+
+                        <!-- input برای Money -->
+                        <nz-form-control
+                          *ngIf="!head.dependentTo && head.formatTypes && head.formatTypes.indexOf('Money') > -1 && item.isEditing && head.isSys!=true"
+                          input-format inputFormat='Money'>
+                          <input nz-input value="{{ item[head.formControlName] | money}}"
+                            formControlName="{{ head.formControlName }}" (change)="toggle(head)"
+                            (keydown.enter)="onEnterKey($event, index, head.formControlName, head, item)"
+                            class="enter-as-tab" />
+                        </nz-form-control>
+
+                        <!-- datepicker برای Gregorian datetime -->
+                        <div
+                          *ngIf="!head.dependentTo && head.formatTypes && head.formatTypes.indexOf('Gregorian') > -1 && item.isEditing && head.isSys!=true && ['datetime'].indexOf(head.formControlType) > -1">
+                          <input [owlDateTime]="dt1" [owlDateTimeTrigger]="dt1"
+                            formControlName="{{ head.formControlName }}" [min]="dataEntry?.minDateValue(item,true)"
+                            [max]="dataEntry?.maxDateValue(item,true)"
+                            class="ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder enter-as-tab"
+                            (keydown.enter)="onEnterKey($event, index, head.formControlName, head, item)" />
+                          <owl-date-time #dt1></owl-date-time>
+                        </div>
+
+                        <!-- datepicker برای Gregorian date -->
+                        <div
+                          *ngIf="!head.dependentTo && head.formatTypes && head.formatTypes.indexOf('Gregorian') > -1 && item.isEditing && head.isSys!=true && ['date'].indexOf(head.formControlType) > -1">
+                          <input [min]="dataEntry?.minDateValue(item,true)" [max]="dataEntry?.maxDateValue(item,true)"
+                            [owlDateTime]="dt" [owlDateTimeTrigger]="dt" formControlName="{{ head.formControlName }}"
+                            class="ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder enter-as-tab"
+                            (keydown.enter)="onEnterKey($event, index, head.formControlName, head, item)" />
+                          <owl-date-time #dt [pickerType]="'calendar'"></owl-date-time>
+                        </div>
+
+                        <!-- jalali datepicker -->
+                        <jalali-date-picker [autoReadOnlyInput]="false"
+                          *ngIf="!head.dependentTo && head.formatTypes && head.formatTypes.indexOf('Jalali') > -1 && item.isEditing && head.isSys!=true"
+                          formControlName="{{ head.formControlName }}" (afterChange)="dateChanged(head.formControlName)"
+                          [timeEnable]="head.formControlType=='datetime'?true:false"
+                          [dateMax]="dataEntry?.maxDateValue(item,false)"
+                          [dateMin]="dataEntry?.minDateValue(item,false)"
+                          inputClass='ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder enter-as-tab'
+                          (keydown.enter)="onEnterKey($event, index, head.formControlName, head, item)">
+                        </jalali-date-picker>
+                
+
+
+
+                        <!-- input برای Number -->
+                        <nz-form-control
+                          *ngIf="!head.dependentTo && head.formatTypes && head.formatTypes.indexOf('Number') > -1 && item.isEditing && head.isSys!=true"
+                          input-format inputFormat='Number'>
+                          <input nz-input formControlName="{{ head.formControlName }}"
+                            (keydown.enter)="onEnterKey($event, index, head.formControlName, head, item)"
+                            class="enter-as-tab" />
+                        </nz-form-control>
+
+                        <!-- input معمولی -->
+                        <input
+                          *ngIf="!head.dependentTo && !head.formatTypes  && head.formControlType != 'bit' && head.formControlType != 'json' && head.formControlType != 'percent' && item.isEditing && head.isSys!=true && head.formControlType != 'editor'"
+                          nz-input formControlName="{{ head.formControlName }}"
+                          [type]="['int','bigint','smallint','tinyint','float','decimal'].indexOf(head.formControlType) > -1? 'number':'text'"
+                          (change)="toggle(head)"
+                          (keydown.enter)="onEnterKey($event, index, head.formControlName, head, item)"
+                          class="enter-as-tab" />
+                      </ng-container>
+                    </td>
+                  </ng-container>
+                  <td (click)="onItemChecked(item, true,index)" class="text-center">
+                    <div class="d-flex w-100 justify-content-center">
+                      <div class="p-1">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                          <rect width="32" height="32" rx="2" fill="#BFBFBF" />
+                          <path
+                            d="M22.9599 21.052C22.5809 20.1544 22.031 19.339 21.3407 18.6513C20.6525 17.9617 19.8373 17.4118 18.94 17.0321C18.932 17.0281 18.9239 17.0261 18.9159 17.0221C20.1675 16.1181 20.9811 14.6455 20.9811 12.9842C20.9811 10.2319 18.7512 8.00201 15.9989 8.00201C13.2467 8.00201 11.0168 10.2319 11.0168 12.9842C11.0168 14.6455 11.8304 16.1181 13.082 17.0241C13.0739 17.0281 13.0659 17.0301 13.0579 17.0342C12.1579 17.4138 11.3503 17.9583 10.6572 18.6534C9.96755 19.3415 9.41769 20.1568 9.038 21.054C8.66498 21.9324 8.46381 22.8742 8.44536 23.8284C8.44483 23.8498 8.44859 23.8711 8.45642 23.8911C8.46426 23.9111 8.47601 23.9293 8.49099 23.9446C8.50597 23.96 8.52387 23.9722 8.54363 23.9805C8.5634 23.9888 8.58463 23.9931 8.60608 23.9931H9.81143C9.89983 23.9931 9.97014 23.9228 9.97215 23.8364C10.0123 22.2855 10.6351 20.833 11.736 19.7322C12.8751 18.5931 14.3878 17.9663 15.9989 17.9663C17.6101 17.9663 19.1228 18.5931 20.2619 19.7322C21.3628 20.833 21.9855 22.2855 22.0257 23.8364C22.0277 23.9248 22.098 23.9931 22.1864 23.9931H23.3918C23.4132 23.9931 23.4345 23.9888 23.4542 23.9805C23.474 23.9722 23.4919 23.96 23.5069 23.9446C23.5219 23.9293 23.5336 23.9111 23.5414 23.8911C23.5493 23.8711 23.553 23.8498 23.5525 23.8284C23.5324 22.8681 23.3335 21.9339 22.9599 21.052ZM15.9989 16.4395C15.0768 16.4395 14.209 16.0799 13.5561 15.427C12.9032 14.7741 12.5436 13.9063 12.5436 12.9842C12.5436 12.0621 12.9032 11.1942 13.5561 10.5413C14.209 9.8884 15.0768 9.5288 15.9989 9.5288C16.921 9.5288 17.7889 9.8884 18.4418 10.5413C19.0947 11.1942 19.4543 12.0621 19.4543 12.9842C19.4543 13.9063 19.0947 14.7741 18.4418 15.427C17.7889 16.0799 16.921 16.4395 15.9989 16.4395Z"
+                            fill="white" />
+                        </svg>
+                      </div>
+                      <div>
+                        <div style="font-size: 0.85rem;">{{ item.CreatorFullname || "" }}</div>
+                        <div style="font-size: 0.75rem;color: #645d5d;">{{ item.CreateDate | toJalali : "hasTime"}}
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <ng-container *ngIf="item.expand && item.children?.length > 0">
+                  <ng-container *ngTemplateOutlet="recursiveList; context: {$implicit: item.children}"></ng-container>
+                </ng-container>
+              </ng-container>
+            </ng-template>
+            <ng-container *ngTemplateOutlet="recursiveList; context: {$implicit: queryResult}"></ng-container>
+          </tbody>
+          <nz-dropdown-menu #menu="nzDropdownMenu">
+            <div class="ant-table-filter-dropdown">
+              <div class="search-box">
+                <input type="text" nz-input placeholder="Search name" />
+                <button nz-button nzSize="small" nzType="primary" class="search-button">Search</button>
+                <button nz-button nzSize="small">Reset</button>
+              </div>
+            </div>
+          </nz-dropdown-menu>
+        </nz-table>
+        <div
+          style="width: 100%; overflow: visible; text-align: start; height: 0px; direction: ltr;padding-left: 5px; position: relative;">
+          <nz-select [(ngModel)]="pageSize" (ngModelChange)="pageSizeChanged($event)" *ngIf="queryResult?.length>0"
+            style="min-width: 110px; position: absolute; transform: translateY(-35px); width: 7.14rem; border-radius: 0.3rem !important;"
+            class="custom_input pageSelect bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder">
+            <nz-option nzValue="5" nzLabel="{{ g[_language.lang].page }}/5"></nz-option>
+            <nz-option *ngIf="totalRecords > 5" nzValue="10" nzLabel="{{ g[_language.lang].page }}/10"></nz-option>
+            <nz-option *ngIf="totalRecords > 10" nzValue="20" nzLabel="{{ g[_language.lang].page }}/20"></nz-option>
+            <nz-option *ngIf="totalRecords > 20" nzValue="40" nzLabel="{{ g[_language.lang].page }}/40"></nz-option>
+            <nz-option *ngIf="totalRecords > 40" nzValue="50" nzLabel="{{ g[_language.lang].page }}/50"></nz-option>
+            <nz-option *ngIf="totalRecords > 60" nzValue="80" nzLabel="{{ g[_language.lang].page }}/80"></nz-option>
+            <nz-option *ngIf="totalRecords > 80" nzValue="150" nzLabel="{{ g[_language.lang].page }}/150"></nz-option>
+            <nz-option *ngIf="totalRecords > 150" nzValue="300" nzLabel="{{ g[_language.lang].page }}/300"></nz-option>
+            <nz-option *ngIf="totalRecords > 300" nzValue="500" nzLabel="{{ g[_language.lang].page }}/500"></nz-option>
+            <nz-option nzValue="{{ totalRecords }}" nzLabel="{{ g[_language.lang].totalRecords }}"></nz-option>
+          </nz-select>
+        </div>
+      </div>
+      <!-- <nz-table #rowSelectionTable #udtData [nzData]="queryResult" [nzFrontPagination]="frontPagination"
+  [nzTotal]="totalRecords" [nzPageSize]="!frontPagination ? pageSize : 20" [nzPageIndex]="pageIndex + 1"
+  (nzPageIndexChange)="pageChange($event)" (nzQueryParams)="onQueryChange($event)" [nzLoading]="loading"
+  [nzScroll]="{ x: columnsLenght < 7 ? '50vw' : '95vw', y: '540px' }" nzSize="small">
+  <thead>
+    <tr>
+      <th nzLabel="#" [nzWidth]="'30px'">#</th>
+      <th [nzWidth]="'80px'" *ngIf="!formMetadataInput?.hierarchyKey" class="text-center  ">
+        {{ g[_language.lang].row }}
+      </th>
+      <ng-container *ngFor="let item of columnsGrid; index as i">
+        <th class="text-center  " [nzColumnKey]="item.formControlName">
+          <div class="d-flex justify-content-center">
+            <div class="flex-grow-1">{{ item.labelTitle }}</div>
+            <div class="d-flex">
+              <icon-set iconKey="filter" iconClass="svg-custom4" class="pointer" nz-popover nzPopoverTrigger="click"
+                [nzPopoverContent]="menu" [nzPopoverOverlayClickable]="false" [nzPopoverVisible]="item.showFilter"
+                (click)="visibleChange(i)"></icon-set>
+              <ng-template #menu>
+                <ng-container>
+                  <div [formGroup]="filterForm" class="ant-table-filter-dropdown">
+                    <label for="filter-text-{{ item.formControlName }}" class="mx-2 mb-1 pointer">{{ item.labelTitle
+                      }}</label>
+                    <input *ngIf="
+                ['date', 'datetime'].indexOf(item.formControlType) < 0 &&
+                item.formControlType != 'bit'
+              " type="text" nz-input id="filter-text-{{ item.formControlName }}"
+                      formControlName="{{ item.formControlName }}" />
+                    <jalali-date-picker *ngIf="['date', 'datetime'].indexOf(item.formControlType) > -1"
+                      [timeEnable]="false" [inputClass]="
+                'ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  '
+              " placeholder="{{ g[_language.lang].dateFrom}}" formControlName="{{ 'Ɵ' + item.formControlName }}">
+                    </jalali-date-picker>
+                    <jalali-date-picker *ngIf="['date', 'datetime'].indexOf(item.formControlType) > -1"
+                      [timeEnable]="false" [inputClass]="
+                'ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  '
+              " placeholder="{{ g[_language.lang].dateTo}}" formControlName="{{ 'λ' + item.formControlName }}">
+                    </jalali-date-picker>
+                    <div class="" *ngIf="item.formControlType == 'bit'">
+                      <nz-switch [nzCheckedChildren]="g[_language.lang].yes"
+                        [nzUnCheckedChildren]="g[_language.lang].no" [title] id="filter-text-{{ item.formControlName }}"
+                        formControlName="{{ item.formControlName }}" [nzSize]="'small'"></nz-switch>
+                    </div>
+                  </div>
+                  <button class="btn btn-primary mx-1 mt-2"
+                    (click)="handleOkFilter(i)">{{g[_language.lang].search}}</button>
+                  <button class="btn btn-danger mt-2"
+                    (click)="handleCancelFilter(i)">{{g[_language.lang].cancellation}}</button>
+                </ng-container>
+              </ng-template>
+              <div class="d-flex flex-column">
+                <icon-set (click)="sortAsc(item.formControlName)" iconKey="sortTop" iconClass="svg-custom4 d-block"
+                  width="1rem" height="1rem" style="width: 1rem;height: 1rem;" class="pointer" />
+                <icon-set (click)="sortDesc(item.formControlName)" iconKey="sortBottom" iconClass="svg-custom4 d-block"
+                  width="1rem" height="1rem" style="width: 1rem;height: 1rem;" class="pointer" />
+              </div>
+            </div>
+          </div>
+        </th>
+      </ng-container>
+      <th class="text-center  " [nzColumnKey]="'CreateDate'" nzWidth="140px">
+        <div class="d-flex justify-content-center">
+          <div class="flex-grow-1">{{ g[_language.lang].registrationDate}}</div>
+          <div class="d-flex">
+            <icon-set iconKey="filter" iconClass="svg-custom4" class="pointer" nz-popover nzPopoverTrigger="click"
+              [nzPopoverContent]="menu2" [nzPopoverOverlayClickable]="false" [nzPopoverVisible]="filterVisible"
+              (click)="visibleChange(-1)"></icon-set>
+            <ng-template #menu2>
+              <ng-container>
+                <div [formGroup]="filterForm" class="ant-table-filter-dropdown">
+                  <label class="mx-2 mb-1 pointer">{{ g[_language.lang].registrationDate
+                    }}</label>
+                  <jalali-date-picker [timeEnable]="false" [inputClass]="
+              'ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  '
+            " placeholder="{{ g[_language.lang].dateFrom}}" formControlName="{{ 'Ɵ' + 'CreateDate' }}">
+                  </jalali-date-picker>
+                  <jalali-date-picker [timeEnable]="false" [inputClass]="
+              'ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  '
+            " placeholder="{{ g[_language.lang].dateTo}}" formControlName="{{ 'λ' + 'CreateDate' }}">
+                  </jalali-date-picker>
+                </div>
+                <button class="btn btn-primary mx-1 mt-2"
+                  (click)="handleOkFilter(-1)">{{g[_language.lang].search}}</button>
+                <button class="btn btn-danger mt-2"
+                  (click)="handleCancelFilter(-1)">{{g[_language.lang].cancellation}}</button>
+              </ng-container>
+            </ng-template>
+            <div class="d-flex flex-column">
+              <icon-set (click)="sortAsc('CreateDate')" iconKey="sortTop" iconClass="svg-custom4 d-block" width="1rem"
+                height="1rem" style="width: 1rem;height: 1rem;" class="pointer" />
+              <icon-set (click)="sortDesc('CreateDate')" iconKey="sortBottom" iconClass="svg-custom4 d-block"
+                width="1rem" height="1rem" style="width: 1rem;height: 1rem;" class="pointer" />
+            </div>
+          </div>
+        </div>
+      </th>
+      <th class="text-center  " [nzColumnKey]="'CreatorId'">
+        {{ g[_language.lang].registrar}}
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <ng-template #recursiveList let-nodes>
+      <ng-container *ngFor="let item of nodes; index as index">
+        <tr [attr.temp-status]="item.tempStatus" class="editable-row" [formGroup]="myForm"
+          (click)="onItemChecked(item, true,index)" [style]="{'background-color':checkColorConfig(item) }">
+          <td [nzChecked]="item[item.tempStatus == 0 ? 'Id':formKey.toString().split('.')[1]+'_Id'] === selectedRowId"
+            (nzCheckedChange)="onItemChecked(item, $event,index)"></td>
+          <td class="text-center" *ngIf="!formMetadataInput?.hierarchyKey">
+            <span>{{ index + 1 + (!frontPagination ? pageSize : 20) * pageIndex }}</span>
+          </td>
+          <ng-container *ngFor="let head of columnsGrid">
+            <td class="text-start" *ngIf="head.formControlName == 'Title' && formMetadataInput?.hierarchyKey"
+              [nzIndentSize]="(item.LevelNo) * 20" [nzShowExpand]="formMetadataInput?.hierarchyKey && !item.IsLastLevel"
+              [(nzExpand)]="item.expand" (nzExpandChange)="collapse(udtData.data, item, $event)">
+              <span>{{item[head.formControlName]}}</span>
+            </td>
+            <td class="text-center editable-cell"
+              [ngClass]="{'text-end px-2': head.formControlName == 'TotalCode' , 'text-center': head.formControlName != 'TotalCode'}"
+              *ngIf="!(head.formControlName == 'Title' && formMetadataInput?.hierarchyKey)" [nz-tooltip]="(item[head.formControlName + '_Name'] 
+                    ?? item[head.formControlName + '_' + head.dependentDisplay] 
+                    ?? item[head.formControlName])">
+              
+              <span *ngIf="!item.isEditing">
+                <span *ngIf="head.dependentTo && head.formControlType!='multiselect'">
+                  {{
+                    item[head.formControlName + "_" + head.dependentDisplay]
+                    ? item[head.formControlName + "_" + head.dependentDisplay]
+                    : item[head.formControlName + "_Name"]
+                  }}
+                </span>
+                <span *ngIf="head.formControlType == 'json'">
+ {{ extractTitles(item[head.formControlName]) }}
+                </span>
+                <span *ngIf="!head.dependentTo && head.formControlType == 'bit'">
+                  {{
+                    head.formControlType == "bit"
+                    ? item[head.formControlName] == true
+                    ? g[_language.lang].yes
+                    : item[head.formControlName] == false
+                    ? g[_language.lang].no
+                    : ""
+                    : item[head.formControlName]
+                  }}
+                </span>
+                <span *ngIf="!head.dependentTo && head.formatTypes && head.formatTypes.indexOf('Money') > -1">
+                  {{ item[head.formControlName]?.toString() | money }}
+                </span>
+                <span *ngIf="!head.dependentTo && head.formatTypes && head.formatTypes.indexOf('Gregorian') > -1">
+                  {{ item[head.formControlName]?.toString() }}
+                </span>
+                <span *ngIf="!head.dependentTo && head.formatTypes && head.formatTypes.indexOf('Jalali') > -1">
+                  {{
+                    item[head.formControlName]?.toString()
+                    | toJalali : (head.formControlType == "datetime" ? "hasTime" : "")
+                  }}
+                </span>
+                <span *ngIf="!head.dependentTo && head.formatTypes && head.formatTypes.indexOf('Number') > -1">
+                  {{ item[head.formControlName] }}
+                </span>
+                <span *ngIf="!head.dependentTo && !head.formatTypes && head.formControlType != 'bit' && head.formControlType != 'percent'&& head.formControlType != 'json'">
+                  {{ item[head.formControlName] }}
+                </span>
+                <button nz-button class="btn btn-1Main btn-primary m-0 radius-10-px color1 w-100"
+                  *ngIf="head.formControlType=='link'"
+                  (click)="formLinkClick(head)">{{g[this._language.lang].open}}</button>
+                <span *ngIf="head.formControlType && head.formControlType.indexOf('percent') > -1">
+                  <nz-progress *ngIf="item && item[head.formControlName]" [nzStrokeWidth]="10"
+                    [nzStrokeColor]="{ '0%': '#520404', '100%': '#87d068' }" nzStrokeLinecap="round" nzType="circle"
+                    [nzPercent]="item[head.formControlName] * 100 | toFixed : 3" [nzWidth]="30"></nz-progress>
+                </span>
+              </span>
+              <ng-container *ngIf="item.isEditing">
+                <nz-select *ngIf="head.dependentTo && head.formControlType!='multiselect' && head.formControlType!='list' && head.isSys!=true" nzShowSearch
+                  formControlName="{{ head.formControlName }}"
+                   (ngModelChange)="selectChange($event, head)"
+                  class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder enter-as-tab"
+                  (keydown.enter)="onEnterKey($event, index, head.formControlName, head, item)">
+                  <nz-option [nzValue]="" [nzLabel]="'------'"></nz-option>
+                  <nz-option *ngFor="let x of dependentBatchGrid[head.formControlName]" [nzValue]="x[head.dependentField]"
+                    [nzLabel]="x[head.dependentDisplay]">
+                  </nz-option>
+                </nz-select>
+                <div *ngIf="head.formControlType == 'json'" class="">
+                  <input class="d-none" formControlName="{{ head.formControlName }}">
+                <ng-container *ngFor="let value of dependentsData">
+                  <div class="d-flex flex-column flex-grow-1">
+                   <span class="ms-2 mt-2 mb-0 text-start"> {{ value.EntityTitle }}</span>
+                  <nz-select nzShowSearch  (ngModelChange)="selectChange($event,head)" (keydown.enter)="onEnterKey($event, index, head.formControlName, head, item)"
+                 [(ngModel)]="ngModelBindings[value.EntityName]" [ngModelOptions]="{standalone: true}"
+                    class="w-100 custom_input fk-h-39 bg-F8F7F3 enter-as-tab placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder font-14">
+                    <nz-option [nzValue]="null" nzLabel="------" aria-selected="true"></nz-option>                   
+                    <nz-option *ngFor="let x of value.JsonResult " nzValue="{{x.Id + ',' + value.TypeId + ',' + value.EntityName+','+x.Title}}" nzLabel="{{ x.Title }}"></nz-option>
+                  </nz-select>
+                  </div>
+                </ng-container>
+              </div>
+                <div *ngIf="head.dependentTo && head.formControlType=='list' && head.isSys!=true">
+                  <input formControlName="{{ head.formControlName }}" class="d-none">
+                  <app-grid-select class="w-100 enter-as-tab" [options]="dependentBatchGrid[head.formControlName]"
+                    [displayValue]="head.dependentField" [displayProperty]="head.dependentDisplay"
+                    [placeholder]="''" [gridValue]="item[head.formControlName]" [multiple]="false"
+                    (selectionChange)="onSelectTable($event,head)"
+                    (keydown.enter)="onEnterKey($event, index, head.formControlName, head, item)">
+                  </app-grid-select>
+                </div>
+                <nz-select *ngIf="head.dependentTo && head.formControlType=='multiselect' && head.isSys!=true" nzShowSearch
+                  formControlName="{{ head.formControlName }}" [nzMode]="'multiple'"
+                  (ngModelChange)="dateChanged(head.formControlName)"
+                  class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder enter-as-tab"
+                  (keydown.enter)="onEnterKey($event, index, head.formControlName, head, item)">
+                  <nz-option *ngFor="let x of dependentBatchGrid[head.formControlName]" [nzValue]="x[head.dependentField]"
+                    [nzLabel]="x[head.dependentDisplay]">
+                  </nz-option>
+                </nz-select>
+                <div class="" *ngIf="!head.dependentTo && !head.formatTypes && head.formControlType == 'bit' && item.isEditing && head.isSys!=true">
+                  <nz-switch formControlName="{{ head.formControlName }}" [nzCheckedChildren]="g[_language.lang].yes"
+                    [nzUnCheckedChildren]="g[_language.lang].no" [title] [nzSize]="'small'"
+                    (keydown.enter)="onEnterKey($event, index, head.formControlName, head, item)" class="enter-as-tab">
+                  </nz-switch>
+                </div>
+                <nz-form-control *ngIf="!head.dependentTo && head.formatTypes && head.formatTypes.indexOf('Money') > -1 && item.isEditing && head.isSys!=true"
+                  input-format inputFormat='Money'>
+                  <input nz-input value="{{ item[head.formControlName] | money}}"
+                    formControlName="{{ head.formControlName }}" (change)="toggle(head)"
+                    (keydown.enter)="onEnterKey($event, index, head.formControlName, head, item)" class="enter-as-tab" />
+                </nz-form-control>
+                <div *ngIf="!head.dependentTo && head.formatTypes && head.formatTypes.indexOf('Gregorian') > -1 && item.isEditing && head.isSys!=true && ['datetime'].indexOf(head.formControlType) > -1">
+                  <input [owlDateTime]="dt1" [owlDateTimeTrigger]="dt1" formControlName="{{ head.formControlName }}"
+                    [min]="dataEntry?.minDateValue(item,true)" [max]="dataEntry?.maxDateValue(item,true)"
+                    class="ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder enter-as-tab"
+                    (keydown.enter)="onEnterKey($event, index, head.formControlName, head, item)" />
+                  <owl-date-time #dt1></owl-date-time>
+                </div>
+                <div *ngIf="!head.dependentTo && head.formatTypes && head.formatTypes.indexOf('Gregorian') > -1 && item.isEditing && head.isSys!=true && ['date'].indexOf(head.formControlType) > -1">
+                  <input [min]="dataEntry?.minDateValue(item,true)" [max]="dataEntry?.maxDateValue(item,true)"
+                    [owlDateTime]="dt" [owlDateTimeTrigger]="dt" formControlName="{{ head.formControlName }}"
+                    class="ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder enter-as-tab"
+                    (keydown.enter)="onEnterKey($event, index, head.formControlName, head, item)" />
+                  <owl-date-time #dt [pickerType]="'calendar'"></owl-date-time>
+                </div>
+                <jalali-date-picker *ngIf="!head.dependentTo && head.formatTypes && head.formatTypes.indexOf('Jalali') > -1 && item.isEditing && head.isSys!=true"
+                  formControlName="{{ head.formControlName }}" (afterChange)="dateChanged(head.formControlName)"
+                  [timeEnable]="head.formControlType=='datetime'?true:false"
+                  [dateMax]="dataEntry?.maxDateValue(item,false)" [dateMin]="dataEntry?.minDateValue(item,false)"
+                  inputClass='ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder enter-as-tab'
+                  (keydown.enter)="onEnterKey($event, index, head.formControlName, head, item)">
+                </jalali-date-picker>
+                <nz-form-control *ngIf="!head.dependentTo && head.formatTypes && head.formatTypes.indexOf('Number') > -1 && item.isEditing && head.isSys!=true"
+                  input-format inputFormat='Number'>
+                  <input nz-input formControlName="{{ head.formControlName }}"
+                    (keydown.enter)="onEnterKey($event, index, head.formControlName, head, item)" class="enter-as-tab" />
+                </nz-form-control>
+                <input *ngIf="!head.dependentTo && !head.formatTypes  && head.formControlType != 'bit' && head.formControlType != 'json' && head.formControlType != 'percent' && item.isEditing && head.isSys!=true && head.formControlType != 'editor'"
+                  nz-input formControlName="{{ head.formControlName }}" [type]="['int','bigint','smallint','tinyint','float','decimal'].indexOf(head.formControlType) > -1? 'number':'text'"
+                  (change)="toggle(head)" (keydown.enter)="onEnterKey($event, index, head.formControlName, head, item)" class="enter-as-tab" />
+              </ng-container>
+            </td>
+          </ng-container>
+          <td class="text-center">
+            {{ item.CreateDate | toJalali : "hasTime" }}
+          </td>
+          <td class="text-center">
+            {{ item.CreatorFullname || "" }}
+          </td>         
+        </tr>
+        <ng-container *ngIf="item.expand && item.children?.length > 0">
+          <ng-container *ngTemplateOutlet="recursiveList; context: {$implicit: item.children}"></ng-container>
+        </ng-container>
+      </ng-container>
+    </ng-template>
+    <ng-container *ngTemplateOutlet="recursiveList; context: {$implicit: queryResult}"></ng-container>
+  </tbody>
+  <nz-dropdown-menu #menu="nzDropdownMenu">
+    <div class="ant-table-filter-dropdown">
+      <div class="search-box">
+        <input type="text" nz-input placeholder="Search name" />
+        <button nz-button nzSize="small" nzType="primary" class="search-button">Search</button>
+        <button nz-button nzSize="small">Reset</button>
+      </div>
+    </div>
+  </nz-dropdown-menu>
+</nz-table> -->
+    </div>
+  </div>
+</div>
+<p class="text-danger text-center" *ngIf="hasTempData">{{ g[_language.lang].saveData }}</p>

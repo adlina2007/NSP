@@ -1,0 +1,35 @@
+<nz-tabset nzType="editable-card" [(nzSelectedIndex)]="selectedTabIndex" (nzSelectedIndexChange)="onTabChange($event)"
+     (nzClose)="closeTab($event)" style="width: 100%;">
+     <nz-tab *ngFor="let tab of tabs; let i = index" [nzTitle]="tab.title" nz-icon="tab.icon" [nzClosable]="true"
+          class="tabFix">
+          <ng-container #someForm></ng-container>
+     </nz-tab>
+</nz-tabset>
+<!-- <nz-modal nzTitle="{{g[_language.lang].save}}" [nzFooter]="' '" [(nzVisible)]="showClose"
+     (nzAfterClose)="onModalClosed()">
+     <ng-container *nzModalContent>
+          <span mat-dialog-title>{{g[_language.lang].doYouWantToSaveChanges}}</span>
+          <div mat-dialog-actions class="text-end">
+               <button class="btn btn-danger" (click)="onCloseCancel()">{{g[_language.lang].no}}</button>
+               &nbsp;
+               <button class="btn btn-primary" (click)="onCloseConfirm()">{{g[_language.lang].yes}}</button>
+          </div>
+     </ng-container>
+</nz-modal> -->
+     <nz-modal nzTitle="{{g[_language.lang].save}}" [(nzVisible)]="showClose" [nzClosable]="true" (nzOnCancel)="onModalClosed()"
+          [nzFooter]="null">
+          <ng-container *nzModalContent>
+               <p>{{g[_language.lang].doYouWantToSaveChanges}}</p>
+               <div class="text-end mt-3">
+                    <!-- <button class="btn btn-secondary me-2" (click)="onModalClosed()">
+                         {{g[_language.lang].cancel}}
+                    </button> -->
+                    <button class="btn btn-danger me-2" (click)="onCloseCancel()">
+                         {{g[_language.lang].no}}
+                    </button>
+                    <button class="btn btn-primary" (click)="onCloseConfirm()">
+                        {{g[_language.lang].yes}}
+                    </button>
+               </div>
+          </ng-container>
+     </nz-modal>

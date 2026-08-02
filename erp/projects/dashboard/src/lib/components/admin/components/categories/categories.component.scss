@@ -1,0 +1,9 @@
+::ng-deep {
+    .item-icon {
+        min-width: 2.6rem;
+        * {
+            width: 100%;
+            height: auto;
+        }
+    }
+}

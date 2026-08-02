@@ -1,0 +1,77 @@
+<div class="w-100">
+    <h4 class="text-start mt-2 direction-rtl">{{g[_language.lang].systemAccessbility}} {{nzModalData.role.roleName}}</h4>
+    
+    <!-- Search Filter -->
+    <div class="search-container d-flex align-items-center">
+        <input type="text" [(ngModel)]="AccessFilter" placeholder="{{g[_language.lang].search}}" class="form-control w-50" />
+        <button nz-button nzType="link" type="button" (click)="Filter()"
+            class="no-shadow radius-100-px d-flex align-items-center m-2 btn-1">
+            <span class="text-007B77">{{g[_language.lang].search}}</span>
+        </button>
+    </div>
+
+   
+    <!-- Grouped Table View by Resource -->
+    <div class="direction-rtl mt-4 grouped-view" *ngIf="!isLoading && groupedClaims.size > 0">
+        <div *ngFor="let resource of uniqueResources" class="mb-4 resource-group">
+            <div class="resource-header">
+                <h6 class="mb-0">
+                    {{getResourceTitle(resource) | titlecase}} 
+                </h6>
+                
+            </div>
+            <nz-table 
+                #resourceTable
+                [nzData]="groupedClaims.get(resource) || []" 
+                [nzFrontPagination]="true"
+                [nzShowPagination]="true"
+                [nzPageSize]="10"
+                [nzPageIndex]="1"
+                nzBordered 
+                nzSize="small"
+               >
+                <thead>
+                    <tr>
+                        <th style="width: 30%">{{g[_language.lang].systemAccessbility}}</th>
+                        <th style="width: 50%">{{g[_language.lang].title}}</th>
+                        <th style="width: 20%">{{g[_language.lang].accesses}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let claim of resourceTable.data">
+                        <td>
+                            <code>{{parseClaimValue(claim.value).action}}</code>
+                        </td>
+                        <td>{{claim.title}}
+                        <td class="text-center">
+                            <nz-switch [(ngModel)]="claim.checked" 
+                                      id="claim-{{claim.id}}" 
+                                      [nzSize]="'small'"
+                                      (ngModelChange)="onClaimChange(claim)">
+                            </nz-switch>
+                        
+                    </tr>
+                </tbody>
+            </nz-table>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- Footer -->
+    <div class="w-100 d-flex align-items-center mt-5" *nzModalFooter>
+        <button nz-button nzType="link" type="button" (click)="destroyModal(true)"
+            class="no-shadow radius-100-px d-flex align-items-center m-2 btn-1">
+            <icon-set iconKey="close"></icon-set>&nbsp;
+            <span class="text-007B77">{{g[_language.lang].close}}</span>
+        </button>
+
+        <button nz-button nzType="primary" type="submit" (click)="save()" [nzLoading]="isSaving"
+            class="btn btn-1Main btn-primary mx-2 radius-10-px color1">
+            <icon-set iconKey="SaveMain" iconClass="svg-custom2BTNMain"></icon-set>&nbsp;
+            <span>{{g[_language.lang].confirmation}}</span>
+        </button>
+    </div>
+</div>

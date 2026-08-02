@@ -1,0 +1,14 @@
+<div
+  class="diagram-parent"
+>
+  <flow-designer [isEditModal]="isEditModal" [xml]="xml" [processId]="processId"
+    [url]="diagramUrl"
+    (importDone)="handleImported($event)"
+  ></flow-designer>
+
+  <div class="import-error" *ngIf="importError">
+    <strong>Failed to render diagram: </strong>
+    {{ importError.message }}
+  </div>
+</div>
+

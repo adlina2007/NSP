@@ -1,0 +1,182 @@
+<div 
+  class="app-grid-select " 
+  [class.dropdown-open]="isOpen"
+  [class.multiple]="multiple"
+  [class.tree-view]="isTreeView"
+  
+>
+  <div 
+    class="select-trigger" 
+    (click)="toggleDropdown()"
+    #triggerElement
+  >
+    <span *ngIf="!multiple">
+      {{ getDisplayValue() }}
+    </span>
+    <div class="selected-values" *ngIf="multiple">
+      <span *ngIf="!selectedOptions || selectedOptions?.length === 0" >
+        {{ placeholder }}
+      </span>
+      <div *ngIf="!!selectedOptions && selectedOptions?.length > 0" class="selected-tags">
+        <span class="selected-tag" *ngFor="let option of getVisibleSelectedOptions(); let i = index">
+          {{ option[displayProperty] }}
+          <span class="tag-remove" (click)="removeOption(option, $event)">×</span>
+        </span>
+        <span *ngIf="!!selectedOptions && selectedOptions?.length > maxVisibleItems" class="more-count">
+          +{{ getHiddenItemsCount() }} more
+        </span>
+      </div>
+    </div>
+    <div class="trigger-controls">
+      <span class="dropdown-arrow">▼</span>
+      <span class="clear-icon" (click)="clearAll()">×</span>
+    </div>
+  </div>
+<div 
+  class="dropdown-table overflow-auto" 
+  *ngIf="isOpen"
+  [style.top.px]="dropdownPosition.top"
+  [style.min-width.px]="dropdownPosition.width"
+  [class.dropdown-left]="dropdownPosition.openLeft"
+  [class.dropdown-rtl]="isBodyRTL"
+  (click)="$event.stopPropagation()"
+>
+    <div class="search-container" *ngIf="(options && options.length > 0 ) || globalSearchTerm">
+      <label>{{g[this._language.lang].search}} :</label>
+      <input
+      #searchGridInput
+        type="text"
+        class="search-input"
+        placeholder="Search "
+        [(ngModel)]="globalSearchTerm"
+        (ngModelChange)="applyGlobalSearch()"
+        (click)="$event.stopPropagation()"
+        (keydown)="onSearchKeydown($event)"
+      />
+      <span *ngIf="globalSearchTerm" class="search-clear" (click)="clearGlobalSearch($event)">×</span>
+    </div>
+
+    <nz-table
+      #basicTable
+      [nzData]="isTreeView ? flatData : options"
+      [nzFrontPagination]="true"
+      [nzShowPagination]="true"
+      [nzPageSize]="10"
+      class="option-table mt-2 mx-auto"
+      [class.tree-table]="isTreeView"
+    >
+      <thead>
+  <tr>
+    <th *ngIf="multiple && showCheckboxes" class="checkbox-column">
+      <label class="select-all-checkbox">
+        <input 
+          type="checkbox" 
+          [checked]="isAllSelected()"
+          (change)="toggleSelectAll($event)"
+          (click)="$event.stopPropagation()"
+        />
+        Select All
+      </label>
+    </th>
+
+    <th class="tree-expand-column" *ngIf="isTreeView"></th>
+
+    <th
+      *ngFor="let col of columns; let i = index"
+      [class.d-none]="!isEqual && col.key === displayValue"
+      class="text-center"
+    >
+      <div class="column-header">
+        <span>{{ col.header }}</span>
+
+        <!-- Filter Icon -->
+        <icon-set
+          iconKey="filter"
+          iconClass="svg-custom4"
+          class="pointer filter-icon"
+          nz-popover
+          nzPopoverTrigger="click"
+          [nzPopoverContent]="filterTemplate"
+          [nzPopoverOverlayClickable]="false"
+          [(nzPopoverVisible)]="filterVisible[i]"
+          (click)="onFilterIconClick(i, $event)"
+        >
+        </icon-set>
+
+        <!-- Popover Content -->
+        <ng-template #filterTemplate>
+          <div class="filter-popover" (click)="$event.stopPropagation()">
+            <input
+              type="text"
+              nz-input
+              placeholder="Search..."
+              [(ngModel)]="columnFilters[col.key]"
+              (ngModelChange)="applyFilters()"
+            />
+            <div class="filter-actions">
+              <button nz-button nzSize="small" (click)="clearFilter(col.key, i)">
+                Clear
+              </button>
+            </div>
+          </div>
+        </ng-template>
+
+      </div>
+    </th>
+  </tr>
+</thead>
+
+      <tbody>
+        <tr
+          *ngFor="let option of basicTable.data; let i = index"
+          #rowRef
+          (click)="selectOption(option)"
+          (mouseenter)="highlightedIndex = i"
+          [class.selected]="isOptionSelected(option)"
+          [class.tree-node]="isTreeView"
+          [class.has-children]="isTreeView && hasChildren(option)"
+          [class.expanded]="isTreeView && option.expanded"
+          [class.highlighted]="i === highlightedIndex"
+          class="table-row"
+          [style.padding-left.px]="isTreeView ? (option.level || 0) * 20 + 10 : 10"
+        >
+          <!-- Checkbox for each row -->
+          <td *ngIf="multiple && showCheckboxes" class="checkbox-column">
+            <input 
+              type="checkbox" 
+              [checked]="isOptionSelected(option)"
+              (click)="$event.stopPropagation()"
+              (change)="toggleOptionSelection(option, $event)"
+            />
+          </td>
+          
+          <!-- Tree expand/collapse icon with + and - -->
+          <td *ngIf="isTreeView" class="tree-expand-column">
+            <span 
+              *ngIf="hasChildren(option)"
+              class="tree-expand-icon"
+              (click)="toggleNode(option, $event)"
+              [class.expanded]="option.expanded"
+            >
+              {{ option.expanded ? '−' : '+' }}
+            </span>
+            <span *ngIf="!hasChildren(option)" class="tree-no-children">
+              •
+            </span>
+          </td>
+          
+          <td
+            *ngFor="let col of columns"
+            [class.d-none]="!isEqual && col.key === displayValue"
+          >
+            {{ option[col.key] }}
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+    
+    <div *ngIf="options?.length === 0" class="no-options">
+      No options available
+    </div>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+<section *ngIf="item">
+    <column-bar-chart *ngIf="chartType == 'XY'" [config]="item" [data]="item.data"></column-bar-chart>
+    <vertical-chart *ngIf="chartType == 'XY_Vert'" [config]="item" [data]="item.data"></vertical-chart>
+    <gantt-chart *ngIf="chartType == 'Gantt'" [config]="item" [data]="item.data"></gantt-chart>
+    <pie-chart *ngIf="chartType == 'Pie'" [config]="item" [data]="item.data"></pie-chart>
+    <gauge-with-bands-chart *ngIf="chartType == 'GaugeWithBands'" [config]="item"
+        [data]="item.data"></gauge-with-bands-chart>
+    <gauge-solid-chart *ngIf="chartType == 'GaugeSolid'" [config]="item" [data]="item.data"></gauge-solid-chart>
+    <gauge-with-two-axes-chart *ngIf="chartType == 'GaugewithTwoAxes'" [config]="item" [data]="item.data">
+    </gauge-with-two-axes-chart>
+    <donut-chart *ngIf="chartType == 'Donut'" [config]="item" [data]="item.data"></donut-chart>
+    <line-graph-chart *ngIf="chartType == 'LineGraph'" [config]="item" [data]="item.data"></line-graph-chart>
+    <simple-treemap-chart *ngIf="chartType == 'SimpleTreemap'" [config]="item"
+        [data]="item.data"></simple-treemap-chart>
+    <funnel-chart *ngIf="chartType == 'Funnel'" [config]="item" [data]="item.data"></funnel-chart>
+    <bubble-chart *ngIf="chartType == 'Bubble'" [config]="item" [data]="item.data"></bubble-chart>
+    <clustered_column_chart [config]="item" [data]="item.data" *ngIf="chartType == 'Clustered_Column'">
+    </clustered_column_chart>
+    <div class="w-100 border-bottom d-flex mb-3">
+    </div>
+</section>

@@ -1,0 +1,11 @@
+
+
+<h2 *ngIf="widgets[0]&&widgets[0].chartCategory">{{widgets[0].chartCategory.title}}</h2>
+<section class="widget-container d-flex flex-wrap">
+    <section *ngFor="let item of widgets" class="{{widgetSizeClasses['colSpan_' + item.colSpan]}} p-2">
+        <form-widget *ngIf="item.cartType == 'Form'" [widgetItem]="item" ></form-widget>
+        <flow-widget *ngIf="item.cartType == 'Flow'" [widgetItem]="item" ></flow-widget>
+        <chart-widget *ngIf="item.cartType == 'Chart'" [widgetData]="item"></chart-widget>
+        <grid-widget *ngIf="item.cartType == 'Grid'"></grid-widget>
+    </section>
+</section>

@@ -1,0 +1,37 @@
+@use "sass:color";
+
+::ng-deep {
+
+  // .option-content {
+  //   $color: #0000ff;
+  // }
+  // .option-content1 {
+  //   $color: #ff0000;
+  // }
+  .task_crud_modal_page {
+    .ant-modal {
+      width: 100% !important;
+      min-width: 25rem;
+      max-width: 65rem;
+    }
+  }
+
+  jalali-date-picker input[data-jdp] {
+    margin-bottom: 0.2rem;
+    direction: ltr;
+    border: none;
+    height: 20px;
+  }
+
+  .EnableClass {
+    display: none;
+  }
+
+  .DisableClass {
+    display: contents;
+  }
+
+  .ant-collapse-content>.ant-collapse-content-box {
+    padding: 1px 8px 1px 1px;
+  }
+}

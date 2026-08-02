@@ -1,0 +1,19 @@
+<div class="border border-1  shadow "
+    style="width: 340px;height: 104px; align-content: center; border-radius: 10px; border:1px solid #f2f2f2;">
+    <div class="justify-content-center align-items-center d-flex ">
+        <div class="col-3 justify-content-center" style="direction: ltr; padding-left: 5px;">
+            <icon-set [iconKey]="widgetItem.icon" [iconClass]="'h-1'" [width]="'44'" [height]="'44'"></icon-set>
+        </div>
+        <div class="col-7  justify-content-end" style="margin-bottom: 5px;">
+            <div class="col-12  justify-content-center align-items-center" *ngIf="numberItem">
+                <nz-spin nzSimple nzSize="large" class="position-absolute" *ngIf="spinner"></nz-spin>                
+                <span type="text" [id]="widgetItem.id+'_number'" style="width: 3rem; border: 0px;padding: 5px;">{{numberItem[0].NumberValue}}</span>
+                <span *ngIf="numberConfig.postFix" class="font-bold"style="color: #6d7280; font-size: 1rem;">{{numberConfig.postFix}}</span>
+            </div>
+            <div class="col-12">{{widgetItem.caption}}</div>
+        </div>
+        <div class="col-2 justify-content-center" style="direction: ltr; padding-left: 20px;padding-top: 20px;height: 100px;">
+             <icon-set iconKey="threeDot" ></icon-set>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,10 @@
+::ng-deep {
+  .role_crud_modal_page {
+    .ant-modal {
+      width: 100%;
+      min-width: 25rem;
+    }
+  }
+  .hiddenClass{display: none;}
+  .noHiddenClass{display:contents;}
+}

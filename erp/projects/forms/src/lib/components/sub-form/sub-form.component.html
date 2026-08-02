@@ -1,0 +1,9 @@
+<!-- [formTempStatus]="tempStatus" -->
+<grid-view [formKey]="formKey" [refresh]="refresh" [editId]="parentId"  [formMetadataInput]="formMetadataInput" [dataEntry]="dataEntry"
+    (setFormCommand)="setForm($event)" [readonly]="readonly" [specialAccesses]="specialAccesses"
+    (getFormCommand)="getForm($event)" (syncCommand)="synchByServer()" (beforeOpenSubform)="beforeOpenModal($event)"
+    (afterCloseSubform)="afterCloseModal()"  [dependentBatchGrid]="dependentBatchGrid" [parentEntityName]="parentEntityName"></grid-view>
+<div>
+    <data-entry #dataEntry *ngIf="!modalOpened" class="d-none" [formKey]="formKey" (afterEdit)="toggle(false)" [formMetadataInput]="formMetadataInput"
+        (afterSave)="toggle(false)" (dependentBatch)="dependentBatch($event)"></data-entry>
+</div>

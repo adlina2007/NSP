@@ -1,0 +1,119 @@
+<button class="radius-12-px ms-2 btn-1" (click)="showModal()" nz-button nzType="primary">
+  <icon-set iconKey="add" iconClass="mx-1 svg-custom2"></icon-set>
+  {{ g[_language.lang].addMenu}}
+</button>
+<hr />
+
+<!-- Expandable Table -->
+<nz-table #expandableTable [nzData]="listOfMapData" nzTableLayout="fixed">
+  <thead>
+    <tr>
+      <th [nzWidth]="'25px'">#</th>
+      <th  [nzWidth]="'100px'">{{ g[_language.lang].menuName }}</th>
+      <th [nzWidth]="'50px'">{{ g[_language.lang].displayPriority }}</th>
+      <th [nzWidth]="'50px'">{{ g[_language.lang].isSide }}</th>
+      <th [nzWidth]="'120px'">{{ g[_language.lang].FormLink }}</th>
+      <th [nzWidth]="'80px'">{{ g[_language.lang].operation }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    <ng-container *ngFor="let data of expandableTable.data">
+      <ng-container *ngFor="let item of mapOfExpandedData[data.key]">
+        <ng-container *ngIf="(item.parent && item.parent.expand) || !item.parent">
+          <tr>
+            <td
+              [nzIndentSize]="item.level! * 20"
+              [nzShowExpand]="hasChildren(item)"
+              [(nzExpand)]="item.expand"
+              (nzExpandChange)="collapse(mapOfExpandedData[data.key], item, $event)">
+              <div class="d-flex align-items-center">
+                <div [innerHTML]="item.icon" class="me-2" *ngIf="item.icon" style="width: 1.15rem; height: 1.15rem;"></div>
+                       
+              </div>
+            </td>
+            <td>  {{item.displayName}}  </td>
+            <td>{{ item.priority }}</td>
+            <td>
+              {{ item.isSide ? g[_language.lang].yes : g[_language.lang].no }}
+            </td>
+            <td>{{ item.route }}</td>
+            <td>
+              <button 
+                nz-button 
+                nzType="text" 
+                nzSize="small"
+                (click)="openModalEdit(item)">
+                 <icon-set iconKey="edit" iconClass="svg-custom2h"></icon-set>
+              </button>
+              <button 
+                nz-button 
+                nzType="text" 
+                nzSize="small"
+                nz-popconfirm 
+                [nzPopconfirmTitle]="g[_language.lang].sureDeleteRecord"
+                (nzOnConfirm)="deleteMenu(item.id)">
+                <icon-set iconKey="delete" iconClass="svg-customFillRed"></icon-set>
+              </button>
+            </td>
+          </tr>
+        </ng-container>
+      </ng-container>
+    </ng-container>
+  </tbody>
+</nz-table>
+
+<!-- Modal -->
+<nz-modal [(nzVisible)]="isModalVisible" nzTitle="{{modalTitle}}" [nzFooter]="null" nzWidth="70vw"
+  (nzOnCancel)="close()">
+  <ng-container *nzModalContent>
+    <div class="col-12 d-flex justify-content-start flex-wrap" [formGroup]="myForm">
+      <div class="col-lg-4 col-sm-6 col-12">
+        <label>{{ g[_language.lang].menuName}}:</label>
+        <input nz-input placeholder="{{g[_language.lang].insertMenuName}}" formControlName="displayName" />
+      </div>
+      <div class="col-lg-4 col-sm-6 col-12">
+        <label for="parent">{{g[_language.lang].parentField}} :</label>
+        <nz-select id="parent" nzShowSearch class="w-100 px-1" formControlName="parentId">
+          <nz-option [nzLabel]="'------'" [nzValue]="null"></nz-option>
+          <nz-option *ngFor="let item of flatData" [nzLabel]="item.displayName" [nzValue]="item.id"></nz-option>
+        </nz-select>
+      </div>
+      <div class="col-lg-4 col-sm-6 col-12">
+        <label>{{g[_language.lang].displayPriority}}</label>
+        <input nz-input placeholder="{{g[_language.lang].enterDisplayPriority}}" type="number"
+          formControlName="priority" />
+      </div>
+      <div class="col-lg-4 col-sm-6 col-12">
+        <label>{{g[_language.lang].icon}}:</label>
+        <textarea nz-input formControlName="icon"></textarea>
+      </div>
+      <div class="col-lg-4 col-sm-6 col-12 d-flex justify-content-center align-items-center">
+        <label for="toggleCol4">{{g[_language.lang].ShowSystemName}} </label>
+        <input id="toggleCol4" class="mx-1" type="checkbox" (change)="toggleCol4Visibility($event)" />
+      </div>
+      <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12" *ngIf="showCol4One">
+        <label for="routes">{{g[_language.lang].FormLink}}</label>
+        <input id="routes" type="text" nz-input formControlName="route" />
+      </div>
+      <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12" *ngIf="showCol4Two">
+        <label for="route">{{g[_language.lang].formName}}</label>
+        <nz-select id="route" nzShowSearch class="w-100" formControlName="route">
+          <nz-option *ngFor="let item of listTable" [nzLabel]="item.description"
+            [nzValue]="'forms/' + item.schemaName + '.' + item.tableName + '/' + item.description"></nz-option>
+        </nz-select>
+      </div>
+      <div class="col-lg-4 col-sm-6 col-12 d-flex flex-column mt-2">
+        <label>{{g[_language.lang].isSide}}:</label>
+        <nz-switch formControlName="isSide"></nz-switch>
+      </div>
+    </div>
+    <div class="col-12 d-flex justify-content-end mt-2">
+      <button class="radius-12-px ms-2 btn-1" (click)="close()" nz-button nzType="primary">
+        {{ g[_language.lang].close}}
+      </button>
+      <button class="radius-12-px ms-2 btn-1" (click)="save()" nz-button nzType="primary">
+        {{ g[_language.lang].save}}
+      </button>
+    </div>
+  </ng-container>
+</nz-modal>

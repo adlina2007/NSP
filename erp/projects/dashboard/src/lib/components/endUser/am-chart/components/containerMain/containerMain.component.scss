@@ -1,0 +1,38 @@
+::ng-deep {
+  canvas.am5-layer-30 {
+    padding-top: 100px;
+}
+  .widget-item {
+    flex-basis: 13%;
+  }
+  .widget-item,
+  .widget-section {
+    transition: ease-out 0.6s;
+    max-height: 64vh;
+  }
+  .widget-section.collapse-section {
+    max-height: 0 !important;
+  }
+  .widget-item.selected {
+    box-shadow: #0296e0 0px 0px 0.86rem 1px !important;
+  }
+  .widget-item:hover {
+    transform: scale(1.05);
+    box-shadow: #333 0px 0px 0.86rem 1px;
+  }
+  .widget-renderer-modal .ant-modal {
+    min-width: 480px;
+    width: 98% !important;
+  }
+  .resource-filter-modal .ant-modal {
+    min-width: 480px;
+    width: 68% !important;
+  }
+.ChartTitle{
+  font-weight: bold;
+}
+.requestPanel{
+    border-radius: 10px;
+    border: 1px solid #eaeaea;
+}
+}

@@ -1,0 +1,14 @@
+<div class="modal-body">
+  <div class="table-scroll-container" style="direction: rtl !important;">
+    <section class="d-flex flex-wrap" style="direction: ltr !important;">
+      <sql-editor [sqlDbConnectionId]="resource.sqlDbConnectionInfoId" [initialQuery]="resource.query"
+        (queryChange)="onQueryChange($event)"></sql-editor>
+    </section>
+    <br>
+    <div style="text-align: left;">
+      <button class="btn btn-success float-right" style="margin-right: 1rem;" (click)="showConfirmationDialog()">
+        {{g[_language.lang].save}}
+      </button>
+    </div>
+  </div>
+</div>

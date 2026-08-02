@@ -1,0 +1,48 @@
+<!-- -->
+<div class="col-12">
+    <div class="col-12 px-1">
+        <div style=" padding: 9px 8px 10px 0px">
+            <icon-set iconKey="tools" (click)="toggleTools()"  iconClass="svg-customHeader"></icon-set>            
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="justify-content-center page-column"
+            style=" box-shadow: 0px 4px 12px 0px #0000001A; background-color: #F2FAFF;z-index: 9;"
+            [ngClass]="{'w-auto px-1': !isClosed, 'w-0 p-0': isClosed}">
+            <div class="align-content-center justify-content-center" style="min-height: 90%; min-width: 30px;"
+                [ngStyle]="{display: isClosed ? 'none' :  'block'}">
+                <div class="mb-1 pointer text-center" nz-tooltip nzTooltipTitle="calendar"  
+                    (click)="calendar()" [ngStyle]="{display: isClosed ? 'none' :  'block'}">
+                    <icon-set iconKey="Calender" height="20" width="20" iconClass="svg-customHeader"></icon-set>
+                </div>
+                <div class="mb-1 pointer text-center" nz-tooltip nzTooltipTitle="{{g[_Language.lang].chat}}"  >
+                    <ng-container *ngIf="chatAccess">
+                        <trigger-chat > </trigger-chat>
+                    </ng-container>
+                </div>
+                <div class="mb-1 pointer text-center" nz-tooltip nzTooltipTitle="ai agent"  >
+                    <icon-set (click)="aiAgent()" iconKey="aiAgent" height="20" width="20" iconClass="svg-customHeader" ></icon-set>
+                </div>
+                <div class="mb-1 pointer text-center" nz-tooltip nzTooltipTitle="language"  >
+                    <div class="justify-content-center d-flex">
+                        <a nz-dropdown [nzDropdownMenu]="menu">
+                            <icon-set iconKey="earth" height="20" width="20" iconClass="svg-customHeader" ></icon-set>
+                        </a>
+                    </div>
+                    <nz-dropdown-menu #menu="nzDropdownMenu" class=" mx-2">
+                        <ul nz-menu>
+                            <li nz-menu-item>
+                                <i (click)="directionChanged('en')"><img
+                                        src="../../../assets/icons/usa.png"><span>&nbsp;English</span></i>
+                            </li>
+                            <li nz-menu-item>
+                                <i (click)="directionChanged('fa')"><img
+                                        src="../../../assets/icons/iran.png"><span>&nbsp;فارسی</span></i>
+                            </li>
+                        </ul>
+                    </nz-dropdown-menu>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,182 @@
+<div class="col-12 d-flex justify-content-between flex-wrap">
+  <!-- <div class="col-md-3 col-6">
+    <span class="title">{{ g[_language.lang].formsList}}</span>
+  </div> -->
+  <div class="col-md-3 col-5">
+    <nz-input-group [nzSuffix]="suffixIconSearch">
+      <input type="text" nz-input placeholder="{{g[_language.lang].search}}" (keyup)="search($event)" />
+
+    </nz-input-group>
+    <ng-template #suffixIconSearch>
+      <icon-set [iconKey]="'search'"></icon-set>
+    </ng-template>
+   
+  </div>
+   <div class="col-md-2 d-flex justify-content-end mt-1">
+         <button class="  ant-btn-i" (click)="getData()" nz-tooltip="{{ g[_language.lang].loadAgain }}"
+          nzTooltipOverlayClassName="numeric-input">
+          <icon-set iconKey="refresh" class="svg-custom2"></icon-set>
+        </button>
+    </div>
+</div>
+<div class="d-flex justify-content-start flex-column h-100">
+  <!-- [nzScroll]="{ x: '1100px', y: 'calc(100vh - 270px)' }" -->
+  <nz-table [nzShowQuickJumper]="true" #nzTable [nzSize]="'small'" [nzScroll]="{ x: '1100px' }" [nzShowPagination]="true" 
+    [nzFrontPagination]="true" [nzData]="listTable" nzTableLayout="fixed" (nzQueryParams)="tableQueryChanged($event)"
+    [nzTotal]="listTable?.length" [nzPageSize]="pageSize" class="w-100 mt-2 ant-table-custom">
+    <thead [ngStyle]="{'color': '#fff'}">
+      <tr>
+        <th [nzWidth]="'10px'">{{g[_language.lang].row}}</th>
+        <th [nzSortFn]="true" nzColumnKey="tableName" [nzWidth]="'50px'">{{g[_language.lang].table}}</th>
+        <th [nzSortFn]="true" nzColumnKey="tableType" [nzWidth]="'20px'">{{g[_language.lang].tableKind}}</th>
+        <th [nzSortFn]="true" nzColumnKey="moduleExplanation" [nzWidth]="'35px'">{{g[_language.lang].CFG_ModuleG_Id}}
+        </th>
+        <th [nzSortFn]="true" nzColumnKey="formRoles" [nzWidth]="'40px'">{{g[_language.lang].formRole}}</th>
+        <th [nzSortFn]="true" nzColumnKey="displayName" [nzWidth]="'50px'">{{g[_language.lang].menuName}}</th>
+        <th [nzSortFn]="true" nzColumnKey="description" [nzWidth]="'50px'">{{g[_language.lang].formName}}</th>
+        <ng-container *ngFor="let item of tableTitles">
+          <th [nzLeft]="item.type == 'action'" [nzWidth]="item.type == 'action'? '50px': '80px'">
+            {{ g[_language.lang][item.displayName] }}
+            <nz-dropdown-menu #userFilterMenu="nzDropdownMenu">
+              <div class="ant-table-filter-dropdown">
+                <div [formGroup]="myForm2" class="search-box">
+                  <input type="text" nz-input placeholder="{{g[_language.lang][item.displayName]}}"
+                    formControlName="phrase" />
+                  <div class="w-100 d-flex justify-content-between">
+                    <button nz-button nzSize="small" nzType="primary" (click)="getDataSearch()"
+                      class="search-button bg-base-btn radius-6-px">
+                      {{g[_language.lang].search}}
+                    </button>
+                    <button nz-button nzSize="small" (click)="resetFilter()" class="radius-6-px">
+                      {{g[_language.lang].cancellation}}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </nz-dropdown-menu>
+          </th>
+        </ng-container>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let data of nzTable.data;let i = index">
+        <td>
+          <div>{{ (i + 1) + (pageIndex-1)*pageSize}}</div>
+        </td>
+        <td>
+          <div class="text-end px-2">{{data.schemaName}}.{{data.tableName}}</div>
+        </td>
+        <td>
+          <div>{{data.tableType}}</div>
+        </td>
+        <td>{{data.moduleExplanation}}</td>
+        <td>{{data.formRoles}}</td>
+        <td>
+          <div class="text-start px-2">
+            {{ data.displayName }}
+          </div>
+        </td>
+        <td>
+          <div class="text-start px-2">
+            {{ data.description ? data.description : data.tableName }}
+          </div>
+        </td>
+        <td *ngFor="let item of tableTitles" [nzLeft]="item.type == 'action'">
+          <div *ngIf="item.type == 'action'" class="align-items-center d-flex">
+            <button nz-tooltip="{{g[_language.lang].setting}}" type="button" nz-button nzType="primary"
+              class="addButton px-2 m-1  " nzTooltipOverlayClassName="numeric-input"
+              (click)="formRoute('/forms/'+'openFormSetting*'+(data.description? data.description : data.tableName)+'/'+(g[_language.lang].setting)+'_'+(data.description? data.description : data.tableName)+'/' +(data.schemaName + '.' + data.tableName))">
+              <icon-set iconKey="setting"></icon-set>&nbsp;
+            </button>
+            <button nz-tooltip="{{g[_language.lang].createSubForm}}" type="button" nz-button nzType="primary"
+              class="addButton px-2 m-1  " nzTooltipOverlayClassName="numeric-input"
+              (click)="openFormDesign(data,true)">
+              <icon-set iconKey="form" iconClass="svg-custom2"> </icon-set>&nbsp;
+            </button>
+            <button nz-tooltip="{{g[_language.lang].showFrom}}" type="button" nz-button nzType="primary"
+              class="roles-btn m-1 px-2  " nzTooltipOverlayClassName="numeric-input"
+              (click)="formRoute(('/forms/'+ data.schemaName + '.' + data.tableName+'/'+(data.description? data.description : data.tableName)))">
+              <icon-set iconKey="showInformation" class="transformSVGoperation"></icon-set>&nbsp;
+            </button>
+            <button nz-tooltip="{{g[_language.lang].uploadReportFile}}" type="button" nz-button nzType="primary"
+              nzTooltipOverlayClassName="numeric-input" class="btn-warning m-1 px-1 py-0   "
+              (click)="openUploadModal(data.schemaName + '.' + data.tableName)">
+              <icon-set iconKey="UploadFile" />&nbsp;
+            </button>
+            <button nz-tooltip="{{g[_language.lang].delete}}" type="button" nz-button class="cancel-btn m-1 px-2  "
+              nz-popconfirm nzTooltipOverlayClassName="numeric-input"
+              nzPopconfirmTitle="{{g[_language.lang].sureDeleteRecord}}"
+              (nzOnConfirm)="deleteRow(data.schemaName +'.'+ data.tableName)">
+              <icon-set iconKey="RedDeleteFile" iconClass="svg-custom2"></icon-set>&nbsp;
+            </button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+</div>
+<!-- Upload Modal -->
+<nz-modal [(nzVisible)]="isUploadModalVisible" [nzWidth]="'70vw'" [nzTitle]="g[_language.lang].uploadReportFile"
+  (nzOnCancel)="handleCancel()" (nzOnOk)="handleOk()">
+  <ng-container *nzModalContent [formGroup]="myForm">
+    <div>
+      <label> {{ g[_language.lang].name}} </label>
+      <input type="text" formControlName="templateName" nz-input />
+    </div>
+
+    <div class="mt-2">
+      <label> {{ g[_language.lang].uploadFile}} (.mrt) </label>
+      <input type="file" (change)="onFileSelected($event)" nz-input accept=".mrt" />
+    </div>
+    <div class="mt-2">
+      <label> {{ g[_language.lang].default}} </label>
+
+      <nz-switch formControlName="isDefault"></nz-switch>
+    </div>
+    <hr />
+    <div>
+      <nz-table #nzTable [nzScroll]="{ x: '1100px' }" [nzSize]="'small'" [nzShowPagination]="false"
+        [nzData]="entityTable" class="w-100 mt-2 ant-table-custom">
+        <thead>
+          <tr>
+            <th>{{g[_language.lang].row}}</th>
+            <th>{{ g[_language.lang].fileName}}</th>
+            <th>{{ g[_language.lang].name}}</th>
+            <th>{{ g[_language.lang].default}}</th>
+            <th>{{ g[_language.lang].operation}}</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let data of nzTable.data; let i = index">
+            <td>
+              <div>
+                {{ i + 1 }}
+              </div>
+            </td>
+            <td>
+              {{data.fileName}}
+            </td>
+            <td>
+              {{data.templateName}}
+            </td>
+            <td>
+              {{
+              data.isDefault
+              ? g[_language.lang].is
+              : g[_language.lang].isnot
+              }}
+            </td>
+            <td>
+              <span class="WidgetIcon font-18 pointer mx-1" nz-popconfirm *ngxPermissionsOnly="['Root']"
+                nzPopconfirmTitle="{{g[_language.lang].sureDeleteChart}}" nzPopconfirmPlacement="bottom"
+                (nzOnConfirm)="deleteFile(data.id)">
+                <icon-set [iconKey]="'delete'"></icon-set>
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </div>
+  </ng-container>
+</nz-modal>

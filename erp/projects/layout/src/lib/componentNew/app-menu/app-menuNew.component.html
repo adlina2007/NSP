@@ -1,0 +1,119 @@
+<nz-layout class="side-layout" [ngClass]="{'w-0': isCollapsed}">
+    <nz-sider class="bgColorSideMenu" nzCollapsible [(nzCollapsed)]="isCollapsed" [nzTrigger]="null" class="h-100"
+        [ngClass]="{'MenuStyle': isDesktop, 'MenuStyleMobile': !isDesktop}">
+        <div *ngIf="isDesktop" class="d-flex justify-content-center align-items-center px-2" id="menu-profile"
+            style="    padding: 24px;">
+            <div class="app-header-item d-flex align-items-center">
+                <logoNew (onTrigger)="triggerMenu()" />
+            </div>
+            <div class="app-header-item d-flex align-items-center">
+                <span class="lblcompanyName">{{companyName}}</span>
+            </div>
+        </div>
+        <ul nz-menu nzMode="inline" [nzInlineCollapsed]="isCollapsed" class="h-100"
+            style="overflow-y: auto; overflow-x: hidden; background: transparent; ">
+            <ng-container *ngFor="let item of getFilteredMenu(null)">
+                <div
+                    *ngxPermissionsOnly="['Root', 'part.Forms.'+item.entityName+'.Form', 'part.Pages.'+item.id+'.Form']">
+                    <li nz-submenu *ngIf="hasChildren(item.id)" [nzTitle]="titleTemp" (click)="linkClicked(item)"
+                        [ngClass]="{'has-link': !(!item.route)}">
+
+                        <ng-template #titleTemp>
+                            <!--    *ngxPermissionsOnly="['Root', 'part.Forms.'+item.entityName+'.Form', 'part.Pages.'+item.id+'.Form']" -->
+                            <div>
+                                <span *ngIf="item.icon?.length > 1"
+                                    [innerHTML]="_Sanetizer.bypassSecurityTrustHtml(item.icon)" class="mx-1"></span>
+                                <span>{{item.displayName}}</span>
+                            </div>
+                        </ng-template>
+                        <ul>
+                            <ng-container *ngFor="let item2 of getFilteredMenu(item.id)">
+                                <div
+                                    *ngxPermissionsOnly="['Root', 'part.Forms.'+item2.entityName+'.Form', 'part.Pages.'+item2.id+'.Form']">
+                                    <li nz-submenu [nzTitle]="titleTemp2" *ngIf="hasChildren(item2.id)"
+                                        (click)="linkClicked(item2)" [ngClass]="{'has-link': !(!item2.route)}">
+                                        <ng-template #titleTemp2>
+                                            <div
+                                                *ngxPermissionsOnly="['Root', 'part.Forms.'+item2.entityName+'.Form', 'part.Pages.'+item2.id+'.Form']">
+                                                <span *ngIf="item2.icon?.length > 1"
+                                                    [innerHTML]="_Sanetizer.bypassSecurityTrustHtml(item2.icon)"
+                                                    class="mx-1"></span>
+                                                <span>{{item2.displayName}}</span>
+                                            </div>
+                                        </ng-template>
+                                        <ul>
+                                            <ng-container *ngFor="let item3 of getFilteredMenu(item2.id)">
+                                                <li nz-submenu [nzTitle]="titleTemp3" *ngIf="hasChildren(item3.id)"
+                                                    (click)="linkClicked(item3)"
+                                                    [ngClass]="{'has-link': !(!item3.route)}">
+                                                    <ng-template #titleTemp3>
+                                                        <div
+                                                            *ngxPermissionsOnly="['Root', 'part.Forms.'+item3.entityName+'.Form', 'part.Pages.'+item3.id+'.Form']">
+                                                            <span *ngIf="item3.icon?.length > 1"
+                                                                [innerHTML]="_Sanetizer.bypassSecurityTrustHtml(item3.icon)"
+                                                                class="mx-1"></span>
+                                                            <span>{{item3.displayName}}</span>
+                                                        </div>
+                                                    </ng-template>
+                                                    <ul>
+                                                        <ng-container *ngFor="let item4 of getFilteredMenu(item3.id)">
+                                                            <div
+                                                                *ngxPermissionsOnly="['Root', 'part.Forms.'+item4.entityName+'.Form', 'part.Pages.'+item4.id+'.Form']">
+                                                                <li nz-submenu [nzTitle]="item4.displayName"
+                                                                    *ngIf="hasChildren(item4.id)"
+                                                                    (click)="linkClicked(item4)"
+                                                                    [ngClass]="{'has-link': !(!item4.route)}">
+                                                                </li>
+                                                                <li nz-menu-item *ngIf="!hasChildren(item4.id)"
+                                                                    (click)="linkClicked(item4)"
+                                                                    [ngClass]="{'has-link': !(!item4.route)}">
+                                                                    {{item4.displayName}}
+                                                                </li>
+                                                            </div>
+                                                        </ng-container>
+                                                    </ul>
+                                                </li>
+                                                <li nz-menu-item *ngIf="!hasChildren(item3.id)"
+                                                    (click)="linkClicked(item3)"
+                                                    [ngClass]="{'has-link': !(!item3.route)}">
+                                                    {{item3.displayName}}
+                                                </li>
+                                            </ng-container>
+                                        </ul>
+                                    </li>
+                                    <li nz-menu-item *ngIf="!hasChildren(item2.id)" (click)="linkClicked(item2)"
+                                        [ngClass]="{'has-link': !(!item2.route)}">
+                                        <div
+                                            *ngxPermissionsOnly="['Root', 'part.Forms.'+item2.entityName+'.Form', 'part.Pages.'+item2.id+'.Form']">
+                                            {{item2.displayName}}</div>
+                                    </li>
+                                </div>
+                            </ng-container>
+                        </ul>
+
+                    </li>
+                    <li nz-menu-item *ngIf="!hasChildren(item.id)" (click)="linkClicked(item)"
+                        [ngClass]="{'has-link': !(!item.route)}">
+                        <div
+                            *ngxPermissionsOnly="['Root', 'part.Forms.'+item.entityName+'.Form', 'part.Pages.'+item.id+'.Form']">
+                            <span *ngIf="item.icon?.length > 1"
+                                [innerHTML]="_Sanetizer.bypassSecurityTrustHtml(item.icon)" class="mx-1"></span>
+                            <span>{{item.displayName}}</span>
+                        </div>
+                    </li>
+                </div>
+            </ng-container>
+
+        </ul>
+        <div *ngIf="!isDesktop" class="d-flex justify-content-between align-items-center px-2" id="menu-profile">
+            <div class="app-header-item d-flex align-items-center">
+                <menu-triggerNew (onTrigger)="triggerMenu()" />
+            </div>
+            <div class="app-header-item d-flex align-items-center">
+                <profileNew class="d-block h-100 p-1 radius-100" />
+            </div>
+        </div>
+    </nz-sider>
+    <div class="h-100 flex-grow-1 bg-transparent" (click)="triggerMenu()"></div>
+
+</nz-layout>

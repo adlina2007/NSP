@@ -1,0 +1,38 @@
+.sparklines-wrapper {
+  width: 100%;
+  overflow: auto;
+}
+
+.sparkline-row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+.col-ticker {
+  font-size: 1em;
+  width: 17%;
+  padding: 0.2em 0.4em;
+  font-weight: bold;
+ font-family: "IRANSansFaNum" !important;
+}
+
+.col-change {
+  font-size: 1em;
+  width: 17%;
+  padding: 0.2em 0.4em;
+  text-align: center;
+  font-weight: bold;
+font-family: "IRANSansFaNum" !important;
+  &.positive {
+    color: #50b300;
+  }
+
+  &.negative {
+    color: #b30000;
+  }
+}
+
+.col-chart {
+  padding: 0.2em 0.4em;
+}

@@ -1,0 +1,128 @@
+<div class="d-flex flex-wrap col-12 justify-content-start">
+    <div class="col-12 mb-2">
+        <button nz-button class="btn btn-1   btn-success mx-2 radius-10-px" [nzLoading]="loading"
+            (click)="saveForm()">
+            <icon-set iconKey="add" iconClass="svg-custom2"></icon-set>
+            <span class="mx-2">{{g[_language.lang].save}}</span>
+        </button>
+        <button nz-button class="btn btn-1   btn-primary mx-2 radius-10-px" (click)="clearForm()">
+            <icon-set iconKey="add" iconClass="svg-custom2"></icon-set>
+            <span class="mx-2">{{g[_language.lang].new}}</span>
+        </button>
+    </div>
+    <hr class="w-100" />
+    <div class="col-12 mb-2">
+        <form class="col-12 d-flex flex-wrap" [formGroup]="myForm">
+            <nz-input-group class="radius-12-px px-2 col-lg-3 col-md-4 col-sm-6 col-12">
+                <label for="">{{g[_language.lang].codeType}}</label>
+                <nz-select
+                    class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                    formControlName="cfG_CodesList_Id">
+                    <nz-option *ngFor="let item of codeList" [nzValue]="item.CFG_CodesList_Id"
+                        [nzLabel]="item.Title">
+                        {{item.Title}}
+                    </nz-option>
+                </nz-select>
+            </nz-input-group>
+            <nz-input-group class="radius-12-px px-2 col-lg-3 col-md-4 col-sm-6 col-12">
+                <label for="">{{g[_language.lang].codeDescription}}</label>
+                <input
+                    class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                    type="text" nz-input formControlName="description" />
+            </nz-input-group>
+            <nz-input-group class="radius-12-px px-2 col-lg-3 col-md-4 col-sm-6 col-12">
+                <label for="">{{g[_language.lang].codeLength}}</label>                
+                <nz-select
+                    class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                    formControlName="lookup_Id">
+                    <nz-option *ngFor="let item of codeLengths" [nzValue]="item.id" [nzLabel]="item.title">
+                        {{item.title}}
+                    </nz-option>
+                </nz-select>
+            </nz-input-group>
+            <nz-input-group class="radius-12-px px-2 col-lg-3 col-md-4 col-sm-6 col-12">
+                <label for="">{{g[_language.lang].codeLevel}}</label>
+                <input
+                    class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                    type="number" nz-input formControlName="levelsNumber" (change)="levelChange()" />
+            </nz-input-group>
+            <hr class="w-100">
+            <nz-input-group class="radius-12-px px-2 col-12">                
+                <div *ngFor="let struct of structureArray.controls;let j = index" formArrayName="structure"
+                    class="d-flex flex-wrap">
+                    <ng-container [formGroupName]="j" class="w-100 direction-rtl">
+                        <nz-input-group class="radius-12-px px-2 col-lg-3 col-md-4 col-sm-6 col-12">
+                            <label for="">{{g[_language.lang].title}}</label>
+                            <input
+                                class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                                type="text" nz-input formControlName="title" />
+                        </nz-input-group>
+                        <nz-input-group class="radius-12-px px-2 col-lg-3 col-md-4 col-sm-6 col-12">
+                            <label for="">{{g[_language.lang].codeLength}}</label>
+                            <input
+                                class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                                type="text" nz-input formControlName="length" />
+                        </nz-input-group>
+                        <nz-input-group class="radius-12-px px-2 col-lg-3 col-md-4 col-sm-6 col-12">
+                            <label for="">{{g[_language.lang].codeStatus}}</label>                            
+                            <nz-select
+                                class="w-100 custom_input bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                                formControlName="codeStatus">
+                                <nz-option *ngFor="let item of codeStatuses" [nzValue]="item.id" [nzLabel]="item.title">
+                                    {{item.title}}
+                                </nz-option>
+                            </nz-select>
+                        </nz-input-group>
+                        <nz-input-group
+                            class="d-flex align-items-baseline justify-content-start radius-12-px px-2 col-lg-3 col-md-4 col-sm-6 col-12">
+                            <label for="">{{g[_language.lang].howToNumber}}</label>
+                            <input class="  mx-2 w-auto" type="checkbox" nz-input formControlName="howToNumber" />
+                        </nz-input-group>
+                    </ng-container>
+                </div>
+            </nz-input-group>
+        </form>
+    </div>
+    <hr class="w-100" />
+    <div class="d-flex col-12">
+        <nz-spin [nzSpinning]="loading" class="w-100">
+            <nz-table [nzData]="codeStructureList" #nzTable class="w-100">
+                <thead class="div-header">
+                    <tr>
+                        <th>#</th>
+                        <th>{{g[_language.lang].codeType}}</th>
+                        <th>{{g[_language.lang].codeDescription}}</th>
+                        <th>{{g[_language.lang].codeLength}}</th>
+                        <th>{{g[_language.lang].codeLevel}}</th>
+                        <th>{{g[_language.lang].active}}</th>
+                        <th>{{g[_language.lang].operation}}</th>
+                    </tr>
+                </thead>
+                <tbody class="div-body">
+                    <tr *ngFor="let data of nzTable.data; let i = index">
+                        <td>{{i+1}}</td>
+                        <td>{{getCodeListTitle(data.cfG_CodesList_Id)}}</td>
+                        <td>{{data.title}}</td>
+                        <td>{{getCodeLengthTitle(data.lookup_Id)}}</td>
+                        <td>{{data.levelsNumber}}</td>
+                        <td>{{data.isActive? g[_language.lang].active: g[_language.lang].inActive}}</td>
+                        <td>
+                            <button  class="btn " (click)="selectRecord(data)">
+                                <icon-set iconKey="Pen" iconClass="svg-custom2"></icon-set>
+               
+                            </button>
+                            <button *ngIf="data.isActive" class="btn " nz-popconfirm nzPopconfirmTitle="{{g[_language.lang].sureDeleteRecord}}" 
+                                    (nzOnConfirm)="deleteRow(data.cfG_CodeStructure_Id)">
+                                <icon-set iconKey="RedDeleteFile"></icon-set>
+                            </button>
+                            <button *ngIf="!data.isActive" class="btn " nz-popconfirm nzPopconfirmTitle="{{g[_language.lang].sureDeleteRecord}}" 
+                                    (nzOnConfirm)="activeRow(data.cfG_CodeStructure_Id)">
+                                <icon-set iconKey="unlock"></icon-set>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </nz-table>
+        </nz-spin>
+    </div>
+</div>

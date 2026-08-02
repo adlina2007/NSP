@@ -1,0 +1,33 @@
+
+<span class="d-flex position-relative align-items-center">
+    <input type="hidden" [(ngModel)]="value" (ngModelChange)="valueChange($event)">
+    <input type="text" class="ant-input flex-grow-1 my-1 text-center" 
+    [value]="(yearPart == 0 && monthPart == 0 && dayPart == 0) ? '': (yearPart + '/' + monthPart + '/' + dayPart)" 
+    [class]="inputClass" [disabled]="disabled">
+    <icon-set iconKey="date" iconClass="svg-custom2 pointer mx-1" (click)="togglePanel($event)"></icon-set>
+
+    <div [hidden]="!panelVisible" class="bg-light border border-1 border-secondary p-2 position-absolute rounded-3 w-100"
+        style="top: 2rem;min-width: 22rem;z-index: 9999;">
+        <div class="d-flex" dir="ltr">
+            <span class="d-flex align-items-center">
+                <icon-set iconKey="leftSqArrow" iconClass="svg-custom2 pointer mx-1" (click)="decreaseYear()"/>
+                <input type="text" [(ngModel)]="yearPart" class="ant-input flex-grow-1 text-center"/>
+                <icon-set iconKey="rightSqArrow" iconClass="svg-custom2 pointer mx-1" (click)="increaseYear()"/>
+            </span>
+            <span class="d-flex align-items-center">
+                <icon-set iconKey="leftSqArrow" iconClass="svg-custom2 pointer mx-1" (click)="decreaseMonth()"/>
+                <input type="text" [(ngModel)]="monthPart" class="ant-input flex-grow-1 text-center"/>
+                <icon-set iconKey="rightSqArrow" iconClass="svg-custom2 pointer mx-1" (click)="increaseMonth()"/>
+            </span>
+            <span class="d-flex align-items-center">
+                <icon-set iconKey="leftSqArrow" iconClass="svg-custom2 pointer mx-1" (click)="decreaseDay()"/>
+                <input type="text" [(ngModel)]="dayPart" class="ant-input flex-grow-1 text-center"/>
+                <icon-set iconKey="rightSqArrow" iconClass="svg-custom2 pointer mx-1" (click)="increaseDay()"/>
+            </span>
+        </div>
+        <span class="d-flex mt-1 align-items-center justify-content-end">
+            <button class="ant-btn mx-1" (click)="getToday()">{{g[_language.lang].today}}</button>
+            <button class="ant-btn" (click)="togglePanel($event)">{{g[_language.lang].confirmation}}</button>
+        </span>
+    </div>
+</span>

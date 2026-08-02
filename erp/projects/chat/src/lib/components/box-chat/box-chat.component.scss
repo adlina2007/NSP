@@ -1,0 +1,492 @@
+// .ant-tabs-tabpane-active {
+//    height: 94%;
+// }
+.ant-tabs-tabpane {
+    height: 100%;
+}
+
+.right-1 {
+    right: 1rem;
+}
+
+::ng-deep {
+    body[theme=light] {
+
+        box-chat div div nz-tabset nz-tabs-nav .ant-tabs-nav-wrap .ant-tabs-nav-list .ant-tabs-tab.ant-tabs-tab-active.ng-star-inserted {
+            border-bottom: 2px solid #1890ff
+        }
+
+        box-chat div div nz-tabset nz-tabs-nav .ant-tabs-nav-wrap .ant-tabs-nav-list .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+            font-size: .9rem;
+            border-left: 1px solid #e5e7eb;
+            width: 130px;
+            display: flex;
+            justify-content: space-between;
+            cursor: pointer !important;
+            padding-top: 10px;
+            padding-right: 10px;
+            color: #1890ff;
+        }
+
+        box-chat div div nz-tabset nz-tabs-nav .ant-tabs-nav-wrap .ant-tabs-nav-list .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn icon-set svg path {
+            stroke: #1890ff;
+        }
+
+        box-chat div div nz-tabset nz-tabs-nav .ant-tabs-nav-wrap .ant-tabs-nav-list .ant-tabs-tab.ant-tabs-tab .ant-tabs-tab-btn {
+            width: 118px;
+            display: flex;
+            justify-content: flex-start;
+            padding: 0px 0px 0px 0px;
+            border: 0px;
+        }
+
+        box-chat div div nz-tabset nz-tabs-nav .ant-tabs-nav-wrap .ant-tabs-nav-list .ant-tabs-tab.ant-tabs-tab .ant-tabs-tab-btn icon-set.ng-star-inserted {
+            padding: 0px 0px 0px 6px;
+        }
+    }
+}
+
+body[theme=light] {
+    .contact-name:after {
+    content: " ";
+    width: 95% !important;
+    border-bottom: solid #8cb7f7 1px !important;
+    display: block;
+    position: absolute;
+    bottom: 0;
+    left: 2.5%;
+}
+    .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+        color: #0067ff;
+    }
+
+    .ant-tabs-nav .ant-tabs-tab-active {
+        background-color: transparent !important;
+    }
+
+    box-chat>.ant-tabs>.ant-tabs-nav {
+        position: sticky !important;
+        z-index: 99;
+        top: 0;
+        padding-right: 100px;
+        padding-left: 125px;
+        height: 3rem;
+        background: transparent; //linear-gradient(270.06deg, #FCFDFE 0.05%, #CDDFFC 50.32%, #ECD5F8 94.02%) !important;    
+    }
+
+    box-chat>.ant-tabs-tab-btn {
+        font-size: .9rem;
+        /* border-left: 1px solid #e5e7eb; */
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        cursor: pointer !important;
+        padding-top: 10px;
+        padding-right: 10px;
+    }
+
+    box-chat>.ant-tabs-card.ant-tabs-top>.ant-tabs-nav .ant-tabs-tab-active {
+        border-bottom-color: #0000ff;
+        /* background-color: #fff; */
+        /* border-top-left-radius: 10px; */
+        /* border-top-right-radius: 10px; */
+        /* color: blue; */
+        padding: 0px;
+    }
+
+    box-chat>.ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+        color: #000fff;
+        text-shadow: 0 0 0.25px currentcolor;
+        font-weight: 400;
+    }
+
+    box-chat>.ant-tabs-tab-btn {
+        font-size: .9rem;
+        /* border-left: 1px solid #e5e7eb; */
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        cursor: pointer !important;
+        padding-top: 10px;
+        //padding-right: 10px;
+    }
+
+    box-chat>.ant-tabs>.ant-tabs-nav,
+    .ant-tabs>div>.ant-tabs-nav {
+        position: relative;
+        display: flex;
+        flex: none;
+        align-items: center;
+        border-bottom: 1px solid #eaeaea;
+    }.ant-tabs>.ant-tabs-nav {
+    background-color: #ffffff;
+}
+}
+
+body[dir="ltr"] {
+    .pinFilter {
+        position: absolute;
+        right: 1rem;
+        padding-left: 10px;
+        padding-right: 0px;
+    }
+}
+
+body[dir="rtl"] {
+    .pinFilter {
+        position: absolute;
+        left: 1rem;
+        padding-left: 0px;
+        padding-right: 10px;
+    }
+}
+
+.chat-container {
+    display: flex;
+    height: 100%;
+    width: 100%;
+}
+
+
+.chat-box {
+    display: flex;
+    flex-direction: column;
+    height: 99%;
+    border-radius: 4%;
+    width: 100%;
+    overflow: hidden;
+    /* Prevent overflow */
+}
+
+.contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto;
+    /* Enable vertical scrolling */
+    height: 100%;
+    /* Adjust height as needed */
+}
+
+.contact-list li {
+    display: flex;
+    justify-content: flex-start;
+    /* Circle on the right */
+    align-items: center;
+    padding: 10px;
+    cursor: pointer;
+    padding: 1px;
+    /* border-bottom:1px solid #8cb7f7;*/
+}
+
+.contact-list li:hover {
+    background-color: #cfe3ff;
+    /* Hover color */
+}
+
+.contact-info {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.contact-icon {
+    width: 30px;
+    height: 30px;
+    background-color: #e0f0ff;
+    border-radius: 50%;
+    margin-left: 3px;
+    margin-right: 3px;
+}
+
+.contact-name {
+    color: black;
+    border-bottom: 1px solid #eaeaea;
+    width: 85%;
+    text-align: start;
+}
+
+.selected-contact {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background-color: #e1f1ff;
+    border-bottom: 1px solid #ccc;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.contact-icon2 {
+    margin-left: 10px;
+    margin-right: 5px;
+    width: 30px;
+    height: 30px;
+    background-color: #eaeaea;
+    border-radius: 50%;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.messages-container {
+    display: flex;
+    flex-direction: column;
+    padding: 3px;
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 3px;
+    height: 90%;
+    min-height: 675px;
+}
+
+.message {
+    border-radius: 15px;
+}
+
+.message-bubble {
+    padding: 4px;
+    margin-bottom: 8px;
+    position: relative;
+}
+
+.my-message {
+    align-self: flex-start;
+    background-color: #a5cafe;
+    margin: 1px;
+    border-radius: 10px;
+}
+
+.contact-message {
+    align-self: flex-end;
+    background-color: #ffffff;
+    /* White for contact messages */
+    border: 1px solid #e6e6e6;
+}
+
+.message-time {
+    position: absolute;
+    left: 6px;
+    font-size: 0.86rem;
+    bottom: -11px;
+    color: slategray;
+}
+
+.no-messages {
+    text-align: center;
+    color: #888;
+    padding: 20px;
+    min-height: 675px;
+}
+
+ul {
+    flex: 1;
+    overflow-y: auto;
+    height: 100%;
+    /* Adjust height as needed */
+}
+
+/* ::ng-deep */
+.ant-tabs-nav .ant-tabs-tab {
+    width: 50% !important;
+    justify-content: center;
+}
+
+.ant-tabs-content {
+    height: 100%;
+    overflow: hidden !important;
+}
+
+::ng-deep .ant-tabs-nav-wrap {
+    display: block !important;
+}
+
+::ng-deep .ant-tabs-content-holder {
+    padding: 0;
+    background-color: #ecf4ff;
+    /* Chat Background */
+}
+
+.tabset-style {
+    border-radius: 2px;
+    margin: 5px;
+    /* margin-left: 9px; */
+    height: 97%;
+}
+
+.back-button {
+    background: transparent;
+    /* Make the button background transparent */
+    border: none;
+    /* Remove the border */
+    font-size: 24px;
+    /* Adjust the font size */
+    cursor: pointer;
+    /* Change cursor to pointer */
+    padding: 0;
+    /* Remove padding */
+    display: flex;
+    align-items: center;
+    color: #888;
+}
+
+.back-button i {
+    font-weight: bold;
+    position: absolute;
+}
+
+.message-input-container {
+    display: flex;
+    align-items: center;
+    padding: 3px;
+    border-top: 1px solid #ccc;
+    background-color: #fff;
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    padding-top: 10px;
+}
+
+
+.message-input {
+    flex: 1;
+    padding: 3px;
+    border: 0px solid #ccc;
+    border-radius: 10px;
+    margin-right: 1px;
+}
+
+.send-button {
+    background: transparent;
+    /* Make the button background transparent */
+    border: none;
+    /* Remove the border */
+    font-size: 0.86rem;
+    /* Adjust the font size */
+    cursor: pointer;
+    /* Change cursor to pointer */
+    padding: 5;
+    /* Remove padding */
+    display: flex;
+    align-items: center;
+}
+
+.send-button i {
+    font-weight: bold;
+    /* Make the icon bold */
+    color: #007bff;
+    /* Set icon color */
+}
+
+.chat-search-input {
+    width: calc(90% - 7px);
+    padding: 2px 6px;
+    margin: 3px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem !important;
+    outline: none;
+    transition: all .3s ease;
+
+}
+
+.chat-search-input:focus {
+    border-color: #ecf4ff;
+    box-shadow: 0 0 8px #0067ff;
+    background-color: #f7f9fc;
+}
+
+.chat-search-input::placeholder {
+    color: #a9a9a9;
+    /* Light gray placeholder text */
+    opacity: 1;
+    /* Ensure visibility */
+}
+
+.last-message {
+    display: flex;
+    justify-content: space-between;
+    /* Place elements on both ends */
+    align-items: center;
+    margin-right: 5px;
+    /* Center align elements vertically */
+    /* width: 100%; */
+}
+
+.chat-date {
+    position: absolute;
+    font-size: 0.86rem;
+    color: #a9a9a9;
+    margin-left: 26px;
+    left: 0;
+}
+
+body[dir="ltr"] {
+       .chat-search-input {
+        direction: ltr;
+    }
+
+    .contact-list {
+        direction: ltr;
+    }
+
+    .selected-contact {
+        direction: ltr;
+    }
+
+    .messages-container {
+        direction: ltr;
+    }
+
+    .message-input-container {
+        direction: ltr;
+    }
+
+    .back-button i {
+        right: 1rem;
+       left : auto;
+    }
+}
+
+body[dir="rtl"] {
+    .chat-search-input {
+        direction: rtl;
+    }
+
+    .contact-list {
+        direction: rtl;
+    }
+
+    .selected-contact {
+        direction: rtl;
+    }
+
+    .messages-container {
+        direction: rtl;
+    }
+
+    .message-input-container {
+        direction: rtl;
+    }
+
+    .back-button i {
+        left: 1rem;
+        right: auto;
+    }
+}

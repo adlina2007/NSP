@@ -1,0 +1,29 @@
+<form [formGroup]="cronForm">
+  <div>
+    <label for="jalaliDateTime">{{g[_language.lang].dataAndTime}}:</label>
+    <ng-container *ngIf="lang == 'fa'">
+        <jalali-date-picker formControlName="toDate" [timeEnable]="false" style="border: 0px;"
+          class="ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder   invalid-control':
+                'ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder   "
+           ></jalali-date-picker>
+      </ng-container>
+      <ng-container *ngIf="lang != 'fa'">
+        <input [owlDateTime]="dt2" [owlDateTimeTrigger]="dt2" formControlName="toDate"
+          class="ant-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  " />
+        <owl-date-time #dt2 [pickerType]="'calendar'"></owl-date-time>
+      </ng-container>
+  </div>
+  <div>
+    <label for="cycle">{{g[_language.lang].period}}:</label>
+    <br>
+    <select id="cycle" formControlName="cycle">
+      <option value="no-cycle">{{g[_language.lang].onTimeRun}}</option>
+      <option value="minly">{{g[_language.lang].minly}}</option>
+      <option value="hourly">{{g[_language.lang].hourly}}</option>
+      <option value="daily">{{g[_language.lang].daily}}</option>
+      <option value="weekly">{{g[_language.lang].weekly}}</option>
+      <option value="monthly">{{g[_language.lang].monthly}}</option>
+      <option value="yearly">{{g[_language.lang].yearly}}</option>
+    </select>
+  </div>
+</form>

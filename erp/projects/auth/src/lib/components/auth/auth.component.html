@@ -1,0 +1,111 @@
+<div
+    class="justify-content-center applogin w-100 d-flex flex align-items-center login_register__page overflow-auto h-100-vh pb-4">
+    <div>
+        <div class=" w-100 position-relatived-flex login_register_box radius-32-px selected-index-1">
+            <div class=" login_register_box_top d-flex flex-column w-100 col-12">
+                <img src="../../../assets/image/LoginLogo.png" alt="logo">
+                <p style="padding-top: 24px;" class="IRANSansFaNum font-18 font-bold text-center m-0">
+                    {{appTitle}}
+                </p>
+                <ng-container *ngIf="appSubTitle">
+                    <p style="padding-top: 24px;" class="IRANSansFaNum  text-center subTitle">
+                        {{appSubTitle}}
+                    </p>
+                </ng-container>
+                <form nz-form [formGroup]="loginForm" class="mt-1">
+                    <nz-form-item style="padding-top: 24px;">
+                        <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                            <span class="Loginlbl"> {{g[_language.lang].userName}} </span>
+                        </nz-form-label>
+                        <nz-form-control [nzSpan]="24" [nzErrorTip]="usernameError" class="text-center mb-2">
+                            <div class="float-wrapper styleInput">
+                                <nz-input-group [nzPrefix]="prefixTemplateUser" class="LoginInput">
+                                    <input #username nz-input type="text" placeholder="{{g[_language.lang].userName}}"
+                                        class="loginBtn direction-ltr" formControlName="username" name="username"
+                                        (keydown)="checkKey($event)">
+                                    <!-- <label class="float-label">{{g[_language.lang].userName}}</label> -->
+                                </nz-input-group>
+                            </div>
+                        </nz-form-control>
+                        <ng-template #prefixTemplateUser>
+                            <icon-set iconKey="authUser"></icon-set>
+                        </ng-template>
+                        <ng-template #usernameError let-control>
+                            <ng-container *ngIf="control.hasError('required')">
+                                <p class="w-100 text-center color-DC5151 mt-2 mb-0" dir="rtl">
+                                    {{g[_language.lang].usernameRequired}}
+                                </p>
+                            </ng-container>
+                        </ng-template>
+                    </nz-form-item>
+                    <nz-form-item style="padding-top: 16px;">
+                        <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                            <span class="Loginlbl"> {{g[_language.lang].password}} </span>
+                        </nz-form-label>
+                        <nz-form-control [nzSpan]="24" [nzErrorTip]="passwordError" class="text-center float-wrapper">
+                            <div class="float-wrapper styleInput">
+                                <nz-input-group [nzPrefix]="passIcon" class="LoginInput">
+                                    <ng-template #passIcon>
+                                        <icon-set iconKey="authPass"></icon-set>
+                                    </ng-template>
+                                    <input nz-input [type]="passwordVisible ? 'text' : 'password'"
+                                        placeholder="{{g[_language.lang].password}}" formControlName="password"
+                                        name="password" #password class="loginBtn direction-ltr"
+                                        (keydown)="checkKey($event)" #passRef />
+                                    <!-- <label class="float-label">{{g[_language.lang].password}}</label> -->
+                                    <icon-set style="cursor: pointer;" iconKey="authEyeOpen" class="svg-customBalck" *ngIf="passwordVisible"
+                                        (click)="passwordClick()"></icon-set>
+                                    <icon-set style="cursor: pointer;" iconKey="authEyeClose" class="svg-customBalck" *ngIf="!passwordVisible"
+                                        (click)="passwordClick()"></icon-set>
+                                </nz-input-group>
+                            </div>
+                        </nz-form-control>
+                        <ng-template #passwordError let-control>
+                            <p class="w-100 text-center color-DC5151 mt-2 mb-0" dir="rtl">
+                                {{g[_language.lang].passwordNotValid}}
+                            </p>
+                        </ng-template>
+                        <!-- <ng-template #prefixTemplatePassword>
+                            <icon-set iconKey="authEyeOpen" class="svg-customBalck" *ngIf="passwordVisible"
+                                (click)="passwordVisible = !passwordVisible"></icon-set>
+                            <icon-set iconKey="authEyeClose" class="svg-customBalck" *ngIf="!passwordVisible"
+                                (click)="passwordVisible = passwordVisible"></icon-set>
+                        </ng-template> -->
+                    </nz-form-item>
+                    <nz-form-item *ngIf="loadCapcha" style="padding-top: 16px;">
+                        <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                            <span class="Loginlbl"> {{g[_language.lang].securityPhrase}} </span>
+                        </nz-form-label>
+
+                        <nz-form-control [nzSpan]="24" [nzErrorTip]="captchaError"  style="padding-top: 16px;">
+                            <dnt-captcha formControlName="captchaText" [refresh]="refreshCaptcha"
+                                (captchaRecieved)="captchaRecieved($event)" (enterTriggered)="login()"></dnt-captcha>
+                        </nz-form-control>
+                        <ng-template #captchaError>
+                            <p class="w-100 text-center color-DC5151 mt-2 mb-0" dir="rtl">
+                                {{g[_language.lang].securityPhraseNotCorrectly}}
+                            </p>
+                        </ng-template>
+                    </nz-form-item>
+                </form>
+                <div class="w-100 d-flex justify-content-center bg-color-6 " style="padding-top: 24px;">
+                    <button (click)="login()" type="button" [ngClass]="{'has-signup': signupEnabled}" nz-button
+                        class="LoginBTNBG mt-2" [nzLoading]="loading">
+                        <span class="text-white">{{g[_language.lang].login}}
+                        </span>
+                    </button>
+                    <a href="#" *ngIf="signupEnabled" [ngClass]="{'has-signup': signupEnabled}" [routerLink]="'/signup'"
+                        nz-button class="LoginBTNBG mt-2 d-flex align-items-center justify-content-center">
+                        <span class="text-white">{{g[_language.lang].registeration}}
+                            <icon-set iconKey="authRegistration"></icon-set>
+                        </span>
+                    </a>
+                </div>
+            </div>
+            <!-- <hr class="border-F8F7F3 login_register_divider"> -->
+        </div>
+        <div class="w-100 col-12 pt-4">
+            <p class="text-center" style="color: #5D5B5B;" [innerHTML]="this.appCopyright"></p>
+        </div>
+    </div>
+</div>

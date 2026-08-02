@@ -1,0 +1,68 @@
+::ng-deep {
+    form .ant-collapse-content .ant-collapse-content-box nz-tabset .ant-tabs-content.ant-tabs-content-top.ant-tabs-content-animated {
+        height: auto !important;
+    }
+
+    input.ant-input.w-100.custom_input.fk-h-39.bg-F8F7F3.placeholder-f-14.radius-12-px.text-center.IRANSansWebFaNumBold.IRANSansFaNum-placeholder.ant-input-rtl.ant-input-stepperless {
+        border-radius: 0.7rem !important;
+    }
+
+    .ant-collapse-content-box {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+    }
+
+    .cdk-overlay-pane:has(.ant-mentions-dropdown) {
+        transform: translateY(-10px) !important;
+        .ant-mentions-dropdown-menu {
+            padding-right: 0;
+        }
+    }
+
+    .ant-tabs-rtl .ant-tabs-nav .ant-tabs-tab {
+        margin: 0 5px 0 5px;
+    }
+
+    .ant-collapse-item .ant-tabs .ant-tabs-nav .ant-tabs-nav-wrap .ant-tabs-nav-list div .ant-tabs-tab-btn {
+        border: 0px;
+    }
+
+    .btnDataEntry {
+        background-color: transparent !important;
+        color: #1F2937 !important;
+        border: #1F2937 1px solid !important;
+        border-radius: 10px !important;
+        padding: 0;
+        margin: 0 2px;
+        width: auto;
+        padding-left: 3px;
+        padding-right: 3px;
+
+        button {
+            border: 1px solid #1F2937 !important;
+        }
+
+        span {
+            color: #1f2937 !important;
+        }
+    }
+
+    .btnDataEntry:hover {
+
+        background-color: #a8c5f6 !important;
+        color: white !important;
+
+        button {
+            border: 1px solid #1F2937 !important;
+        }
+
+        span {
+            color: #1f2937 !important;
+        }
+    }
+}
+
+.ant-modal-footer button.ant-btn {
+    display: none;
+}

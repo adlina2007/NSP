@@ -1,0 +1,194 @@
+<div class="container flex-wrap">
+  <form [formGroup]="myForm" class="row g-3">
+    <h3>{{ g[_language.lang].generalSetting}}</h3>
+    
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label>{{g[_language.lang].category}}</label>
+      <nz-select formControlName="categoryId" nzShowSearch nzAllowClear class="w-100">
+        <nz-option nzCustomContent [nzLabel]="item.name" [nzValue]="item.id.toString()" *ngFor="let item of categories">
+          {{item.name}}
+        </nz-option>
+      </nz-select>
+    </div>
+
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label for="colSpan">{{g[_language.lang].horizontalValue}}</label>
+      <input id="colSpan" type="number" formControlName="colSpan" nz-input
+        [class.invalid-control]="myForm.get('colSpan')?.invalid && (myForm.get('colSpan')?.dirty || myForm.get('colSpan')?.touched)">
+      <div *ngIf="myForm.get('colSpan')?.invalid && (myForm.get('colSpan')?.dirty || myForm.get('colSpan')?.touched)"
+        class="text-danger">
+        <small *ngIf="myForm.get('colSpan')?.errors?.['required']">{{g[_language.lang].enterHorizontalValue}}</small>
+      </div>
+    </div>
+
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label for="rowSpan">{{g[_language.lang].verticalValue}}</label>
+      <input id="rowSpan" type="number" formControlName="rowSpan" nz-input
+        [class.invalid-control]="myForm.get('rowSpan')?.invalid && (myForm.get('rowSpan')?.dirty || myForm.get('rowSpan')?.touched)">
+      <div *ngIf="myForm.get('rowSpan')?.invalid && (myForm.get('rowSpan')?.dirty || myForm.get('rowSpan')?.touched)"
+        class="text-danger">
+        <small *ngIf="myForm.get('rowSpan')?.errors?.['required']">{{g[_language.lang].enterVerticalValue}}</small>
+      </div>
+    </div>
+
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label for="priority">{{g[_language.lang].displayPriority}}</label>
+      <input id="priority" type="number" formControlName="priority" nz-input
+        [class.invalid-control]="myForm.get('priority')?.invalid && (myForm.get('priority')?.dirty || myForm.get('priority')?.touched)">
+      <div *ngIf="myForm.get('priority')?.invalid && (myForm.get('priority')?.dirty || myForm.get('priority')?.touched)"
+        class="text-danger">
+        <small *ngIf="myForm.get('priority')?.errors?.['required']">{{g[_language.lang].enterDisplayPriority}}</small>
+      </div>
+    </div>
+
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label for="icon">{{g[_language.lang].icon}}</label>
+      <nz-select formControlName="icon" nzShowSearch nzAllowClear class="w-100"
+        [class.invalid-control]="myForm.get('icon')?.invalid && (myForm.get('icon')?.dirty || myForm.get('icon')?.touched)">
+        <nz-option nzCustomContent [nzLabel]="item" [nzValue]="item" *ngFor="let item of icon">
+          <icon-set [iconKey]="item" iconClass="SelectIcon" iconClassStroke="svg-custom2" iconAlt="item" width="20px"
+            height="20px"></icon-set>
+          {{item}}
+        </nz-option>
+      </nz-select>
+    </div>
+
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label for="title">{{g[_language.lang].displayTitle}}</label>
+      <input id="title" type="text" formControlName="title" nz-input
+        [class.invalid-control]="myForm.get('title')?.invalid && (myForm.get('title')?.dirty || myForm.get('title')?.touched)">
+      <div *ngIf="myForm.get('title')?.invalid && (myForm.get('title')?.dirty || myForm.get('title')?.touched)"
+        class="text-danger">
+        <small *ngIf="myForm.get('title')?.errors?.['required']">{{g[_language.lang].pleaseInputdisplayTitle}}</small>
+      </div>
+    </div>
+
+    <div class="col-lg-8 col-md-3 col-sm-6 col-12">
+      <label for="caption">{{g[_language.lang].description}}</label>
+      <textarea id="caption" type="textarea" formControlName="caption" nz-input
+        [class.invalid-control]="myForm.get('caption')?.invalid && (myForm.get('caption')?.dirty || myForm.get('caption')?.touched)"></textarea>
+      <div *ngIf="myForm.get('caption')?.invalid && (myForm.get('caption')?.dirty || myForm.get('caption')?.touched)"
+        class="text-danger">
+        <small *ngIf="myForm.get('caption')?.errors?.['required']">{{g[_language.lang].pleaseInputdescription}}</small>
+      </div>
+    </div>
+
+    <hr />
+
+    <div class="row">
+      <div class="col-12 d-flex align-items-center">
+        <h3 class="mb-0">{{ g[_language.lang].exclusiveSetting}}</h3>
+        <button type="button" class="btn btn-success btn-sm ms-2" (click)="addExclusiveSetting()">
+          <i class="fas fa-plus"></i> {{g[_language.lang].add || 'Add'}}
+        </button>
+      </div>
+    </div>
+
+<div formArrayName="exclusiveSettings">
+  <div *ngFor="let setting of exclusiveSettings.controls; let i = index" 
+       [formGroupName]="i" 
+       class="row g-3 mb-3 p-3 border rounded">
+    
+    <div class="col-12 text-end">
+      <button type="button" class="btn btn-danger btn-sm" 
+              (click)="removeExclusiveSetting(i)" 
+              *ngIf="exclusiveSettings.controls.length > 1">
+        <i class="fas fa-minus"></i> {{g[_language.lang].delete || 'Remove'}}
+      </button>
+    </div>
+
+    <div class="align-content-center col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label for="linkType_{{i}}">{{g[_language.lang].ShowSystemName}} </label>
+      <nz-select class="w-100" formControlName="linkType" 
+                 (ngModelChange)="toggleCol4Visibility($event, i)"
+                 [class.invalid-control]="exclusiveSettings.at(i).get('linkType')?.invalid && 
+                   (exclusiveSettings.at(i).get('linkType')?.dirty || 
+                    exclusiveSettings.at(i).get('linkType')?.touched)">
+        <nz-option *ngFor="let item of linkType" [nzValue]="item"
+                   [nzLabel]="item.toString()">{{item.toString()}}</nz-option>
+      </nz-select>
+    </div>
+
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12" *ngIf="showCol4One[i]">
+      <label for="routes_{{i}}">{{g[_language.lang].FormLink}}</label>
+      <input id="routes_{{i}}" type="text" formControlName="route" nz-input>
+    </div>
+
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12" *ngIf="showCol4Two[i]">
+      <label for="route_{{i}}">{{g[_language.lang].formName}}</label>
+      <nz-select id="route_{{i}}" nzShowSearch class="w-100" formControlName="route">
+        <nz-option *ngFor="let item of listTable" [nzLabel]="item.description"
+                   [nzValue]="'forms/' + item.schemaName + '.' + item.tableName + '/' + item.description">
+        </nz-option>
+      </nz-select>
+    </div>
+
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label for="priorityImage_{{i}}">{{g[_language.lang].priorityImage}}</label>
+      <input id="priorityImage_{{i}}" type="number" formControlName="priorityImage" nz-input>
+    </div>
+
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-12">
+      <label for="img_{{i}}">{{g[_language.lang].img}}</label>
+      <input id="img_{{i}}" placeholder="{{g[_language.lang].uploadImgFile}}" 
+             type="file" 
+             nz-input 
+             accept="image/*"
+             (change)="onFileChange($event, i)"
+             [class.invalid-control]="exclusiveSettings.at(i).get('img')?.invalid && 
+               (exclusiveSettings.at(i).get('img')?.dirty || 
+                exclusiveSettings.at(i).get('img')?.touched)">
+      <div *ngIf="exclusiveSettings.at(i).get('img')?.invalid && 
+                 (exclusiveSettings.at(i).get('img')?.dirty || 
+                  exclusiveSettings.at(i).get('img')?.touched)"
+           class="text-danger">
+        <small *ngIf="exclusiveSettings.at(i).get('img')?.errors?.['required']">
+          {{g[_language.lang].uploadImgIsRequired}}
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <div class="col-12">
+      <hr />
+      <h3>{{ g[_language.lang].accesses}}</h3>
+      <div><span>{{g[_language.lang].roles}}:</span></div>
+      <div>
+        <nz-select
+          class="col-12 col-md-6 fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder"
+          [nzMaxMultipleCount]="100" nzMode="multiple" formControlName="roleName"
+          [class.invalid-control]="myForm.get('roleName')?.invalid && (myForm.get('roleName')?.dirty || myForm.get('roleName')?.touched)">
+          <nz-option nzCustomContent [nzLabel]="item.roleName" [nzValue]="item.id" *ngFor="let item of dataSource"
+            class="direction-rtl text-start">
+            {{item.roleName}}</nz-option>
+        </nz-select>
+      </div>
+      <div>
+        <span>{{ g[_language.lang].groups}}:</span>
+      </div>
+      <div>
+        <nz-select
+          class="col-12 col-md-6 fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder"
+          [nzMaxMultipleCount]="100" nzMode="multiple" formControlName="groupName"
+          [class.invalid-control]="myForm.get('groupName')?.invalid && (myForm.get('groupName')?.dirty || myForm.get('groupName')?.touched)">
+          <nz-option nzCustomContent [nzLabel]="item.name" [nzValue]="item.id" *ngFor="let item of dataSourceGroups"
+            class="direction-rtl text-start">
+            {{ item.name }}</nz-option>
+        </nz-select>
+      </div>
+    </div>
+
+    <div class="col-12 d-flex directionEnFa">
+      <button type="button" class="btn btn-1Main btn-primary mx-2 radius-10-px" (click)="save()" *ngIf="!isEdit">
+        <icon-set iconKey="SaveMain" iconClass="svg-custom2BTNMain"></icon-set>&nbsp;
+        {{g[_language.lang].save}}
+      </button>
+     
+      <button type="button" class="btn btn-1 btn-primary mx-2 radius-10-px" (click)="save(true)" *ngIf="isEdit">
+        <icon-set iconKey="edit" iconClass="svg-custom2"></icon-set>&nbsp;
+        {{g[_language.lang].edit}}
+      </button>
+    </div>
+  </form>
+</div>

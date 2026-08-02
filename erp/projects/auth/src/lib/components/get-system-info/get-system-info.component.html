@@ -1,0 +1,15 @@
+<section class="d-flex justify-content-center flex-wrap">
+    <p>...activation...</p>
+
+    <div class="d-flex w-100 flex-column align-items-center">
+        <button class="col-2" type="button" (click)="getSystemKey()">get system key</button>
+
+        <textarea class="col-6 mt-2 text-left" [(ngModel)]="systemKey"></textarea>
+
+        <input *ngIf="systemKey?.length > 0" type="file" class="mt-2" id="lic-file" (change)="fileChanged($event)">
+
+        <!-- <dnt-captcha *ngIf="licFile?.size > 0" class="mt-2" formControlName="captchaText" [refresh]="refreshCaptcha"
+                                    (captchaRecieved)="captchaRecieved($event)"></dnt-captcha> -->
+        <button *ngIf="licFile?.size > 0" class="col-2 mt-2" type="button" (click)="sendFile()">send</button>
+    </div>
+</section>

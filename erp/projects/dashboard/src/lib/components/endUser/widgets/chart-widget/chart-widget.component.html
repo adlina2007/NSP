@@ -1,0 +1,12 @@
+
+<nz-card class="radius-6-px bg-color2 shadow rounded-2" [nzCover]="chartTemplate" [nzLoading]="loading">
+    <nz-card-meta nzTitle="{{widgetData.title || chartConfig.title}}" nzDescription="{{widgetData.caption}}"></nz-card-meta>
+</nz-card>
+<ng-template #chartTemplate>
+    <section dir="ltr">    
+        <div class="align-items-center chart-header d-flex px-3 py-2">
+         <icon-set iconKey="expand" (click)="maximizeChart()" class="transformSVGoperation"></icon-set>             
+        </div>
+        <div [style]="'min-height:' + (widgetData.rowSpan * 200) + 'px'" class="chart-div rounded-2" #chartDiv></div>
+    </section>
+</ng-template>

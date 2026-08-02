@@ -1,0 +1,18 @@
+::ng-deep {
+    .new-folder-modal .ant-modal-content {
+        direction: rtl;
+        border-radius: 0.86rem;
+    }
+    .new-folder-modal.ant-modal-title {
+        text-align: start;
+    }
+    .new-folder-modal.ant-modal-header {
+        border-radius: 0.86rem 0.86rem 0 0;
+    }
+    .new-folder-modal.ant-form-item-label label {
+        margin: 0;
+    }
+    .new-folder-modal .ant-modal-body {
+        padding: 1rem !important;
+    }
+}

@@ -1,0 +1,87 @@
+<div class="w-100">
+    <div class="">
+        <nz-table #nzTable [nzSize]="'small'" [nzScroll]="{ x: '1100px' }" [nzShowPagination]="true"
+            [nzFrontPagination]="true" [nzData]="allClaimsSelected" nzTableLayout="fixed"
+            (nzQueryParams)="tableQueryChanged($event)" [nzTotal]="allClaimsSelected?.length" [nzPageSize]="20"
+            class="w-100 mt-2 ant-table-custom" (nzQueryParams)="tableQueryChanged($event)">
+            <thead>
+                <tr>
+                    <th [nzWidth]="'20px'">{{g[_language.lang].row}}</th>
+                    <th [nzWidth]="'250px'">
+                      {{g[_language.lang].formName}}
+                        <nz-filter-trigger [nzDropdownMenu]="userFilterMenu">
+                            <icon-set iconKey="search"  iconClass="svg-svg-custom2"></icon-set>
+                        </nz-filter-trigger>
+                        <nz-dropdown-menu #userFilterMenu="nzDropdownMenu">
+                            <div class="ant-table-filter-dropdown">
+                                <div [formGroup]="myForm2" class="search-box">
+                                    <input type="text" nz-input placeholder="{{ g[_language.lang].formName }}"
+                                        formControlName="phrase" />
+                                    <div class="w-100 d-flex justify-content-between">
+                                        <button nz-button nzSize="small" nzType="primary" (click)="Filter()"
+                                            class="search-button bg-base-btn radius-6-px">
+                                            {{g[_language.lang].search}}
+                                        </button>
+                                        <button nz-button nzSize="small" (click)="resetFilter()" class="radius-6-px">
+                                            {{g[_language.lang].cancellation}}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </nz-dropdown-menu>
+                    </th>
+                    <ng-container *ngFor="let item of tableTitles">
+                        <th [nzWidth]="'300px'">{{ g[_language.lang].accesses }}
+                        </th>
+                    </ng-container>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let data of nzTable.data;let i = index">
+                    <td>
+                        <div>{{ (i + 1) + (pageIndex-1)*20}}</div>
+                    </td>
+                    <td style="text-align: right;">
+                        <nz-switch [(ngModel)]="data.checked" id="claim-{{data.id}}" [nzSize]="'small'"></nz-switch>
+                        <label class="text-end px-2" nz-tooltip [nzTooltipTitle]="data.title"
+                            nzTooltipPlacement="{{_language.lang == 'fa'? 'topRight': 'topLeft'}}">{{data.title}}</label>
+                    </td>
+                    <td class="d-flex" >
+                        <div class="childAccess" *ngFor="let child of data.children">
+                            <nz-switch [(ngModel)]="child.checked" id="claim-{{child.id}}"
+                                [nzSize]="'small'"></nz-switch>
+                            <label for="claim-{{child.id}}">{{child.title}}</label>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </nz-table>
+    </div>
+    <!--  end new UI -->
+      <!--  start OLD UI 
+    <div class="d-flex flex-wrap direction-rtl">
+        <div class="border border-dark radius-6-px m-2 px-2 text-start" *ngFor="let item of allClaims">
+            <nz-switch [(ngModel)]="item.checked" id="claim-{{item.id}}" [nzSize]="'small'"></nz-switch>
+            <label class="mx-2 my-1" for="claim-{{item.id}}">{{item.title}}</label>
+
+            <div class="border border-dark radius-6-px m-2 px-2 child-claim" *ngFor="let child of item.children">
+                <nz-switch [(ngModel)]="child.checked" id="claim-{{child.id}}" [nzSize]="'small'"></nz-switch>
+                <label class="mx-2 my-1" for="claim-{{child.id}}">{{child.title}}</label>
+            </div>
+        </div>
+    </div>
+      end OLD UI -->
+    <div class="w-100 d-flex align-items-center mt-5" *nzModalFooter>
+        <button nz-button nzType="link" type="button" (click)="destroyModal(true)"
+            class="no-shadow radius-100-px d-flex align-items-center m-2 btn-1">
+            <icon-set iconKey="close"></icon-set>&nbsp;
+            <span class="  text-007B77"> {{g[_language.lang].close}} </span>
+        </button>
+
+        <button nz-button nzType="primary" type="submit" (click)="save()"
+            class="btn btn-1Main   btn-primary mx-2 radius-10-px color1 ">
+             <icon-set iconKey="SaveMain" iconClass="svg-custom2BTNMain"></icon-set>&nbsp;
+            <span > {{g[_language.lang].confirmation}} </span>
+        </button>
+    </div>
+</div>

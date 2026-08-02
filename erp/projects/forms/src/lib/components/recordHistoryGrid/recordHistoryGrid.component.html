@@ -1,0 +1,45 @@
+<nz-table
+  #auditTable
+  [nzData]="tableData"
+  [nzPageSize]="10"
+  [nzShowPagination]="true"
+  [nzScroll]="{ x: '1500px' }"
+>
+  <thead>
+    <tr>
+      <th>{{ g[_language.lang].row }}</th>
+      <th>#</th>
+      <!-- Dynamically generate headers based on all field names -->
+      <th *ngFor="let field of allFieldNames">{{ field }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let data of auditTable.data; let i = index">
+      <!-- Row Number -->
+      <td>
+        <span>{{ i + 1 }}</span>
+      </td>
+      
+      <!-- Record Type -->
+      <td>
+        <div class="">
+          <nz-tag [nzColor]="i === 0 ? 'blue' : 'red'">
+            {{ i === 0 ? 'Original' : 'Changed' }}
+          </nz-tag>
+        </div>
+      </td>
+      
+      <!-- Dynamic Fields -->
+      <td *ngFor="let field of allFieldNames">
+        <span 
+          [class.changed-field]="isFieldChanged(i, field)"
+          [style.background-color]="isFieldChanged(i, field) ? '#fff2f0' : 'transparent'"
+          [style.border]="isFieldChanged(i, field) ? 'none' : 'none'"
+          [style.padding]="'4px 8px'"
+          [style.border-radius]="'4px'">
+          {{ getFieldValue(data, field) }}
+        </span>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>

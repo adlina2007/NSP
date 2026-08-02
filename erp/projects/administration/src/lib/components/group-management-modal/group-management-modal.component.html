@@ -1,0 +1,42 @@
+<div class="w-100">
+  <form class="d-flex flex-wrap  direction" [formGroup]="myForm" >
+    <div class="row w-100">
+      <nz-form-item><div class="col-6">
+        <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+          <span> 
+            {{g[_language.lang].groupTitle}} </span>
+        </nz-form-label>
+      </div><div class="col-6">
+        <nz-form-control [nzSpan]="24" class="text-center">
+          <input nz-input type="text" placeholder="{{g[_language.lang].groupTitle}}" #name formControlName="name" [ngClass]="{'invalid-control': myForm.controls['name'].invalid }"
+            class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  " />
+        </nz-form-control>
+      </div></nz-form-item>
+            <nz-form-item><div class="col-6 ">
+        <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+          <span> 
+            {{g[_language.lang].code}} </span>
+        </nz-form-label>
+      </div><div class="col-6 mt-2">
+        <nz-form-control [nzSpan]="24" class="text-center">
+          <input nz-input type="text" placeholder="{{g[_language.lang].code}}" #code formControlName="code" (keypress)="omit_char($event)" [ngClass]="{'invalid-control': myForm.controls['code'].invalid }"
+            class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  " [readOnly] ="nzModalData.group.code?true:false" />
+        </nz-form-control>
+      </div></nz-form-item>
+    
+    </div>
+  </form>
+
+  <div class="w-100 d-flex align-items-center mt-5" *nzModalFooter>
+    <button nz-button nzType="link" type="button" (click)="destroyModal(true)"
+      class="no-shadow radius-100-px d-flex align-items-center m-2 btn-1">
+      <icon-set  iconKey="cancel"></icon-set>&nbsp;
+      <span class="  text-007B77"> {{g[_language.lang].cancellation}} </span>
+    </button>
+    <button nz-button nzType="primary" type="submit" (click)="save()"
+      class="btn btn-1Main   btn-primary mx-2 radius-10-px color1">
+       <icon-set iconKey="SaveMain" iconClass="svg-custom2BTNMain"></icon-set>&nbsp;
+      <span > {{g[_language.lang].confirmation}} </span>
+    </button>
+  </div>
+</div>

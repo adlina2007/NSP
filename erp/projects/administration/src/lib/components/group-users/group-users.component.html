@@ -1,0 +1,50 @@
+<div class="w-100">
+    <h4 class="text-start mt-2 direction-rtl">{{g[_language.lang].group}} {{g[_language.lang].User}}
+         {{nzModalData.group.name}}</h4>
+    <form class="d-flex flex-wrap flex-column direction"  [formGroup]="myForm">
+        <nz-form-item *ngFor="let item of dataSource"
+            class="mb-0 mt-1 mx-1 pl-2 pr-2 align-items-center">            
+            <div>
+                <input type="checkbox" id="user_{{item.id}}" class="bg-F8F7F3  "
+                    (change)="selectuserChange(item, $event)" [checked]="item.checked" />
+                <label class="m-0 pb-0 mx-2 text-start pointer" for="user_{{item.id}}" (click)="userClick(item, $event)">{{item.userName}}</label>
+            </div>
+        </nz-form-item>
+        <nz-form-item *ngIf="this.isBranch" class="mb-0 mt-1 mx-1 pl-2 pr-2 align-items-center">
+            <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                <span> {{g[_language.lang].groupActivityBranch}} </span>
+            </nz-form-label>
+            <nz-form-control [nzSpan]="24" class="text-center">
+                <select formControlName="branch" nz-input
+                    placeholder="g[_language.lang].userActivityBranch"
+                    class="w-100 ant-input custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+                    <option [value]="0"> {{g[_language.lang].selectAnItem}}</option>
+                    <option *ngFor="let item of branches" [value]="item.id">{{item.name}}</option>
+                </select>
+            </nz-form-control>
+        </nz-form-item>
+        <nz-form-item *ngIf="this.isProject" class="w-100 mb-0 mt-1 mx-1 pl-2 pr-2 align-items-center">
+            <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+                <span> {{g[_language.lang].groupActivityProject}}</span>
+            </nz-form-label>
+            <nz-form-control [nzSpan]="24" class="text-center">
+                <nz-select nzMode="multiple" placeholder="g[_language.lang].selectProject" #project formControlName="project">
+                    <nz-option *ngFor="let item of projects" [nzValue]="item" [nzLabel]="item.projectName" class="direction-rtl text-start"></nz-option>
+                </nz-select>
+            </nz-form-control>
+        </nz-form-item>
+    </form>
+    <div class="w-100 d-flex align-items-center mt-5" *nzModalFooter>
+        <button nz-button nzType="link" type="button" (click)="destroyModal(true)"
+            class="no-shadow radius-100-px d-flex align-items-center m-2 btn-1">
+            <icon-set iconKey="deleteAccess"></icon-set>&nbsp;
+            <span class="  text-007B77"> {{g[_language.lang].cancellation}} </span>
+        </button>
+
+        <button nz-button nzType="primary" type="submit" (click)="save()"
+            class="bg-base-btn submit_btn border-0 no-shadow radius-100-px m-2 pl-5 pr-5 btn-1">
+            <icon-set iconKey="ConfirmAccess"></icon-set>&nbsp;
+            <span > {{g[_language.lang].confirmation}} </span>
+        </button>
+    </div>
+</div>

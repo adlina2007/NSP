@@ -1,0 +1,13 @@
+<section class="d-flex flex-wrap text-center">
+  <input type="text" nz-input placeholder="{{g[_language.lang].securityPhrase}}"
+    class="btn-input-Login w-100 captcha-input fk-h-52 bg-F8F7F3 placeholder-f-14 placeholder-ls-normal letter-spacing-5 text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder flex-grow-1 w-auto" style="width: 200px !important" [(ngModel)]="value" (ngModelChange)="valueChange($event)"
+    (keydown)="checkKey($event)" />
+  <div class="align-items-stretch d-flex flex-wrap justify-content-center">
+    
+    <img *ngIf="captchaInfo?.dntCaptchaId" src="{{ _auth.baseUrl.substring(0, _auth.baseUrl.length - 4) }}{{ captchaInfo.dntCaptchaImgUrl }}" alt="{{g[_language.lang].securityPhrase}}" class="captcha-image" />
+    <button nz-button style=" border: 0;" class="refresh-btn align-items-center ant-btn ant-btn-rtl d-flex justify-content-center p-1 rounded-0"
+      (click)="getCaptcha()">
+      <icon-set iconKey="refresh" iconClass="svg-customBalck" ></icon-set>
+    </button>
+  </div>
+</section>

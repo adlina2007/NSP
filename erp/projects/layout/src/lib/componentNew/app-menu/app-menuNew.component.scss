@@ -1,0 +1,63 @@
+$color-light-7-2: #d1fbff; //# d1d2ff has link in side menu 
+$color-light-2-1: #ffffff; //bg desktopIcon
+
+::ng-deep {
+    .lblcompanyName {
+        color: #A3A3A3;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .MenuStyle {
+        width: auto !important;
+    }
+
+    .MenuStyleMobile {
+        width: 100% !important;
+    }
+
+    .ant-layout-sider.ant-layout-sider-collapsed {
+        min-width: 0 !important;
+        max-width: 0 !important;
+        width: 0 !important;
+        flex-basis: 0 !important;
+        overflow: hidden;
+    }
+
+    .ant-layout-sider:not(.ant-layout-sider-collapsed) {
+        min-width: 240px !important;
+        max-width: none !important;
+        flex-basis: auto !important;
+    }
+
+    .ant-layout.side-layout {
+        height: 100vh;
+        background: rgba(211, 211, 211, 0.3) !important;
+    }
+
+    .bgColorSideMenu {
+        background: linear-gradient(180deg, #FCFDFE 11.25%, #EDF4FF 50.48%, #ECD5F8 96.15%);
+    }
+
+    .app-header-item:nth-child(1) {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .app-header-item:nth-child(2) {
+        // width: 3rem;
+        // height: 3rem;
+    }
+
+    .ant-menu-inline .ant-menu-item,
+    .ant-menu-inline .ant-menu-submenu .ant-menu-submenu-title {
+        height: 2.3rem;
+        line-height: 1.5;
+        margin: 0;
+        font-size: 1rem;
+    }
+
+    .has-link {
+        //background-color: $color-light-2-1;
+    }
+}

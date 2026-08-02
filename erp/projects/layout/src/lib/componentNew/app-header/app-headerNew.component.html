@@ -1,0 +1,40 @@
+<nz-header [ngClass]="{'collapsed-header': headerCollapsed}" class="app-header"
+    style=" width: 100%;  height: 0px !important; top: 20px;">
+    <div class="d-flex align-items-center" style="height: 0px; justify-content: start;">
+        <div class=" d-flex align-items-center justify-content-center" style="width: 34px; ">
+            <logoNew />
+        </div>
+        <div class="d-flex align-items-center justify-content-center" style="width: 34px; ">
+            <menu-triggerNew (onTrigger)="openMenu()" />
+        </div>
+        <div class="d-flex align-items-center justify-content-center" style="width: 34px;  ">
+            <top-menuNew (tabTitleTopMenu)="onTabTitleTopMenuReceived($event)" />
+        </div>
+        <div class="d-flex align-items-center justify-content-center" style="width: 100%;  ">
+        </div>
+        <div class="d-flex align-items-center justify-content-center" style="width: 34px;  ">
+            <icon-set iconKey="searchHeader"></icon-set>
+        </div>
+        <div class="d-flex align-items-center justify-content-center" style="width: 34px;  ">
+            <div class="mb-1" nz-tooltip nzTooltipTitle="{{n}}" nzTooltipColor="#fff" (click)="cartable()"
+                style="padding-top: 5px; cursor: pointer;"> <span class="badge-container">
+                    <span class="custom-badge" *ngIf="countInbox>0">{{ countInbox }}</span>
+                    <icon-set iconKey="inboxHeader"></icon-set>
+                </span>
+            </div>
+        </div>
+        <div class="d-flex align-items-center justify-content-center" style="width: 34px;">
+            <notification-panel></notification-panel>
+        </div>
+        <div class=" d-flex align-items-center justify-content-center" style="width: 34px; ">
+            <profileNew class="d-block p-1 radius-100" />
+        </div>
+        <div class="d-flex align-items-center justify-content-end" style="width: 34px; ">
+            <!-- <div class="d-flex align-items-center justify-content-end" style="width: 34px; "> -->
+            <!-- <app-toolsNew (onClosed)="onToolsClosed($event)" [ngStyle]="{'z-index': this.toolsClosed ? 0 : 101}" -->
+            <app-toolsNew (onClosed)="onToolsClosed($event)" [ngStyle]="getDynamicStyles()"
+                (tabTitle)="onTabTitleReceived($event)" class="d-flex position-fixed" style="top: 0px;" />
+            <!-- </div> -->
+        </div>
+    </div>
+</nz-header>

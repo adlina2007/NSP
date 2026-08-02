@@ -1,0 +1,30 @@
+<div class="w-100 d-flex flex-column radius-6-px py-2 flex-wrap">
+  <div class="w-100 d-flex flex-wrap px-3">
+    <nz-tabset class="ant-tabs w-100 ant-tabs-rtl ant-tabs-top ant-tabs-default" [tabindex]="tabindex"
+      [(nzSelectedIndex)]="tabindex" >
+      <!-- (nzSelectedIndexChange)="selectedTab()" -->
+      <nz-tab nzTitle="{{g[_language.lang].userManagement}}">
+        <UserManagement></UserManagement>
+      </nz-tab>
+      <nz-tab nzTitle="{{g[_language.lang].roleManagement}}">
+        <roleManagement></roleManagement>
+      </nz-tab>
+        <nz-tab nzTitle="{{g[_language.lang].groupManagement}}">
+        <groupManagement></groupManagement>
+      </nz-tab>
+    <!--    <nz-tab nzTitle="{{g[_language.lang].companyInformation}}">
+        <companyInfo></companyInfo>
+      </nz-tab>
+      <nz-tab class="col-3" *ngFor="let tab of tabGroup" [nzTitle]="titleTemplate" (click)="selectedTab(tab)">
+         <ng-template #titleTemplate>
+          <span (click)="selectedTab(tab)">
+            {{ tab.label }}
+            <nz-divider nzType="vertical" class="ml-0 mr-3"></nz-divider>
+          </span>
+        </ng-template> 
+      </nz-tab>
+      
+  --> </nz-tabset>
+
+  </div>
+</div>

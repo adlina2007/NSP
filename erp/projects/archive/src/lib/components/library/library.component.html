@@ -1,0 +1,253 @@
+<hr />
+<nz-spin [nzSpinning]="loading" class="w-100" style="padding-top: 3px">
+  <div class="d-flex flex-wrap ms-auto justify-content-start">
+    <icon-set iconKey="add-circle" iconClass="svg-custom2h pointer mx-1" (click)="openModalAdd()" />
+    <div class="d-flex flex-row">{{ g[_language.lang].showCollapse}}<nz-switch [nzSize]="'small'"
+        (ngModelChange)="switch($event)" [(ngModel)]="switchValue"></nz-switch>
+    </div>
+  </div>
+  <div *ngIf="!switchValue" class="d-flex justify-content-start">
+    <div class="">
+      <ul nz-menu [nzMode]="'vertical'" class="rounded-1 ulLibrary">
+        <li class="ant-btn border-0 rounded-0" nz-menu-item (click)="activePanel(panel)" *ngFor="let panel of panels">
+          {{ panel.name }}
+        </li>
+      </ul>
+    </div>
+    <div class="mx-2 w-100" *ngIf="getActivePanel()?.id > 0">
+      <div class="w-100 border-bottom d-flex direction-ltr mb-3 border-bottom-color4">
+        <div class="col-md-6"><nz-breadcrumb class="direction-ltr p-2" nzSeparator="/">
+            <nz-breadcrumb-item (click)="breadcrumbClick(b, getActivePanel())"
+              *ngFor="let b of getActivePanel()?.breadcrumb">{{ b.title }}</nz-breadcrumb-item>
+          </nz-breadcrumb>
+        </div>
+        <div class="col-md-6">
+          <div class="w-100 px-3 pb-3 library-component overflow-auto">
+            <div class="mat-elevation-z8">
+              <div class="mx-2 d-flex flex-wrap  justify-content-end">
+                <icon-set iconClass="svg-custom2h" iconKey="add" (click)="newFolderClick($event)"
+                  style="cursor: pointer;    padding-right: 5px;    padding-left: 5px;"></icon-set>
+                <icon-set iconClass="svg-custom2h" iconKey="UploadFile" (click)="uploadFileClick($event)"
+                  style="cursor: pointer;    padding-right: 5px;    padding-left: 5px;"></icon-set>
+                <icon-set iconClass="svg-custom2h" iconKey="edit" (click)="openModalAdd($event)"
+                  style="cursor: pointer;    padding-right: 5px;    padding-left: 5px;"></icon-set>
+                <icon-set nz-popconfirm nzPopconfirmTitle="{{ g[_language.lang].deleteCategories }}"
+                  (nzOnConfirm)="confirm()" nzPopconfirmPlacement="topLeft" iconClass="svg-custom2h" iconKey="delete"
+                  style="cursor: pointer;    padding-right: 5px;    padding-left: 5px;"></icon-set>
+                <input type="file" [hidden]="true" id="upload-{{ getActivePanel()?.id }}"
+                  (change)="uploadChange($event)" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap mt-4 flex-grow-1 justify-content-start">
+        <div *ngFor="let item of filterByCategory(getActivePanel()?.id)" class="archive-item d-flex">
+          <div class="text-007B77  d-flex align-items-center pointer text-primary" style="width: 24px;height: 24px;"
+            *ngIf="item.categoryId == getActivePanel()?.id" nz-dropdown nzTrigger="click"
+            (click)="selectArchiveItem(item)" [nzDropdownMenu]="ctxMenu" [nzPlacement]="'bottomRight'">
+            <icon-set iconKey="elipsisVertical" iconClass="svg-custom2h" />
+          </div>
+          <div class="pointer library-component">
+            <!-- <i *ngIf="item.isDefault" class="fa-solid fa-star mx-2 text-007B77 archive-favorite "></i>             -->
+            <icon-set *ngIf="item.isDefault" iconKey="star" iconClass="svg-custom2h"></icon-set>
+            <span class="font-42" (click)="archiveItemClick(item)">
+              <icon-set [iconKey]="item.icon" iconClass="svg-custom2h" />
+            </span>
+            <p class="d-flex flex-column m-1">
+              {{ item.title }}
+              <em class="font-10" *ngIf="item.size > 0">
+                ({{ item.size }})
+              </em>
+            </p>
+          </div>
+        </div>
+        <ng-template #collapsHeader>
+          <section class="d-flex flex-wrap justify-content-between w-100 align-items-center">
+            <p class="m-1">{{ getActivePanel()?.name }}</p>
+          </section>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+  <nz-collapse nzAccordion *ngIf="switchValue" (nzOpenChange)="getArchives(null)">
+    <nz-collapse-panel *ngFor="let panel of panels" [nzHeader]="collapsHeader" [(nzActive)]="panel.active">
+      <div class="w-100 border-bottom d-flex direction-ltr mb-3 border-bottom-color4">
+        <nz-breadcrumb class="direction-ltr p-2" nzSeparator="/">
+          <nz-breadcrumb-item (click)="breadcrumbClick(b, panel)" *ngFor="let b of panel.breadcrumb">{{
+            b.title
+            }}</nz-breadcrumb-item>
+        </nz-breadcrumb>
+        <div class="mx-2 d-flex flex-wrap  justify-content-end ms-auto">
+          <icon-set iconClass="svg-custom2h" iconKey="add" (click)="newFolderClick($event)"
+            style="cursor: pointer;    padding-right: 5px;    padding-left: 5px;"></icon-set>
+          <icon-set iconClass="svg-custom2h" iconKey="UploadFile" (click)="uploadFileClick($event)"
+            style="cursor: pointer;    padding-right: 5px;    padding-left: 5px;"></icon-set>
+          <icon-set iconClass="svg-custom2h" iconKey="edit" (click)="openModalAdd($event)"
+            style="cursor: pointer;    padding-right: 5px;    padding-left: 5px;"></icon-set>
+          <icon-set nz-popconfirm nzPopconfirmTitle="{{ g[_language.lang].deleteCategories }}" (nzOnConfirm)="confirm()"
+            nzPopconfirmPlacement="topLeft" iconClass="svg-custom2h" iconKey="delete"
+            style="cursor: pointer;    padding-right: 5px;    padding-left: 5px;"></icon-set>
+          <input type="file" [hidden]="true" id="upload-{{ getActivePanel()?.id }}" (change)="uploadChange($event)" />
+        </div>
+      </div>
+      <div class="d-flex flex-wrap mt-4 flex-grow-1">
+        <div *ngFor="let item of filterByCategory(panel.id)" class="archive-item">
+          <button type="button" class="text-007B77 border-0 d-flex flex-column align-items-center btn-1 "
+            *ngIf="item.categoryId == panel.id">
+            <i nz-dropdown nzTrigger="click" (click)="selectArchiveItem(item)" [nzDropdownMenu]="ctxMenu"
+              [nzPlacement]="'bottomRight'"></i>
+            <!-- <i *ngIf="item.isDefault" class="fa-solid fa-star mx-2 text-007B77 archive-favorite"></i> -->
+            <icon-set *ngIf="item.isDefault" iconKey="star" iconClass="svg-custom2h"></icon-set>
+            <span class="font-42" (click)="archiveItemClick(item)">
+              <icon-set [iconKey]="item.icon" iconClass="svg-custom2h" />
+            </span>
+            <p class="d-flex flex-column m-1">
+              {{ item.title }}
+              <em class="font-10" *ngIf="item.size > 0">
+                ({{ item.size }})</em>
+            </p>
+          </button>
+        </div>
+        <ng-template #collapsHeader>
+          <section class="d-flex flex-wrap justify-content-between w-100 align-items-center">
+            <p class="m-1">{{ panel.name }}</p>
+          </section>
+        </ng-template>
+      </div>
+      <div class="ms-auto d-flex flex-wrap mt-4 flex-grow-1">
+        <nz-progress [nzPercent]="panel.usedStoragePercent" [nzFormat]="progressFormat" nzStatus="active"
+          nzType="circle" nzStrokeColor="{{ panel.usedStoragePercent }}" [nzWidth]="100"></nz-progress>
+        <ng-template #progressFormat>
+          <span>{{(panel.usedStoragePercent * panel.maxCapacity) / 100 }}
+            {{ g[_language.lang].from}}
+            {{ panel.maxCapacity }}
+          </span>
+        </ng-template>
+      </div>
+    </nz-collapse-panel>
+  </nz-collapse>
+  <div class="ms-auto pt-1 " style="width: 115px;" *ngIf="!switchValue">
+    <nz-progress [nzPercent]="getActivePanel()?.usedStoragePercent" [nzShowInfo]="false" nzType="line"
+      nzStrokeColor="{{ getActivePanel()?.usedStoragePercent }}" [nzWidth]="100" class="no-border-radius "
+      style="border-radius: 100px;height: 8px;">
+    </nz-progress>
+    <div style=" font-size: 0.8rem; margin-top: 4px;">
+      {{ (getActivePanel()?.usedStoragePercent * getActivePanel()?.maxCapacity) / 100 }}
+      {{ g[_language.lang].from}}
+      {{ getActivePanel()?.maxCapacity }}
+    </div>
+  </div>
+  <nz-dropdown-menu #ctxMenu="nzDropdownMenu">
+    <ul nz-menu class="context-menu">
+      <li (click)="archiveItemClick(selectedArchiveItem)" *ngIf="selectedArchiveItem.type == 'file'" nz-menu-item>
+        <span>{{ g[_language.lang].downloadFile}}</span>
+        <!-- <i class="fa-solid fa-arrow-down mx-2 text-007B77"></i> -->
+        <icon-set iconKey="bottomSqArrow" iconClass="svg-custom2h"></icon-set>
+      </li>
+      <li (click)="previewClick(selectedArchiveItem)" *ngIf="selectedArchiveItem.type == 'file'" nz-menu-item>
+        <span>{{ g[_language.lang].preview}}</span>
+        <!-- <i class="fa-solid fa-eye mx-2 text-primary"></i> -->
+        <icon-set iconKey="Eye" iconClass="svg-custom2h"></icon-set>
+      </li>
+      <li (click)="archiveItemClick(selectedArchiveItem)" *ngIf="selectedArchiveItem.type == 'folder'" nz-menu-item>
+        <span>{{ g[_language.lang].open}}</span>
+        <!-- <i class="fa-solid fa-folder-open mx-2 text-primary"></i> -->
+        <icon-set iconKey="folder" iconClass="svg-custom2h"></icon-set>
+      </li>
+      <li (nzOnConfirm)="deleteItemClick(selectedArchiveItem)" nz-popconfirm
+        nzPopconfirmTitle="{{ g[_language.lang].sureDelete }}" nz-menu-item>
+        <span>{{ g[_language.lang].delete}}</span>
+        <!-- <i *ngIf="selectedArchiveItem.type == 'folder'" class="fa-solid fa-folder-minus mx-2 text-danger"></i> -->
+        <icon-set *ngIf="selectedArchiveItem.type == 'folder'" iconKey="delete" iconClass="svg-custom2h"></icon-set>
+        <!-- <i *ngIf="selectedArchiveItem.type == 'file'" class="fa-solid fa-trash-can mx-2 text-danger"></i> -->
+        <icon-set *ngIf="selectedArchiveItem.type == 'file'" iconKey="delete" iconClass="svg-custom2h"></icon-set>
+      </li>
+      <li nz-menu-item class="d-flex justify-content-between" (click)="openModalRename(selectedArchiveItem)">
+        <span>{{ g[_language.lang].rename}}</span>
+        <!-- <i class="fa-solid fa-i-cursor text-warning mx-2"></i> -->
+        <icon-set iconKey="edit" iconClass="svg-custom2h"></icon-set>
+      </li>
+      <li (click)="setAsDefault(selectedArchiveItem)" *ngIf="selectedArchiveItem.type == 'file'" nz-menu-item>
+        <span>{{ g[_language.lang].default}}</span>
+        <!-- <i class="fa-solid fa-star mx-2 text-007B77"></i> -->
+        <icon-set iconKey="add" iconClass="svg-custom2h"></icon-set>
+      </li>
+      <li *ngIf="selectedArchiveItem.isZiped" nz-menu-item>
+        <span>unzip file/folder</span>
+        <!-- <i class="fa-regular fa-file-zipper text-success mx-2"></i> -->
+        <icon-set iconKey="folder" iconClass="svg-custom2h"></icon-set>
+      </li>
+      <li *ngIf="!selectedArchiveItem.isZiped" nz-menu-item>
+        <span>zip file/folder</span>
+        <!-- <i class="fa-solid fa-file-zipper text-success mx-2"></i> -->
+        <icon-set iconKey="folder" iconClass="svg-custom2h"></icon-set>
+      </li>
+    </ul>
+  </nz-dropdown-menu>
+  <nz-modal [(nzVisible)]="uploading" nzTitle="uploading..." [nzFooter]="null" (nzOnCancel)="modalClose()">
+    <ng-container *nzModalContent>
+      <upload-progress [fileName]="currentUploadingFileName" [percent]="currentUploadingPercent"></upload-progress>
+    </ng-container>
+  </nz-modal>
+  <nz-modal [(nzVisible)]="addOrEditModal" (nzOnCancel)="modalAddOrEditClose()" [nzWidth]="'80%'"
+    nzTitle="{{ modalTitle }}" (nzOnOk)="saveOrEdit()">
+    <ng-container *nzModalContent>
+      <form [formGroup]="form">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-4 col-sm-6 col-12">
+              <label for="name">{{ g[_language.lang].name}} :</label>
+              <input nz-input formControlName="name" id="name" class="ant-input" type="text"
+                placeholder="{{g[_language.lang].name}}">
+            </div>
+            <div class="col-md-4 col-sm-6 col-12">
+              <label for="description">
+                {{ g[_language.lang].description}} :</label>
+              <input nz-input formControlName="description" id="description" class="ant-input" type="text"
+                placeholder="{{g[_language.lang].description}}" />
+            </div>
+            <div class="col-md-4 col-sm-6 col-12">
+              <label for="maxCapacity">
+                {{ g[_language.lang].maxCapacity}} (Byte): </label>
+              <input nz-input formControlName="maxCapacity" id="maxCapacity" type="number" class="ant-input"
+                placeholder="{{g[_language.lang].number}}" />
+            </div>
+            <div class="col-12">
+              <hr />
+              <div>
+                <span>{{ g[_language.lang].roles}}:</span>
+              </div>
+              <div>
+                <nz-select
+                  class="col-12 col-md-6 fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+                  [nzMaxMultipleCount]="100" nzMode="multiple" formControlName="roleAccess">
+                  <nz-option nzCustomContent [nzLabel]="item.roleName" [nzValue]="item.id"
+                    *ngFor="let item of dataSource" class="direction-rtl text-start">
+                    {{ item.roleName }}</nz-option>
+                </nz-select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </ng-container>
+  </nz-modal>
+  <nz-modal [(nzVisible)]="renameModal" (nzOnCancel)="closeModalRename()" [nzWidth]="'40%'"
+    nzTitle="{{ g[_language.lang].rename}}" (nzOnOk)="rename()">
+    <ng-container *nzModalContent>
+      <form [formGroup]="renameForm">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-4 col-sm-6 col-12">
+              <label for="title">{{ g[_language.lang].title}} :</label>
+              <input nz-input formControlName="title" id="title" class="ant-input" type="text"
+                placeholder="{{g[_language.lang].title}}">
+            </div>
+
+          </div>
+        </div>
+      </form>
+    </ng-container>
+  </nz-modal>
+</nz-spin>

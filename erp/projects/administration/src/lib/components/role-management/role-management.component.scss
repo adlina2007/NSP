@@ -1,0 +1,75 @@
+.ant-table-placeholder {
+  display: none !important;
+}
+
+.organizational-chart-modal {
+  width: 100%;
+  height: 100%;
+}
+
+#chartdiv {
+  width: 100%;
+  max-width: 100%;
+  height: 550px;
+}
+
+.project-info-component::ng-deep {
+  max-height: calc(100vh - 125px);
+
+  .widgets {
+    height: 150px;
+    margin-bottom: 20px;
+
+    .CumulativeProgPercentCard,
+    .SpiGaugeCard,
+    .CpiGaugeCard {
+      width: 280px;
+    }
+
+    .CumulativeProgPercentTitle,
+    .SpiGaugeTitle,
+    .CpiGaugeTitle {
+      z-index: 100;
+      top: 10px;
+    }
+
+    .CumulativeProgPercent,
+    .SpiGauge,
+    .CpiGauge {
+      height: calc(100% - 28px);
+      border-radius: 8px;
+      margin-top: 32px;
+    }
+  }
+
+  .date-wrapper {
+    background-color: #F9F9F9;
+  }
+
+  .date-box {
+    width: 200px;
+    position: relative;
+
+    ng-persian-datepicker {
+      .datepicker-outer-container {
+        position: absolute;
+        z-index: 1000;
+      }
+    }
+  }
+
+  //**********************
+  th.resizable {
+    position: relative;
+  }
+
+  th.resizable .resizer {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 6px;
+    height: 100%;
+    cursor: col-resize;
+    user-select: none;
+  }
+}

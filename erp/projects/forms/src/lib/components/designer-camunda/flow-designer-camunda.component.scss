@@ -1,0 +1,58 @@
+
+::ng-deep {
+[data-entry-id=isExecutable] {
+    display: none !important;
+}
+  .diagram-container {
+    height: 70vh;
+    width: 100%;
+    // min-height: 70vh;
+  }
+
+  .bottom-7 {
+    bottom: 7%;
+  }
+.bio-properties-panel-container{
+  direction: ltr !important;
+}
+ [id^="properties_"] {
+  position: absolute;
+  z-index: 10;
+  width: 30%;
+  right: 0;
+}
+
+  .buttons-div {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .bjs-powered-by {
+    display: none;
+  }
+
+  .full-screen {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    z-index: 99999;
+    background-color: rgba(236, 236, 236, 0.4);
+  }
+
+  .flow-history-modal .ant-modal {
+    width: 100vw !important;
+  }
+
+  .flow-history-modal .ant-modal-body {
+    height: 80vh !important;
+  }
+
+  .flow-history-modal .djs-palette {
+    display: none !important;
+  }
+  .bio-properties-panel-feel-container {
+    direction: ltr !important;
+  }
+}

@@ -1,0 +1,158 @@
+
+<nz-table #matrix_data [nzData]="[{}]" [nzShowPagination]="false">
+  <thead>
+    <tr>
+      <th></th>
+      <th *ngFor="let item of matrixMeta.hFactor" style="min-width: 8rem;">
+        {{ item.Title }}
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of matrixMeta.vFactor; index as i">
+      <td>{{ item.Title }}</td>
+      <td *ngFor="let h_item of matrixMeta.hFactor; index as j" [id]="matrixData[j * (matrixMeta.vFactor.length - 1) + i + j].hFactorId+'***'+matrixData[j * (matrixMeta.vFactor.length - 1) + i + j].vFactorId">
+  
+        <select *ngIf="h_item.format == 'Select'" class="ant-input"
+         
+          nzPlaceHolder="select"
+          [(ngModel)]="matrixData[j * (matrixMeta.vFactor.length - 1) + i + j].Value" (ngModelChange)="checkRequaierd(null,matrixData[j * (matrixMeta.vFactor.length - 1) + i + j].vFactorId,matrixData[j * (matrixMeta.vFactor.length - 1) + i + j].hFactorId)">
+
+          <option [value]="null">----</option>
+          @for (option of (h_item.options || item.options || []); track option) {
+          <option
+            [value]="option.Value"
+          >
+            {{option.Title}}
+        </option>
+          }
+        </select>
+
+        <input
+          disabled="{{h_item.formula==null?false:true}}"
+          (input)="checkRequaierd()"
+          nz-input
+          *ngIf="
+            h_item.dataType == 'string' &&
+            h_item.format != 'Select' &&
+            h_item.format != 'Percent'
+          "
+          class="matrix-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+          nz-input
+          type="text"
+          [(ngModel)]="
+            matrixData[j * (matrixMeta.vFactor.length - 1) + i + j].Value
+          "
+        />
+
+        <textarea
+        
+          (input)="checkRequaierd()"
+          *ngIf="
+            h_item.dataType == 'textarea' &&
+            h_item.format != 'Select' &&
+            h_item.format != 'Percent'
+          "
+          class="matrix-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+          type="text"
+          [(ngModel)]="
+            matrixData[j * (matrixMeta.vFactor.length - 1) + i + j].Value
+          "
+        ></textarea>
+
+        <input
+           disabled="{{h_item.formula==null?false:true}}"
+          (input)="checkRequaierd(true,matrixData[j * (matrixMeta.vFactor.length - 1) + i + j].vFactorId)"
+          nz-input
+          *ngIf="
+            [
+              'int',
+              'bigint',
+              'smallint',
+              'tinyint',
+              'float',
+              'decimal'
+            ].indexOf(h_item.dataType) > -1 && h_item.format == null
+          "
+         
+          class="matrix-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+          type="number"
+          (keyup)="validateInput(matrixData[j * (matrixMeta.vFactor.length - 1) + i + j],h_item.maxValue,h_item.minValue)"
+          [(ngModel)]="
+            matrixData[j * (matrixMeta.vFactor.length - 1) + i + j].Value
+          "
+        />
+
+        
+        <input
+         input-format
+          [inputFormat]="'Money'"
+           disabled="{{h_item.formula==null?false:true}}"
+          (input)="checkRequaierd(true,matrixData[j * (matrixMeta.vFactor.length - 1) + i + j].vFactorId)"
+          nz-input
+          *ngIf="
+            [
+              'int',
+              'bigint',
+              'smallint',
+              'tinyint',
+              'float',
+              'decimal'
+            ].indexOf(h_item.dataType) > -1 && h_item.format == 'Money'
+          "
+          [id]=""
+          class="matrix-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+          type="text"
+          [(ngModel)]="
+            matrixData[j * (matrixMeta.vFactor.length - 1) + i + j].Value
+          "
+          (keyup)="validateInput(matrixData[j * (matrixMeta.vFactor.length - 1) + i + j],h_item.maxValue,h_item.minValue,true)"
+         
+        />
+
+        <simple-datepicker *ngIf="['date', 'datetime'].indexOf(h_item.dataType) > -1" 
+           [(ngModel)]="matrixData[j * (matrixMeta.vFactor.length - 1) + i + j].Value" 
+          (afterChange)="checkRequaierd()"></simple-datepicker>
+
+        <nz-row
+          nzGutter="8"
+          *ngIf="h_item.dataType == 'string' && h_item.format == 'Percent'"
+        >
+          <nz-col nzSpan="12">
+            <nz-slider
+              [(ngModel)]="
+                matrixData[j * (matrixMeta.vFactor.length - 1) + i + j].Value
+              "
+              [nzMin]="0"
+              [nzMax]="100"
+              [nzStep]="0.1"
+            ></nz-slider>
+          </nz-col>
+          <div nz-col nzSpan="4">
+            <nz-input-number
+              [nzMin]="0"
+              [nzMax]="100"
+              [(ngModel)]="
+                matrixData[j * (matrixMeta.vFactor.length - 1) + i + j].Value
+              "
+              (ngModelChange)="emitFormula()"
+            ></nz-input-number>
+          </div>
+        </nz-row>
+
+        <input
+        
+          (input)="checkRequaierd()"
+          nz-input
+          *ngIf="!h_item.dataType"
+          class="matrix-input w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+          nz-input
+          type="text"
+          [(ngModel)]="
+            matrixData[j * (matrixMeta.vFactor.length - 1) + i + j].Value
+          "
+        />
+      </td>
+    </tr>
+  </tbody>
+</nz-table>

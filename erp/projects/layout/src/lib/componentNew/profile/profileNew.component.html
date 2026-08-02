@@ -1,0 +1,44 @@
+<img src="{{imgSrc}}" alt="profile img" style="height: 34px; " class="d-block pointer" nz-dropdown nzTrigger="click"
+  [nzDropdownMenu]="profileMenu" />
+<nz-dropdown-menu #profileMenu>
+  <ul nz-menu>
+    <li nz-menu-item><span class="font-bold">
+        {{profileInfo.firstName}} {{profileInfo.lastName}} </span>(
+      <i nz-dropdown [nzDropdownMenu]="RoleList" class="changeRole">{{DefaultUserRole}}</i>
+      <nz-dropdown-menu #RoleList>
+        <ul nz-menu style="padding: 5px;">
+          <li *ngFor="let Role of userRolesShow" (click)="changeRole(Role.id)">
+            <span style="cursor: pointer;" class="Roles">{{Role.localName}}</span>
+          </li>
+        </ul>
+      </nz-dropdown-menu>
+      )
+    </li>
+    <li nz-menu-divider></li>
+    <li nz-menu-item (click)="openChangePassword()">
+      <!-- <span> -->
+        <icon-set iconKey="changePass" iconClass="svg-customHeader"></icon-set>
+        <span class="m-2 profileMenu">{{g[_language.lang].changePassword}}</span>   
+      <!-- </span>  -->
+    </li>
+    <li nz-menu-item (click)="editProfile()">
+      <!-- <span> -->
+        <icon-set iconKey="editProfile" iconClass="svg-customHeader"></icon-set>
+        <span class="m-2 profileMenu">{{g[_language.lang].editProfile}}</span>
+      <!-- </span> -->
+    </li>
+    <li nz-menu-item class="d-flex pointer" nz-popconfirm [nzPopconfirmTitle]="g[_language.lang].removeTempDb"
+        (nzOnConfirm)="removeTempDb()">
+      <!-- <div> -->
+        <icon-set iconKey="eraser" iconClass="svg-customHeader"></icon-set>&nbsp;
+        <span class="mr-2 profileMenu">{{g[_language.lang].clearTemporaryMemory}}</span>
+      <!-- </div> -->
+    </li>
+    <li nz-menu-item nz-popconfirm [nzPopconfirmTitle]="g[_language.lang].PopconfirmTitle" (nzOnConfirm)="logout()" >
+      <!-- <span> -->
+         <icon-set iconKey="exit" iconClass="svg-customHeader"></icon-set>
+        <span class="m-2 profileMenu">{{g[_language.lang].exitAccount}}</span>
+      <!-- </span> -->
+    </li>
+  </ul>
+</nz-dropdown-menu>

@@ -1,0 +1,134 @@
+<section>
+  <!-- <toolbox1 [editId]="editId" [editId]="editId" [hasCleanForm]="hasCleanForm" [hasCopyRecord]="hasCopyRecord"
+    [formKey]="formKey" (resetForm1)="onResetForm1Recieved()" (editForm1)="onEditForm1Recieved()"
+    (saveForm)="onSaveFormRecieved()" (getFormTemplate1)="ongetFormTemplateRecieved()"
+    (saveNewForm)="onSaveNewFormRecieved()" class="d-block fit-width"
+    style="position: sticky;padding-bottom: 3px;z-index: 999;" /> -->
+  <div class="div-content" *ngIf="formMode=='collapse'">
+    <nz-collapse nzAccordion style="background-color: transparent; border:0">
+      <nz-collapse-panel (nzActiveChange)="toggle(false)" [nzExpandedIcon]="expandedIcon" [nzActive]="dataEntryFlag"
+        class="w-100" #p *ngxPermissionsOnly="['Root', 'part.Forms.'+formKey+'.Full']">
+        <!-- *ngxPermissionsOnly="['Root', 'part.Forms.'+formKey+'.Form']" Forms.core.CFG_CodeStractureYear.Form -->
+        <data-entry #dataEntry [formKey]="formKey" [myForm]="myForm" [constantFilters]="constantFilters"
+          [formMetadataInput]="formMetadataInput" (afterEdit)="toggle(false)" (afterSave)="toggle(false)"
+          (loadingForm)="changeLoading($event)" (onFormLoad)="onFormLoad($event)" class="w-100"
+          (editIdToolbox)="onEditIdToolboxRecieved($event)" (dependentBatch)="dependentBatch($event)"></data-entry>
+        <ng-template #expandedIcon let-active>
+          <div class="d-flex justify-content-between w-100 ">
+            <div class="d-flex flex-grow-1">
+              <icon-set iconKey="inputInformation" iconClass="svg-custom4"></icon-set>&nbsp;
+              <p class="  p-1" style="transform: translateY(-4px);">{{g[_language.lang].inputInformation}}</p>
+            </div>
+            <div [ngClass]="{'rotate': true }" class="col-1">
+              <icon-set iconKey="closeFlesh" iconClass="svg-custom2"></icon-set>&nbsp;
+            </div>
+          </div>
+        </ng-template>
+      </nz-collapse-panel>
+      <nz-collapse-panel (nzActiveChange)="toggle(false)" [nzExpandedIcon]="expandedIcon" [nzActive]="!dataEntryFlag"
+        class="w-100" #p>
+        <grid-view [formMetadataInput]="formMetadataInput" [dataEntry]="dataEntry"
+          [dependentBatchGrid]="dependentBatchGrid" [formKey]="formKey" [refresh]="refresh"
+          [constantFilters]="constantFilters" (syncCommand)="synchByServer()" (setFormCommand)="setForm($event)"
+          (getFormCommand)="getForm($event)"></grid-view>
+        <ng-template #expandedIcon let-active>
+          <div class="d-flex justify-content-between w-100">
+            <div class="d-flex flex-grow-1">
+              <icon-set iconKey="showInformationBig" iconClass="svg-custom4"></icon-set>&nbsp;
+              <p class="p-1" style=" transform: translateY(-4px);">{{g[_language.lang].showInformation}}</p>
+            </div>
+            <div [ngClass]="{'rotate': true }">
+              <icon-set iconKey="openFlesh" iconClass="svg-custom2"></icon-set>&nbsp;
+            </div>
+          </div>
+        </ng-template>
+      </nz-collapse-panel>
+    </nz-collapse>
+  </div>
+  <div class="div-content" *ngIf="formMode=='inline'">
+    <grid-view class="mt-4" [formMetadataInput]="formMetadataInput" [dataEntry]="dataEntry"
+      [dependentBatchGrid]="dependentBatchGrid" [formKey]="formKey" [refresh]="refresh"
+      [constantFilters]="constantFilters" (syncCommand)="synchByServer()" (setFormCommand)="setForm($event)"
+      (getFormCommand)="getForm($event)"></grid-view>
+    <ng-template #expandedIcon let-active>
+      <div class="d-flex justify-content-between w-100">
+        <div class="d-flex flex-grow-1">
+          <icon-set iconKey="showInformationBig" iconClass="svg-custom4"></icon-set>&nbsp;
+          <p class="  p-1" style="
+                    transform: translateY(-4px);
+                ">{{g[_language.lang].showInformation}}</p>
+        </div>
+        <div [ngClass]="{'rotate': true }">
+          <icon-set iconKey="openFlesh" iconClass="svg-custom2"></icon-set>&nbsp;
+        </div>
+      </div>
+    </ng-template>
+    <data-entry #dataEntry [formKey]="formKey" [myForm]="myForm" [constantFilters]="constantFilters"
+      [formMetadataInput]="formMetadataInput" (afterEdit)="toggle(false)" (afterSave)="toggle(false)"
+      (onFormLoad)="onFormLoad($event)" (dependentBatch)="dependentBatch($event)"
+      (editIdToolbox)="onEditIdToolboxRecieved($event)"></data-entry>
+    <ng-template #expandedIcon let-active>
+      <div class="d-flex justify-content-between w-100 ">
+        <div class="d-flex flex-grow-1">
+          <icon-set iconKey="inputInformation" iconClass="svg-custom4"></icon-set>&nbsp;
+          <p class="  p-1" style="
+                    transform: translateY(-4px);
+                ">{{g[_language.lang].inputInformation}}</p>
+        </div>
+        <div [ngClass]="{'rotate': true }" class="col-1">
+          <icon-set iconKey="closeFlesh" iconClass="svg-custom2"></icon-set>&nbsp;
+        </div>
+      </div>
+    </ng-template>
+  </div>
+  <div class="div-content" *ngIf="formMode=='tabed'">
+    <nz-tabset [nzType]="'card'" tabPosition="'right'" [nzSelectedIndex]="activeTabIndex">
+      <!-- <nz-tab *ngFor="let tab of tabs" [nzTitle]="expandedIcon"> -->
+      <!-- <ng-template #titleTemplate>
+          <div>{{ tab.name }}</div>
+        </ng-template> -->
+      <nz-tab [nzTitle]="expandedIcon">
+        <!-- <div *ngIf="tab.index ==1"> -->
+        <grid-view [formMetadataInput]="formMetadataInput" [dataEntry]="dataEntry"
+          [dependentBatchGrid]="dependentBatchGrid" [formKey]="formKey" [refresh]="refresh"
+          [constantFilters]="constantFilters" (syncCommand)="synchByServer()" (setFormCommand)="setForm($event)"
+          (getFormCommand)="getForm($event)"></grid-view>
+        <!-- </div> -->
+        <ng-template #expandedIcon let-active>
+          <div class="d-flex justify-content-between w-100">
+            <!-- <div class="d-flex flex-grow-1"> -->
+            <icon-set iconKey="showInformationBig" iconClass="svg-custom4" style="padding-left: 5px;"></icon-set>
+            <!-- <p class="  p-1" style=" transform: translateY(-4px);"> -->
+            {{g[_language.lang].showInformation}}
+            <!-- </p> -->
+            <!-- </div> -->
+            <!-- <div [ngClass]="{'rotate': true }">
+              <icon-set iconKey="openFlesh" iconClass="svg-custom2"></icon-set>&nbsp;
+            </div> -->
+          </div>
+        </ng-template></nz-tab>
+      <nz-tab [nzTitle]="expandedIcon2">
+        <!-- <div *ngIf="tab.index == 2"> -->
+        <data-entry #dataEntry [formKey]="formKey" [myForm]="myForm" [constantFilters]="constantFilters"
+          [formMetadataInput]="formMetadataInput" (afterEdit)="toggle(false)" (afterSave)="toggle(false)"
+          (onFormLoad)="onFormLoad($event)" (dependentBatch)="dependentBatch($event)"
+          (editIdToolbox)="onEditIdToolboxRecieved($event)"></data-entry>
+        <!-- </div> -->
+        <ng-template #expandedIcon2 let-active>
+          <div class="d-flex justify-content-between w-100 ">
+            <!-- <div class="d-flex flex-grow-1"> -->
+            <icon-set iconKey="inputInformation" iconClass="svg-custom4"></icon-set>
+            <!-- <p class="p-1" style="transform: translateY(-4px);"> -->
+            {{g[_language.lang].inputInformation}}
+            <!-- </p> -->
+            <!-- </div> -->
+            <!-- <div [ngClass]="{'rotate': true }" class="col-1">
+              <icon-set iconKey="closeFlesh" iconClass="svg-custom2"></icon-set>&nbsp;
+            </div> -->
+          </div>
+        </ng-template>
+      </nz-tab>
+      <!-- </nz-tab> -->
+    </nz-tabset>
+  </div>
+</section>

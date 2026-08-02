@@ -1,0 +1,209 @@
+<!-- <event-widget ></event-widget> -->
+<section class="d-flex flex-wrap">
+  <!-- <hr class="w-100" *ngIf="(isDashboard && isFromLogin) || inboxActive || outboxActive" /> -->
+  <div class="flex-grow-1" *ngIf="breadcrumbShow">
+    <nz-breadcrumb class="p-2" nzSeparator="/" *ngIf="breadcrumbShow">
+      <nz-breadcrumb-item *ngIf="breadcrumb.length > 0" class="pointer breadcrumbDisable" (click)="backToList()">{{
+        g[_language.lang].desk }}</nz-breadcrumb-item>
+      <nz-breadcrumb-item (click)="breadcrumbClick(b)" class="pointer" *ngFor="let b of breadcrumb">{{ b.title
+        }}
+      </nz-breadcrumb-item>
+    </nz-breadcrumb>
+  </div>
+  <div class="d-flex flex-wrap ms-auto justify-content-end">
+    <ng-container *ngIf="isDashboard">
+      <ng-container *ngIf="selectedNode">
+        <ng-container *ngIf="hasInbox && isFromLogin">
+          <span class="badge-container">
+            <span class="custom-badge">{{ countInbox }}</span>
+            <icon-set iconKey="inbox" iconClass="svg-custom2 pointer mx-1" [ngClass]="{ 'inbox-active': inboxActive }"
+              (click)="toggleInbox()" /></span>
+        </ng-container>
+        <ng-container *ngIf="hasOutbox && isFromLogin">
+          <span class="badge-container">
+            <span class="custom-badge">{{ countOutbox }}</span>
+            <icon-set iconKey="outbox" iconClass="svg-custom2 pointer mx-1"
+              [ngClass]="{ 'outbox-active': outboxActive }" (click)="toggleOutbox()" />
+          </span>
+        </ng-container>
+      </ng-container>
+      <div class="z-99999">
+        <icon-set iconKey="add-circle" iconClass="svg-custom4 pointer " (click)="showModal()"
+          *ngxPermissionsOnly="['Root', 'sys.Dashboard.Widget.Form']" />
+      </div>
+    </ng-container>
+    @defer {
+    <section class="d-flex w-100 flex-column" *ngIf="hasInbox || hasOutbox">
+      <ng-template #inboxContainer *ngIf="hasInbox && inboxActive"></ng-template>
+      <ng-template #outboxContainer *ngIf="hasOutbox && outboxActive"></ng-template>
+    </section>
+    } @placeholder {
+    <!-- <i>loading...</i> -->
+    }
+  </div>
+  <nz-spin [nzSpinning]="loading" class="w-100">
+    <section class="d-flex flex-wrap" style="min-height: 60px">
+      <div *ngFor="let item of renderingNodes;  let i = index;" class="desktopIconBGcolor desktopIcon d-flex pointer "
+        [ngClass]="{ desktopIconSelected: item.key == selectedNode?.key }"
+        [ngStyle]="{ 'background-color': BGcolor[i]}">
+
+        <div class="d-flex justify-items-center" style="padding-right: 2px;">
+
+          <div class="align-content-start ">
+            <button nz-button type="button" nz-tooltip="{{ g[_language.lang].newTab}}"
+              nzTooltipOverlayClassName="numeric-input" style="border: 0px;background: transparent;padding: 1px;">
+              <icon-set iconKey="newTab" width="15" height="15" iconClass="svg-customFillBlack"
+                (click)="openRoute(item)"></icon-set>
+            </button>
+          </div>
+          <div class="align-content-center ">
+            <icon-set *ngIf="!iconLoaded[item.key]" iconKey="folder" iconClass="svg-custom2h"></icon-set>
+            <span class="item-icon " *ngIf="iconLoaded[item.key]" style="width: 2.86rem;"
+              [innerHTML]="_Sanetizer.bypassSecurityTrustHtml(iconCache[item.key])"></span>
+          </div>
+
+        </div>
+        <div class="align-items-center d-flex flex-grow-1 p-1" (click)="categoryNodeClick(item)">
+          <span class="theme-color">{{ item.title }}</span>
+        </div>
+      </div>
+
+      <div class="col-12 w-100 fix-top speshialShadow"
+        [ngStyle]="GetWidgetsFilterAll().length > 0 ? {} : { display: 'none' }" style=" 
+          border: #c2c2c2;
+          border-width: thin;
+          border-style: solid;
+          border-radius: 15px;
+          min-height: 25px;
+          padding: 0px;
+          background-color: #f3f6fb;
+        ">
+        <icon-set [iconKey]="'unpin'" *ngIf="!FilterDisplayShow" (click)="changeFilterDisplay()" class="pinFilter"
+          style="position: absolute" [ngClass]="{ 'right-1': language != 'fa' }"></icon-set>
+        <icon-set [iconKey]="'pin'" *ngIf="FilterDisplayShow" (click)="changeFilterDisplay()" class="pinFilter"
+          style="position: absolute" [ngClass]="{ 'right-1': language != 'fa' }"></icon-set>
+
+        <span id="FilterContent">
+          <ul class="filter-list" id="filter-list" *ngIf="filters.length > 0">
+            <li class="filter-item font-12  " *ngFor="let item of filters; let i = index"
+              [ngStyle]="item.isPrivate == false ? {} : { display: 'none' }">
+              <ng-container>{{ item.name }} : {{
+                item.val.valueFrom ? g[_language.lang].from + " " + item.val.valueFrom: ""
+                }}{{item.val.valueTo
+                ? g[_language.lang].to + " " + item.val.valueTo
+                : ""
+                }}
+
+                <span *ngIf="
+                    !item.val?.join && !item.val.valueFrom && !item.val.valueTo
+                  ">{{ item.val }}</span>
+                <span *ngIf="
+                    item.val?.join && !item.val.valueFrom && !item.val.valueFrom
+                  ">
+                  {{ item.lable?.join(" - ") }}
+                </span>
+                <icon-set [iconKey]="'close'" (click)="removeFilter(i, item.id)"></icon-set>
+              </ng-container>
+            </li>
+          </ul>
+        </span>
+        <section class="d-flex col-12 m-0 flex-wrap align-items-end radius-6-px" id="FilterBTN"
+          style="display: none;background-color: #f3f6fb;">
+          <section *ngFor="let item of GetWidgetsFilter(); let i = index"
+            class="{{ widgetSizeClasses['colSpan_' + item.colSpan] }} p-1" [ngStyle]="
+              item.filterConfig[0].configIdFilter == null
+                ? {}
+                : { display: 'none' }
+            ">
+            <filter-widget *ngIf="item.cartType == 'Filter'" [widgetItem]="item" [filterRemove]="filterRemove"
+              [chartClick]="chartClickData" [privateFilterWidget]="privateFilterWidget"
+              (updateWidget)="updateWidget($event)" (dataItemClick)="filter($event)" [filter]="filterClick"
+              (deleteWidget)="deleteWidget($event)"></filter-widget>
+            <div class="col-12 d-flex justify-content-start"></div>
+          </section>
+          <div class="col-12 d-flex justify-content-center">
+            <button *ngIf="GetWidgetsFilter().length > 0" class="btn btn-primary my-2" (click)="filterChart()"
+              style=" align-self: end; align-self: end">
+              <icon-set [iconKey]="'filter'" [iconClass]="'stroke-white'"></icon-set>
+              {{ g[_language.lang].filter }}
+            </button>
+
+          </div>
+        </section>
+      </div>
+
+      <div class="d-flex justify-content-start flex-wrap col-12">
+        <hr style="width: 100%" *ngIf="openDownLevelLine" />
+        <section *ngFor="let item of GetWidgetsForm(); let i = index"
+          class="{{ widgetSizeClasses['colSpan_' + item.colSpan] }} mx-2 mt-2">
+          <form-widget *ngIf="item.cartType == 'Form'" [widgetItem]="item" [BGcolor]="BGcolor[i]"
+            (updateWidget)="updateWidget($event)" (tabTitle)="onTabTitleReceived($event)"
+            (deleteWidget)="deleteWidget($event)"></form-widget>
+        </section>
+      </div>
+      <div class="d-flex justify-content-start flex-wrap col-12">
+        <hr style="width: 100%" *ngIf="openDownLevelLine" />
+        <section *ngFor="let item of GetWidgetsImage(); let i = index"
+          class="{{ widgetSizeClasses['colSpan_' + item.colSpan] }} px-2 mt-2">
+          <Image-widget [widgetItem]="item" (updateWidget)="updateWidget($event)"
+            (tabTitle)="onTabTitleReceived($event)" (deleteWidget)="deleteWidget($event)"></Image-widget>
+        </section>
+      </div>
+      <div class="d-flex justify-content-start flex-wrap col-12">
+        <hr style="width: 100%" *ngIf="openDownLevelLine" />
+        <section *ngFor="let item of GetWidgetsForm(); let i = index"
+          class="{{ widgetSizeClasses['colSpan_' + item.colSpan] }} mx-2 mt-2">
+          <flow-widget *ngIf="item.cartType == 'Flow'" [widgetItem]="item" [BGcolor]="BGcolor[i]"
+            (updateWidget)="updateWidget($event)" (tabTitle)="onTabTitleReceived($event)"
+            (deleteWidget)="deleteWidget($event)"></flow-widget>
+        </section>
+      </div>
+      <div class="d-flex justify-content-center flex-wrap col-12 mb-2 border border-1 mt-1 rounded shadow pb-2"
+        *ngIf="GetWidgetsNumber().length>0">
+        <section *ngFor="let item of GetWidgetsNumber(); let i = index"
+          class="{{ widgetSizeClasses['colSpan_' + item.colSpan] }} px-2 my-2">
+          <number-widget [widgetItem]="item" (updateWidget)="updateWidget($event)" [widget]="widgets"
+            (openCategurie)="openCategurie($event)" [allNode]="allNode"
+            [ngStyle]="item.numberConfig[0].hidden ? { display: 'none' } : { }" [filter]="filterData"
+            [filterRemove]="filterRemove" (deleteWidget)="deleteWidget($event)"
+            (updatePrivateFilter)="updatePrivateFilter($event)"></number-widget>
+        </section>
+      </div>
+      <!-- <div class="d-flex justify-content-start flex-wrap col-12">
+        
+      </div> -->
+      <section *ngIf="hasChartType()" style="width: 100%">
+        <div class="d-flex">
+          <div class="col-12">
+            <container [selectedNode]="selectedNode" class="chart-container" [widgetItem]="widgets"
+              [filter]="filterData" [filterRemove]="filterRemove" (dataIChartClick)="chartClick($event)"
+              (openCategurie)="openCategurie($event)" (updatePrivateFilter)="updatePrivateFilter($event)">
+            </container>
+          </div>
+          <!-- <div class="col-3">
+            <section *ngFor="let item of GetWidgetsEvents(); let i = index"
+              class="{{ widgetSizeClasses['colSpan_' + item.colSpan] }} mx-2 mt-2">
+              <event-widget></event-widget>
+            </section>
+          </div> -->
+
+        </div>
+      </section>
+      <div class="d-flex justify-content-start flex-wrap col-12 mt-2">
+        <section *ngFor="let item of GetWidgetsGrid(); let i = index"
+          class="{{ widgetSizeClasses['colSpan_' + item.colSpan] }} ">
+          <grid-widget *ngIf="item.cartType == 'Grid'||item.cartType=='Map'" [widgetItem]="item" [widget]="widgets"
+            [filter]="filterData" [filterRemove]="filterRemove" (updateWidget)="updateWidget($event)"
+            (deleteWidget)="deleteWidget($event)" (updatePrivateFilter)="updatePrivateFilter($event)"></grid-widget>
+        </section>
+      </div>
+
+      <div class="d-flex justify-content-start flex-wrap col-12 mt-2">
+        <section *ngFor="let item of GetWidgetsReport()" class="{{ widgetSizeClasses['colSpan_' + item.colSpan] }}">
+          <report-widget [widgetItem]="item" [filter]="filterData" [widgets]="widgets" [filterRemove]="filterRemove"
+            (updateWidget)="updateWidget($event)" (deleteWidget)="deleteWidget($event)" />
+        </section>
+      </div>
+    </section>
+  </nz-spin>
+</section>

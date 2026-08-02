@@ -1,0 +1,167 @@
+<div class="w-100">
+  <form class="d-flex flex-wrap direction" [formGroup]="myForm">
+    <div class="row">
+      <div class=" col-md-6">
+        <nz-form-item>
+          <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+            <span> {{g[_language.lang].company}} </span>
+          </nz-form-label>
+          <nz-form-control [nzSpan]="24" class="text-center">
+            <nz-select nzShowSearch formControlName="companyId" [ngClass]="{'invalid-control': myForm.controls['companyId'].invalid}"
+              class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+              <nz-option *ngFor="let x of companies" nzValue="{{x.ORG_Company_Id}}" nzLabel="{{x.Title}}"></nz-option>
+            </nz-select>
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+      <div class=" col-md-6">
+        <nz-form-item>
+          <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+            <span> {{g[_language.lang].firstName}} </span>
+          </nz-form-label>
+          <nz-form-control [nzSpan]="24" class="text-center">
+            <input nz-input type="text" placeholder="{{g[_language.lang].firstName}}" #firstname
+              formControlName="firstname"
+              class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+              [ngClass]="{'invalid-control': myForm.controls['firstname'].invalid}" />
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+      <div class=" col-md-6">
+        <nz-form-item>
+          <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+            <span> {{g[_language.lang].lastName}}</span>
+          </nz-form-label>
+          <nz-form-control [nzSpan]="24" class="text-center">
+            <input nz-input type="text" placeholder="{{g[_language.lang].lastName}}" #lastname
+              formControlName="lastname"
+              class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+              [ngClass]="{'invalid-control': myForm.controls['lastname'].invalid}" />
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+      <div class=" col-md-6">
+        <nz-form-item>
+          <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+            <span> {{g[_language.lang].mobileNumber}} </span>
+          </nz-form-label>
+          <nz-form-control [nzSpan]="24" class="text-center">
+            <input nz-input type="text" placeholder="{{g[_language.lang].mobileNumber}}" #phoneNumber
+              formControlName="phoneNumber"
+              class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  " />
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+      <div class=" col-md-6">
+        <nz-form-item>
+          <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+            <span> {{g[_language.lang].userName}} </span>
+          </nz-form-label>
+          <nz-form-control [nzSpan]="24" class="text-center">
+            <input nz-input type="text" placeholder="{{g[_language.lang].userName}}" #username
+              formControlName="username"
+              class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+              [ngClass]="{'invalid-control': myForm.controls['username'].invalid}" />
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+
+      <div class=" col-md-6">
+        <nz-form-item>
+          <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+            <span> {{g[_language.lang].signecher}} </span>
+          </nz-form-label>
+          <nz-form-control [nzSpan]="24" class="text-center">
+            <input accept=".png" nz-input type="file" placeholder="{{g[_language.lang].signecher}}" #signecher
+              (change)="uploder($event)"
+              class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+              [ngClass]="{'invalid-control': myForm.controls['signecher'].invalid}" />
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+      <div class=" col-md-12 row">
+        <nz-form-item>
+          <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+            <span> {{g[_language.lang].DefaultPage}} </span>
+          </nz-form-label>
+          <div class="align-content-center col-6 " style="padding-right: 10px;padding-left: 10px;">
+            <label for="toggleCol4">{{g[_language.lang].ShowSystemName}} </label>
+            <nz-select class="w-100" formControlName="linkTypeShow" (ngModelChange)="toggleCol4Visibility($event)"  [nzLoading]="loading" >
+              <nz-option *ngFor="let item of linkType" [nzValue]="item"
+                [nzLabel]="item.toString()">{{item.toString()}}</nz-option>
+            </nz-select>
+          </div>
+          <div class="align-content-center col-6" style="padding-right: 10px;padding-left: 10px;" *ngIf="showCol4One">
+            <label for="DefaultRoutes">{{g[_language.lang].FormLink}}</label>
+            <input id="DefaultRoutes" type="text" formControlName="DefaultRout" nz-input />
+            <div
+              *ngIf="myForm.get('formName')?.invalid && (myForm.get('formName')?.dirty || myForm.get('formName')?.touched)"
+              class="text-danger">
+              <small *ngIf="myForm.get('formName')?.errors?.['required']">{{g[_language.lang].enterFormName}}</small>
+            </div>
+          </div>
+          <div class="align-content-center col-6" style="padding-right: 10px;padding-left: 10px;" *ngIf="showCol4Two">
+            <label for="DefaultRout">{{g[_language.lang].formName}}</label>
+            <nz-select id="DefaultRout" nzShowSearch class="w-100" formControlName="DefaultRout">
+              <nz-option *ngFor="let item of listTable" [nzLabel]="item.description"
+                [nzValue]="'forms/' + item.schemaName + '.' + item.tableName + '/' + item.description"></nz-option>
+            </nz-select>
+            <div style="padding-right: 10px;padding-left: 10px;"
+              *ngIf="myForm.get('DefaultRout')?.invalid && (myForm.get('DefaultRout')?.dirty || myForm.get('DefaultRout')?.touched)"
+              class="text-danger">
+              <small *ngIf="myForm.get('DefaultRout')?.errors?.['required']">{{g[_language.lang].enterFormName}}</small>
+            </div>
+          </div>
+          <div class="align-content-center col-6" *ngIf="showCol4Three">
+            <label for="DefaultRout">{{g[_language.lang].category}}</label>
+            <nz-select nzShowSearch nzPlaceHolder="{{g[_language.lang].choose}}" [nzSize]="'default'"
+              formControlName="DefaultCategoriesId"
+              class="w-100 custom_input  bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  ">
+              <nz-option *ngFor="let item of categories" [nzLabel]="item.name" [nzValue]="item.id"></nz-option>
+            </nz-select>
+          </div>
+        </nz-form-item>
+      </div>
+      <div class=" col-md-6">
+        <nz-form-item *ngIf="nzModalData.type == 'add'">
+          <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+            <span> {{g[_language.lang].password}} </span>
+          </nz-form-label>
+          <nz-form-control [nzSpan]="24" class="text-center">
+            <input nz-input type="password" placeholder="{{g[_language.lang].password}}" #password
+              formControlName="password"
+              class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  "
+              [ngClass]="{'invalid-control': myForm.controls['password'].invalid}" />
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+      <div class=" col-md-6">
+        <nz-form-item *ngIf="nzModalData.type == 'add'">
+          <nz-form-label [nzSpan]="24" class="m-0 pb-0 text-start">
+            <span> {{g[_language.lang].repeatPassword}} </span>
+          </nz-form-label>
+          <nz-form-control [nzSpan]="24" class="text-center">
+            <input nz-input type="password" placeholder="{{g[_language.lang].repeatPassword}}" #confirmationPassword
+              formControlName="confirmationPassword"
+              class="w-100 custom_input fk-h-39 bg-F8F7F3 placeholder-f-14 radius-12-px text-center IRANSansWebFaNumBold IRANSansFaNum-placeholder  " />
+          </nz-form-control>
+        </nz-form-item>
+      </div>
+    </div>
+  </form>
+  <hr />
+  <img *ngIf="img64" [src]="img64" width="150" height="150" />
+  <div class="w-100 d-flex align-items-center mt-5" *nzModalFooter>
+    <button nz-button nzType="link" type="button" (click)="destroyModal(true)"
+      class="no-shadow radius-100-px d-flex align-items-center m-2 btn-1">
+      <icon-set  iconKey="cancel"></icon-set>&nbsp;
+      &nbsp;<span class="  text-007B77"> {{g[_language.lang].cancellation}} </span>
+    </button>
+    <button nz-button nzType="primary" type="submit" (click)="save()"
+      class="btn btn-1Main   btn-primary mx-2 radius-10-px color1">
+       <icon-set iconKey="SaveMain" iconClass="svg-custom2BTNMain"></icon-set>&nbsp;
+      <span> {{g[_language.lang].confirmation}} </span>
+    </button>
+  </div>
+</div>
