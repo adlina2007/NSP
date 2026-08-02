@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build NSP Android APK
 
 on:
   workflow_dispatch:
@@ -7,21 +7,19 @@ on:
       - main
 
 jobs:
-  build-apk:
+  build:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            erp/package-lock.json
+          cache-dependency-path: erp/package-lock.json
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -29,52 +27,43 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      # -------------------------
-      # Angular
-      # -------------------------
-
-      - name: Install Angular dependencies
+      # Angular ERP
+      - name: Install ERP dependencies
         working-directory: erp
         run: npm ci
 
-      - name: Build Angular Host
+      - name: Build Angular libraries
+        working-directory: erp
+        run: |
+          npx ng build common-services
+          npx ng build common-modules
+          npx ng build auth
+          npx ng build layout
+          npx ng build forms
+          npx ng build dashboard
+          npx ng build administration
+          npx ng build archive
+          npx ng build financial
+          npx ng build chat
+
+      - name: Build Host
         working-directory: erp
         run: npx ng build host --configuration production
 
-      # -------------------------
-      # Copy Angular build
-      # -------------------------
-
-      - name: Copy Angular build to Capacitor
-        run: |
-          rm -rf dist
-          mkdir -p dist
-          cp -R erp/dist/host/browser dist/host
-
-      # -------------------------
-      # Capacitor
-      # -------------------------
-
+      # Capacitor root
       - name: Install Capacitor dependencies
         run: npm ci
 
-      - name: Sync Capacitor
+      - name: Sync Capacitor Android
         run: npx cap sync android
 
-      # -------------------------
-      # Android Build
-      # -------------------------
-
+      # Android
       - name: Build APK
         working-directory: android
         run: ./gradlew assembleDebug
 
-      # -------------------------
-      # Upload APK
-      # -------------------------
-
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: NSP-Debug-APK
+          name: NSP-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
