@@ -6,7 +6,7 @@ import { UdtService } from '../../services/udt.service';
 
 @Component({
   selector: 'app-recordHistoryGrid',
-  templateUrl: './recordHistoryGrid.Component.html',
+  templateUrl: './recordHistoryGrid.component.html',
   standalone: false,
 })
 export class RecordHistoryGridComponent implements OnInit {
