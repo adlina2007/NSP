@@ -1,13 +1,13 @@
 {
   "name": "erp",
   "version": "0.0.0",
-  "scripts": {
-    "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test"
-  },
+"scripts": {
+  "ng": "ng",
+  "start": "ng serve host",
+  "build": "ng build host --configuration production",
+  "watch": "ng build host --watch --configuration development",
+  "test": "ng test"
+},
   "private": true,
   "dependencies": {
     "@amcharts/amcharts5": "^5.13.6",
