@@ -1,5 +1,6 @@
 {
   "appId": "com.company.NSP",
   "appName": "NSP",
-  "webDir": "dist/host/browser"
+ "webDir": "erp/dist/host/browser"
 }
+
