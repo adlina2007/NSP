@@ -37,14 +37,16 @@ jobs:
         run: |
           npx ng build common-services
           npx ng build common-modules
+          npx ng build shareAdminAuthDashboard
           npx ng build auth
-          npx ng build layout
+          npx ng build shareFormsArchive
+          npx ng build chat
+          npx ng build archive
           npx ng build forms
           npx ng build dashboard
           npx ng build administration
-          npx ng build archive
           npx ng build financial
-          npx ng build chat
+          npx ng build layout
 
       - name: Build Host
         working-directory: erp
